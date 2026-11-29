@@ -607,6 +607,36 @@ export function buildDemoState(existing?: AgentState): AgentState {
       ],
     ),
   ]);
+  put("linkedin", "leads", [
+    msg(
+      "linkedin",
+      "leads",
+      "assistant",
+      "LinkedIn",
+      "Outreach CRM ready. Sample leads are on Today — Apify profile enrich is next. Say “show leads” or “draft post”.",
+      hoursAgo(1.5),
+    ),
+  ]);
+  put("tiktok", "general", [
+    msg(
+      "tiktok",
+      "general",
+      "assistant",
+      "TikTok",
+      "Marketing alley · Apify clockworks/tiktok-scraper coming soon. Drafts only — never auto-posts.",
+      hoursAgo(1),
+    ),
+  ]);
+  put("twitter", "general", [
+    msg(
+      "twitter",
+      "general",
+      "assistant",
+      "X",
+      "Marketing alley · Apify apidojo/tweet-scraper coming soon. Say “listen” or “hooks”.",
+      hoursAgo(1),
+    ),
+  ]);
 
   put("email", "inbox", [
     msg(

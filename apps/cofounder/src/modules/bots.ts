@@ -16,7 +16,30 @@ export type BotId =
   | "email"
   | "calendar"
   | "notes"
-  | "investors";
+  | "investors"
+  | "tiktok"
+  | "twitter";
+
+/** Functional desk groups — not a flat “connectors” list. */
+export type BotGroup =
+  | "core"
+  | "shipping"
+  | "outreach"
+  | "support"
+  | "marketing"
+  | "finance";
+
+export const BOT_GROUP_META: Record<
+  BotGroup,
+  { label: string; hint: string }
+> = {
+  core: { label: "Core", hint: "Orchestrator · daily loop" },
+  shipping: { label: "Shipping", hint: "Ship product · issues · PRs" },
+  outreach: { label: "Outreach", hint: "CRM · contacts · outbound" },
+  support: { label: "Support", hint: "Comms · calendar · notes" },
+  marketing: { label: "Marketing", hint: "Social signal · content angles" },
+  finance: { label: "Finance", hint: "Revenue · Stripe test mode" },
+};
 
 export type TopicDef = {
   id: string;
@@ -29,7 +52,7 @@ export type BotDef = {
   name: string;
   handle: string;
   role: string;
-  group: "core" | "connectors" | "business";
+  group: BotGroup;
   connector?:
     | "stripe"
     | "posthog"
@@ -42,7 +65,8 @@ export type BotDef = {
     | "linkedin"
     | "resend"
     | "calendar"
-    | "granola";
+    | "granola"
+    | "apify";
   color: string;
   initials: string;
   /** Real brand mark under /logos (Simple Icons / Wikimedia / official favicon). */
@@ -52,6 +76,8 @@ export type BotDef = {
   hints: string[];
   /** Nested thread-specific chats under this connector. */
   topics: TopicDef[];
+  /** Soft-launch bots (Apify-backed later). */
+  comingSoon?: boolean;
 };
 
 function topics(...items: Array<[string, string, string?]>): TopicDef[] {
@@ -70,7 +96,7 @@ export const BOTS: BotDef[] = [
     logo: "/logos/cofounder.svg",
     subtitle: "CRM orchestrator · daily loop",
     welcome:
-      "I’m your cofounder CRM agent on a Fly Sprite. Today is the board + meetings + Granola notes. I orchestrate @stripe @posthog @linear @github @slack @cursor @linkedin @email @calendar @notes and #investors — they suggest; you approve.",
+      "I’m your cofounder CRM agent on a Fly Sprite. Today is the glance board — Shipping, Outreach, Support, and Marketing bots live in the alley. They suggest; you approve.",
     hints: ["status", "run tick", "show board", "meeting notes"],
     topics: topics(
       ["general", "general", "status"],
@@ -79,53 +105,11 @@ export const BOTS: BotDef[] = [
     ),
   },
   {
-    id: "stripe",
-    name: "Stripe",
-    handle: "@stripe",
-    role: "Finance",
-    group: "connectors",
-    connector: "stripe",
-    color: "#635BFF",
-    initials: "ST",
-    logo: "/logos/stripe.png",
-    subtitle: "MRR · ARR · churn · subscribers",
-    welcome:
-      "Stripe bot. Ask for MRR, ARR run rate, logo churn, or subscriber counts. Test-mode only for the hackathon.",
-    hints: ["MRR", "churn", "subscribers", "ARR"],
-    topics: topics(
-      ["general", "general", "MRR"],
-      ["mrr", "mrr", "MRR"],
-      ["churn", "churn", "churn"],
-      ["subscribers", "subscribers", "subscribers"],
-    ),
-  },
-  {
-    id: "posthog",
-    name: "PostHog",
-    handle: "@posthog",
-    role: "Product",
-    group: "connectors",
-    connector: "posthog",
-    color: "#1D4AFF",
-    initials: "PH",
-    logo: "/logos/posthog.png",
-    subtitle: "Downloads · WAU · exceptions",
-    welcome:
-      "PostHog bot. I watch downloads, active users, rage clicks, and planted crashes on Ripple.",
-    hints: ["downloads", "WAU", "exceptions", "funnel"],
-    topics: topics(
-      ["general", "general", "WAU"],
-      ["exceptions", "exceptions", "exceptions"],
-      ["funnel", "funnel", "funnel"],
-      ["downloads", "downloads", "downloads"],
-    ),
-  },
-  {
     id: "linear",
     name: "Linear",
     handle: "@linear",
     role: "Issues",
-    group: "connectors",
+    group: "shipping",
     connector: "linear",
     color: "#5E6AD2",
     initials: "LN",
@@ -145,7 +129,7 @@ export const BOTS: BotDef[] = [
     name: "GitHub",
     handle: "@github",
     role: "Code",
-    group: "connectors",
+    group: "shipping",
     connector: "github",
     color: "#24292F",
     initials: "GH",
@@ -162,30 +146,11 @@ export const BOTS: BotDef[] = [
     ),
   },
   {
-    id: "slack",
-    name: "Slack",
-    handle: "@slack",
-    role: "Comms",
-    group: "connectors",
-    connector: "slack",
-    color: "#E01E5A",
-    initials: "SL",
-    logo: "/logos/slack.svg",
-    subtitle: "Daily briefing delivery",
-    welcome:
-      "Slack bot. I deliver the daily briefing. Newsletter / investor email never goes out from here.",
-    hints: ["last briefing", "post briefing", "status"],
-    topics: topics(
-      ["general", "general", "last briefing"],
-      ["briefing-delivery", "briefing-delivery", "post briefing"],
-    ),
-  },
-  {
     id: "cursor",
     name: "Cursor",
     handle: "@cursor",
     role: "Coding",
-    group: "connectors",
+    group: "shipping",
     connector: "ollama",
     color: "#000000",
     initials: "CU",
@@ -201,21 +166,43 @@ export const BOTS: BotDef[] = [
     ),
   },
   {
+    id: "posthog",
+    name: "PostHog",
+    handle: "@posthog",
+    role: "Product",
+    group: "shipping",
+    connector: "posthog",
+    color: "#1D4AFF",
+    initials: "PH",
+    logo: "/logos/posthog.png",
+    subtitle: "Downloads · WAU · exceptions",
+    welcome:
+      "PostHog bot. I watch downloads, active users, rage clicks, and planted crashes on Ripple.",
+    hints: ["downloads", "WAU", "exceptions", "funnel"],
+    topics: topics(
+      ["general", "general", "WAU"],
+      ["exceptions", "exceptions", "exceptions"],
+      ["funnel", "funnel", "funnel"],
+      ["downloads", "downloads", "downloads"],
+    ),
+  },
+  {
     id: "linkedin",
     name: "LinkedIn",
     handle: "@linkedin",
-    role: "Social",
-    group: "business",
+    role: "Outreach CRM",
+    group: "outreach",
     connector: "linkedin",
     color: "#0A66C2",
     initials: "LI",
     logo: "/logos/linkedin.svg",
-    subtitle: "Founder posts · never auto-publishes",
+    subtitle: "Leads · contacts · posts · never auto-publishes",
     welcome:
-      "LinkedIn bot. I draft founder / product updates from metrics. Approval logs intent only — you publish yourself.",
-    hints: ["draft post", "show post", "approve post", "reject post"],
+      "LinkedIn is your outreach CRM. Draft founder posts and work leads/contacts here. Approval logs intent only — you publish yourself. Apify profile enrich is next.",
+    hints: ["draft post", "show leads", "approve post", "reject post"],
     topics: topics(
       ["general", "general", "draft post"],
+      ["leads", "leads", "show leads"],
       ["drafts", "drafts", "show post"],
       ["scheduled", "scheduled", "draft post"],
     ),
@@ -224,8 +211,8 @@ export const BOTS: BotDef[] = [
     id: "email",
     name: "Resend",
     handle: "@email",
-    role: "Inbox",
-    group: "business",
+    role: "Outbound",
+    group: "outreach",
     connector: "resend",
     color: "#000000",
     initials: "RE",
@@ -248,11 +235,49 @@ export const BOTS: BotDef[] = [
     ),
   },
   {
+    id: "investors",
+    name: "Investors",
+    handle: "#investors",
+    role: "Fundraising",
+    group: "outreach",
+    color: "#C2410C",
+    initials: "IV",
+    logo: "/logos/investors.svg",
+    subtitle: "Investor updates · never auto-sends",
+    welcome:
+      "Investor room. Draft or approve investor updates. Pair with @email / Resend to send after you approve.",
+    hints: ["show update", "draft update", "approve investor", "reject investor"],
+    topics: topics(
+      ["updates", "updates", "show update"],
+      ["asks", "asks", "draft update"],
+      ["approvals", "approvals", "approve investor"],
+    ),
+  },
+  {
+    id: "slack",
+    name: "Slack",
+    handle: "@slack",
+    role: "Comms",
+    group: "support",
+    connector: "slack",
+    color: "#E01E5A",
+    initials: "SL",
+    logo: "/logos/slack.svg",
+    subtitle: "Daily briefing delivery",
+    welcome:
+      "Slack bot. I deliver the daily briefing. Newsletter / investor email never goes out from here.",
+    hints: ["last briefing", "post briefing", "status"],
+    topics: topics(
+      ["general", "general", "last briefing"],
+      ["briefing-delivery", "briefing-delivery", "post briefing"],
+    ),
+  },
+  {
     id: "calendar",
     name: "Calendar",
     handle: "@calendar",
     role: "Schedule",
-    group: "business",
+    group: "support",
     connector: "calendar",
     color: "#EF4444",
     initials: "CA",
@@ -279,7 +304,7 @@ export const BOTS: BotDef[] = [
     name: "Notes",
     handle: "@notes",
     role: "Meeting notes",
-    group: "business",
+    group: "support",
     connector: "granola",
     color: "#0D9488",
     initials: "GN",
@@ -300,24 +325,77 @@ export const BOTS: BotDef[] = [
     ),
   },
   {
-    id: "investors",
-    name: "Investors",
-    handle: "#investors",
-    role: "Fundraising",
-    group: "business",
-    color: "#C2410C",
-    initials: "IV",
-    logo: "/logos/linkedin.svg",
-    subtitle: "Investor updates · never auto-sends",
+    id: "tiktok",
+    name: "TikTok",
+    handle: "@tiktok",
+    role: "Trends",
+    group: "marketing",
+    connector: "apify",
+    color: "#111111",
+    initials: "TT",
+    logo: "/logos/tiktok.svg",
+    subtitle: "Trend intel · Apify (coming)",
     welcome:
-      "Investor room. Draft or approve investor updates. Pair with @email / Resend to send after you approve.",
-    hints: ["show update", "draft update", "approve investor", "reject investor"],
+      "TikTok marketing bot. I’ll pull hashtag / creator signal via Apify (clockworks/tiktok-scraper) and turn it into content angles — drafts only, never auto-posts.",
+    hints: ["trend watch", "content angles", "status"],
     topics: topics(
-      ["updates", "updates", "show update"],
-      ["asks", "asks", "draft update"],
-      ["approvals", "approvals", "approve investor"],
+      ["general", "general", "status"],
+      ["trends", "trends", "trend watch"],
+      ["angles", "angles", "content angles"],
+    ),
+    comingSoon: true,
+  },
+  {
+    id: "twitter",
+    name: "X",
+    handle: "@x",
+    role: "Social listen",
+    group: "marketing",
+    connector: "apify",
+    color: "#0F1419",
+    initials: "X",
+    logo: "/logos/x.svg",
+    subtitle: "Social listen · Apify (coming)",
+    welcome:
+      "X / Twitter marketing bot. I’ll listen for keywords and competitor chatter via Apify (apidojo/tweet-scraper) and draft hooks — you approve before anything goes out.",
+    hints: ["listen", "hooks", "status"],
+    topics: topics(
+      ["general", "general", "status"],
+      ["listen", "listen", "listen"],
+      ["hooks", "hooks", "hooks"],
+    ),
+    comingSoon: true,
+  },
+  {
+    id: "stripe",
+    name: "Stripe",
+    handle: "@stripe",
+    role: "Finance",
+    group: "finance",
+    connector: "stripe",
+    color: "#635BFF",
+    initials: "ST",
+    logo: "/logos/stripe.png",
+    subtitle: "MRR · ARR · churn · subscribers",
+    welcome:
+      "Stripe bot. Ask for MRR, ARR run rate, logo churn, or subscriber counts. Test-mode only for the hackathon.",
+    hints: ["MRR", "churn", "subscribers", "ARR"],
+    topics: topics(
+      ["general", "general", "MRR"],
+      ["mrr", "mrr", "MRR"],
+      ["churn", "churn", "churn"],
+      ["subscribers", "subscribers", "subscribers"],
     ),
   },
+];
+
+export const BOT_GROUP_ORDER: BotGroup[] = [
+  "core",
+  "shipping",
+  "outreach",
+  "support",
+  "marketing",
+  "finance",
 ];
 
 export function getTopic(bot: BotDef, topicId?: string): TopicDef {
@@ -334,6 +412,7 @@ export function getBot(id: string | undefined): BotDef {
 export function connectorStatus(bot: BotDef): "mock" | "live" | "n/a" | "missing" {
   if (!bot.connector) return "n/a";
   if (bot.connector === "linkedin") return "n/a"; // draft-only, no Sprites connector
+  if (bot.connector === "apify") return bot.comingSoon ? "n/a" : "missing";
   if (bot.connector === "granola") {
     if (MOCK) return "mock";
     return process.env.GRANOLA_API_KEY?.trim() ? "live" : "mock";

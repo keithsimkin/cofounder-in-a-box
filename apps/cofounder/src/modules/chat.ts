@@ -772,6 +772,21 @@ async function replyLinkedIn(
     };
   }
 
+  if (/\bleads?\b/.test(lower) || /\bcontacts?\b/.test(lower)) {
+    return {
+      reply: [
+        "Outreach CRM — sample leads (Apify LinkedIn enrich next):",
+        "",
+        "1. Emma Johansson · Nordic Soft AB · LinkedIn · HOT · 9/10",
+        "2. Ethan Wilson · Travel Ventures · Website · OPEN · 6/10",
+        "3. Ava Chen · Lattice Labs · X · NEW · 8/10",
+        "",
+        "Say “draft post” for a founder update, or open Today → Leads on the desk.",
+      ].join("\n"),
+      actions: ["leads"],
+    };
+  }
+
   if (/\b(draft|write|create|post|update)\b/.test(lower) || lower === "draft post") {
     let metrics = state.latestMetrics;
     if (!metrics) {
@@ -1112,10 +1127,49 @@ async function routeBot(
       return replyNotes(message);
     case "investors":
       return replyInvestors(message);
+    case "tiktok":
+      return replyMarketingStub(
+        "TikTok",
+        "clockworks/tiktok-scraper",
+        message,
+        "trend watch",
+      );
+    case "twitter":
+      return replyMarketingStub(
+        "X",
+        "apidojo/tweet-scraper",
+        message,
+        "listen",
+      );
     case "cofounder":
     default:
       return replyCofounder(message, tickAuthorized);
   }
+}
+
+function replyMarketingStub(
+  name: string,
+  actor: string,
+  message: string,
+  primaryHint: string,
+): BotReply {
+  const lower = message.toLowerCase();
+  if (/\bstatus\b/.test(lower)) {
+    return {
+      reply: `${name} is wired in the Marketing alley. Live Apify runs (${actor}) land next — until then I keep drafts offline so nothing posts without you.`,
+      actions: ["status"],
+    };
+  }
+  if (/\b(trend|listen|hook|angle|content)\b/.test(lower)) {
+    return {
+      reply: `Noted. I’ll treat “${primaryHint}” as the brief once Apify is connected. For now, draft content still goes through @linkedin / @email with your approval.`,
+      actions: ["stub"],
+    };
+  }
+  return {
+    reply: `${name} marketing bot (Apify ${actor}). Say “${primaryHint}” or “status”. I never auto-post.`,
+    actions: ["welcome"],
+  };
 }
 
 async function replyNotes(message: string): Promise<BotReply> {
