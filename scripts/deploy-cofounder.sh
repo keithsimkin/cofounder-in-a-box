@@ -11,13 +11,16 @@ tar -C "$ROOT/apps/cofounder" -cf - \
 
 sprite -s "$SPRITE" exec -- bash -lc 'cd /home/sprite/cofounder && npm install'
 sprite -s "$SPRITE" exec -- bash -lc '
-  # Default to mock connectors until dashboard connectors are granted
-  export MOCK_CONNECTORS="${MOCK_CONNECTORS:-1}"
+  # MOCK_CONNECTORS=0 uses live Sprites gateway when connectors are granted
+  export MOCK_CONNECTORS="${MOCK_CONNECTORS:-0}"
   export TICK_SECRET="${TICK_SECRET:-dev-tick-secret}"
   export PORT=8080
-  sprite-env services destroy cofounder 2>/dev/null || true
-  sprite-env services create cofounder --http-port 8080 --cwd /home/sprite/cofounder --env MOCK_CONNECTORS=$MOCK_CONNECTORS --env TICK_SECRET=$TICK_SECRET --env PORT=8080 -- \
-    npm start
+  export PUBLIC_URL="${PUBLIC_URL:-https://cofounder-b635i.sprites.app}"
+  cd /home/sprite/cofounder && npm run build
+  sprite-env services delete cofounder 2>/dev/null || true
+  sprite-env services create cofounder --http-port 8080 --dir /home/sprite/cofounder \
+    --env MOCK_CONNECTORS=$MOCK_CONNECTORS,TICK_SECRET=$TICK_SECRET,PORT=$PORT,PUBLIC_URL=$PUBLIC_URL \
+    --cmd npm --args start --duration 8s
 '
 sprite -s "$SPRITE" info
 echo "Agent should be at the Sprite URL — open / for approval UI"
