@@ -178,7 +178,7 @@
       .dash-item .ico {
         width: 18px; height: 18px; display: grid; place-items: center; color: #8a92a1;
       }
-      .dash-item.active .ico { color: var(--crm); }
+      .dash-item.active .ico { color: var(--accent); }
       .dash-item .ico svg {
         width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7;
         stroke-linecap: round; stroke-linejoin: round;
@@ -188,7 +188,7 @@
         font-size: 0.7rem; font-weight: 650;
       }
       .nav-count.hot {
-        background: var(--crm-soft); color: var(--crm-ink);
+        background: var(--accent-soft); color: var(--accent);
         border-radius: 999px; padding: 1px 7px;
       }
       .nav-label {
@@ -219,9 +219,14 @@
         background: var(--crm-soft); border-radius: 999px; padding: 2px 6px;
       }
       .bot-dot {
-        width: 6px; height: 6px; border-radius: 50%; background: var(--crm);
-        box-shadow: 0 0 0 2px rgba(232, 93, 4, 0.18);
+        width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+        box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.18);
       }
+      html[data-theme="dark"] .bot-dot {
+        box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.2);
+      }
+      .bot-dot.missing { background: var(--muted); box-shadow: none; }
+      .bot-dot.mock { background: var(--orange); }
       .channels { padding: 0 0 2px 30px; display: grid; gap: 1px; }
       .channel {
         width: 100%; border: 0; background: transparent; text-align: left;
@@ -308,9 +313,12 @@
       }
       .chip.icon-chip { padding: 8px 10px; color: var(--muted); }
       .chip.primary {
-        background: var(--crm); border-color: var(--crm); color: #fff;
+        background: var(--accent); border-color: var(--accent); color: #fff;
       }
-      .chip.primary:hover { background: #cf4f03; border-color: #cf4f03; color: #fff; }
+      .chip.primary:hover { background: #0b5f59; border-color: #0b5f59; color: #fff; }
+      html[data-theme="dark"] .chip.primary:hover {
+        background: #0f766e; border-color: #0f766e;
+      }
       .chip.crm {
         background: var(--crm); border-color: var(--crm); color: #fff;
       }
@@ -339,9 +347,10 @@
         text-transform: uppercase; letter-spacing: 0.05em;
       }
       .kpi .k-icon {
-        width: 24px; height: 24px; border-radius: 7px; background: var(--crm-soft);
-        display: grid; place-items: center; color: var(--crm);
+        width: 24px; height: 24px; border-radius: 7px; background: var(--accent-soft);
+        display: grid; place-items: center; color: var(--accent);
       }
+      .kpi .k-icon.lead { background: var(--crm-soft); color: var(--crm); }
       .kpi .k-icon.svg-soft { background: var(--panel-2); color: var(--soft); }
       .kpi .k-icon svg {
         width: 13px; height: 13px; stroke: currentColor; fill: none;
@@ -353,8 +362,9 @@
       }
       .kpi .k-sub { display: block; font-size: 0.68rem; color: var(--muted); margin-top: 4px; grid-column: 1; }
       .kpi .spark {
-        width: 72px; height: 34px; color: var(--crm); opacity: 0.9;
+        width: 72px; height: 34px; color: var(--accent); opacity: 0.9;
       }
+      .kpi .spark.lead { color: var(--crm); }
       .kpi .up { color: var(--green); font-weight: 650; }
       .kpi .down { color: var(--red); font-weight: 650; }
 
@@ -411,6 +421,63 @@
       .theme-btn .icon-moon { display: none; }
       html[data-theme="dark"] .theme-btn .icon-sun { display: none; }
       html[data-theme="dark"] .theme-btn .icon-moon { display: block; }
+
+      /* Settings */
+      .settings-grid {
+        display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+        gap: 14px; align-items: start; margin-bottom: 16px;
+      }
+      @media (max-width: 1080px) { .settings-grid { grid-template-columns: 1fr; } }
+      .conn-list { display: grid; gap: 8px; }
+      .conn-row {
+        display: grid; grid-template-columns: 1fr auto; gap: 10px 14px;
+        align-items: center; background: var(--panel); border: 1px solid var(--line);
+        border-radius: 12px; padding: 12px 14px; box-shadow: var(--shadow-sm);
+      }
+      .conn-row .why { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+      .conn-row .meta {
+        display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px;
+      }
+      .conn-row code {
+        font-size: 0.68rem; background: var(--panel-2); padding: 2px 6px; border-radius: 6px;
+        color: var(--soft);
+      }
+      .pill.live { background: var(--tint-green); color: var(--green); }
+      .pill.mock { background: var(--tint-amber); color: var(--orange); }
+      .pill.missing { background: var(--tint-red); color: var(--red); }
+      .pill.na { background: var(--tint-slate); color: var(--muted); }
+      .check-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+      .check-list li {
+        display: flex; gap: 10px; align-items: flex-start;
+        font-size: 0.8rem; color: var(--soft); line-height: 1.4;
+      }
+      .check-list li i {
+        width: 16px; height: 16px; border-radius: 50%; flex: none; margin-top: 1px;
+        border: 1.5px solid var(--line-strong); display: grid; place-items: center;
+        font-size: 0.55rem; font-style: normal; font-weight: 800;
+      }
+      .check-list li.done { color: var(--ink); }
+      .check-list li.done i {
+        background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+      }
+      .settings-note {
+        margin: 0 0 14px; padding: 12px 14px; border-radius: 12px;
+        background: var(--accent-soft); border: 1px solid var(--line);
+        font-size: 0.78rem; color: var(--soft); line-height: 1.45;
+      }
+      .field-row {
+        display: grid; gap: 6px; margin-top: 10px;
+      }
+      .field-row label {
+        font-size: 0.68rem; font-weight: 700; color: var(--muted);
+        text-transform: uppercase; letter-spacing: 0.04em;
+      }
+      .field-row input {
+        border: 1px solid var(--line); background: var(--bg); border-radius: 10px;
+        padding: 10px 12px; font-size: 0.84rem; outline: none;
+      }
+      .field-row input:focus { border-color: var(--accent); }
+      .field-row .hint { font-size: 0.7rem; color: var(--muted); }
       .score-bar span { margin-left: 6px; font-size: 0.68rem; color: var(--muted); font-weight: 650; }
 
       .today-grid {
@@ -758,9 +825,12 @@
       }
       .ghost-btn:hover { background: var(--panel-2); color: var(--ink); }
       .ghost-btn.primary {
-        background: var(--crm); border-color: var(--crm); color: #fff;
+        background: var(--accent); border-color: var(--accent); color: #fff;
       }
-      .ghost-btn.primary:hover { background: #cf4f03; border-color: #cf4f03; color: #fff; }
+      .ghost-btn.primary:hover { background: #0b5f59; border-color: #0b5f59; color: #fff; }
+      html[data-theme="dark"] .ghost-btn.primary:hover {
+        background: #0f766e; border-color: #0f766e;
+      }
       .pill {
         display: inline-flex; align-items: center; gap: 4px;
         padding: 2px 8px; border-radius: 6px; font-size: 0.62rem; font-weight: 700;
@@ -998,6 +1068,10 @@
               <span class="ico"><svg viewBox="0 0 24 24"><path d="M7 4.5h7.5L18.5 8v11.5a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19.5v-13A1.5 1.5 0 0 1 7 4.5z"/><path d="M14 4.8V8h3.4M8.5 12h7M8.5 15.5h5"/></svg></span>
               <span>Notes</span>
             </button>
+            <button type="button" class="dash-item" data-folder="settings">
+              <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+              <span>Settings</span>
+            </button>
             <div id="alley-nav"></div>
           </div>
           <div class="side-foot">
@@ -1086,6 +1160,7 @@
         revenue: `<svg viewBox="0 0 24 24"><path d="M4 18V7M4 18h16"/><path d="M7.5 14.5v-3M11.5 14.5V9M15.5 14.5v-5M19 14.5v-7"/></svg>`,
         product: `<svg viewBox="0 0 24 24"><path d="M5 8.5 12 4.5l7 4v7l-7 4-7-4v-7z"/><path d="M12 12.5v7M5 8.5l7 4 7-4"/></svg>`,
         deals: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25"/><path d="M12 7.2v9.6M14.6 9.2c-.5-.8-1.4-1.3-2.6-1.3-1.7 0-2.8 1-2.8 2.3 0 3.2 5.4 1.5 5.4 4.5 0 1.3-1.1 2.4-2.9 2.4-1.3 0-2.3-.6-2.8-1.5"/></svg>`,
+        settings: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>`,
       };
 
       const FOLDERS = [
@@ -1093,6 +1168,7 @@
         { id: "board", label: "Board", icon: "board", botId: "linear", topicId: "open-issues", countKey: "board" },
         { id: "meetings", label: "Meetings", icon: "meetings", botId: "calendar", topicId: "today" },
         { id: "notes", label: "Notes", icon: "notes", botId: "notes", topicId: "recent", countKey: "notes" },
+        { id: "settings", label: "Settings", icon: "settings", botId: "cofounder", topicId: "general" },
         { id: "inbox", label: "Inbox", icon: "inbox", botId: "cofounder", topicId: "approvals", countKey: "inbox" },
         { id: "mail", label: "Mail", icon: "mail", botId: "email", topicId: "inbox", countKey: "mail" },
         { id: "revenue", label: "Revenue", icon: "revenue", botId: "stripe", topicId: "mrr" },
@@ -1121,6 +1197,7 @@
 
       let bots = [];
       let state = null;
+      let connectors = null;
       let folderId = "today";
       let currentBotId = "cofounder";
       let currentTopicId = "daily-briefing";
@@ -1335,9 +1412,9 @@
         const qualified = DEMO_LEADS.filter((l) => l.status === "qualified" || l.status === "hot").length;
         return `<div class="kpis">
           <div class="kpi">
-            <div class="k-top"><span class="k-icon">${iconHtml("deals")}</span>New leads</div>
+            <div class="k-top"><span class="k-icon lead">${iconHtml("deals")}</span>New leads</div>
             <div><strong>${leads}</strong><span class="k-sub"><span class="up">▲ 1.2%</span> · Outreach CRM</span></div>
-            ${sparkSvg(1)}
+            ${sparkSvg(1).replace('class="spark"', 'class="spark lead"')}
           </div>
           <div class="kpi">
             <div class="k-top"><span class="k-icon">${iconHtml("revenue")}</span>MRR</div>
@@ -1441,11 +1518,16 @@
                       `<button type="button" class="channel ${botActive && currentTopicId === t.id ? "active" : ""}" data-bot="${escapeAttr(b.id)}" data-topic="${escapeAttr(t.id)}">${escapeHtml(t.label)}</button>`,
                   )
                   .join("");
+                const st = b.status || (b.comingSoon ? "n/a" : "mock");
+                const dot =
+                  b.comingSoon || st === "n/a"
+                    ? `<span class="soon">soon</span>`
+                    : `<span class="bot-dot ${st === "live" ? "" : st === "missing" ? "missing" : "mock"}" title="${escapeAttr(st)}"></span>`;
                 return `<div class="bot-block">
                   <button type="button" class="bot-head ${botActive ? "active" : ""}" data-bot="${escapeAttr(b.id)}" data-topic="${escapeAttr((b.topics || [])[0]?.id || "general")}">
                     <span class="av">${b.logo ? `<img src="${escapeAttr(b.logo)}" alt="" />` : escapeHtml(b.initials || "?")}</span>
                     <span>${escapeHtml(b.name)}</span>
-                    ${b.comingSoon ? `<span class="soon">soon</span>` : `<span class="bot-dot" title="Ready"></span>`}
+                    ${dot}
                   </button>
                   <div class="channels">${topics}</div>
                 </div>`;
@@ -1818,6 +1900,87 @@
           : `<div class="empty">No investor drafts</div>`;
       }
 
+      function statusPill(status) {
+        const s = String(status || "missing");
+        const cls =
+          s === "live" ? "live" : s === "mock" ? "mock" : s === "n/a" ? "na" : "missing";
+        return `<span class="pill ${cls}">${escapeHtml(s)}</span>`;
+      }
+
+      function renderSettings() {
+        const c = connectors;
+        if (!c) {
+          return `<div class="empty">Loading connectors…</div>`;
+        }
+        const secret = document.getElementById("tick-secret")?.value || "dev-tick-secret";
+        const live = c.liveCount || 0;
+        const rows = (c.bots || [])
+          .map((b) => {
+            const id = b.connectionId
+              ? `<code>${escapeHtml(String(b.connectionId).slice(0, 10))}…</code>`
+              : `<span class="muted">no connection id</span>`;
+            return `<div class="conn-row">
+              <div>
+                <strong>${escapeHtml(b.label)}</strong>
+                <div class="why">${escapeHtml(b.why)}${b.required ? " · required for submit" : ""}</div>
+                <div class="meta">${statusPill(b.status)} <span class="pill">${escapeHtml(b.group || "")}</span> ${id}</div>
+              </div>
+              <a class="ghost-btn" href="${escapeAttr(c.dashboard || "https://fly.io/dashboard")}" target="_blank" rel="noreferrer">Dashboard</a>
+            </div>`;
+          })
+          .join("");
+        const checks = (c.checklist || [])
+          .map(
+            (item) =>
+              `<li class="${item.done ? "done" : ""}"><i>${item.done ? "✓" : ""}</i><span>${escapeHtml(item.label)}</span></li>`,
+          )
+          .join("");
+        return `
+          <p class="settings-note">${escapeHtml(c.note || "Provider keys stay in Fly Connectors — never on the Sprite.")}</p>
+          <div class="settings-grid">
+            <div class="card">
+              <p class="card-kicker">Sprite · cloud agent</p>
+              <h2>${escapeHtml(c.sprite || "cofounder")}</h2>
+              <div class="meta">
+                <span>${c.mock ? statusPill("mock") : statusPill(live ? "live" : "missing")}</span>
+                <span>${live} live · ${c.connectionCount || 0} discovered</span>
+                <span>${c.scannedAt ? "Scanned " + escapeHtml(timeLabel(c.scannedAt)) : "Not scanned"}</span>
+              </div>
+              <div class="body">${
+                c.publicUrl
+                  ? `Public URL: <a href="${escapeAttr(c.publicUrl)}" target="_blank" rel="noreferrer">${escapeHtml(c.publicUrl)}</a>`
+                  : "PUBLIC_URL not set on service."
+              }</div>
+              <div class="row-actions">
+                <button class="ghost-btn primary" type="button" data-rescan>Rescan connectors</button>
+                <a class="ghost-btn" href="${escapeAttr(c.docs || "https://docs.fly.io/sprites/concepts/connectors")}" target="_blank" rel="noreferrer">How connectors work</a>
+                <a class="ghost-btn" href="${escapeAttr(c.hacksgiving || "https://fly.io/hacksgiving/")}" target="_blank" rel="noreferrer">Hacksgiving</a>
+              </div>
+              <div class="field-row">
+                <label for="settings-tick">Tick secret (browser → /tick)</label>
+                <input id="settings-tick" type="password" value="${escapeAttr(secret)}" autocomplete="off" />
+                <span class="hint">Must match <code>TICK_SECRET</code> on the Sprite service. Sprite hint: ${escapeHtml(c.tickSecretHint || "—")}. Never put GitHub/Stripe keys here.</span>
+              </div>
+            </div>
+            <div class="card">
+              <p class="card-kicker">Hacksgiving checklist</p>
+              <h2>Ship-ready?</h2>
+              <ul class="check-list">${checks || "<li>No checklist</li>"}</ul>
+              <div class="row-actions" style="margin-top:14px">
+                <button class="ghost-btn primary" type="button" id="btn-settings-tick">Run tick</button>
+                <a class="ghost-btn" href="${escapeAttr(c.dashboard || "https://fly.io/dashboard")}" target="_blank" rel="noreferrer">Open Fly dashboard</a>
+              </div>
+              <div class="body" style="margin-top:12px">
+                Local exceptions: Granola ${c.granola ? "keyed" : "unset"} · Telegram ${c.telegram ? "on" : "off"}
+              </div>
+            </div>
+          </div>
+          <div class="section-head"><h3>Sprites connectors</h3><span>Org credentials · gateway only</span><div class="spacer"></div>
+            <button class="ghost-btn" type="button" data-rescan>Rescan</button></div>
+          <div class="conn-list">${rows || `<div class="empty">No connector targets</div>`}</div>
+        `;
+      }
+
       function renderMetrics() {
         const m = state?.latestMetrics;
         const issues = state?.issues || [];
@@ -1859,6 +2022,7 @@
           board: ["Board", "Shipping · Linear activity · PRs need your merge"],
           meetings: ["Meetings", "Support · agenda + Granola notes"],
           notes: ["Notes", "Support · Granola summaries"],
+          settings: ["Settings", "Sprites connectors · tick secret · no keys on the box"],
           inbox: ["Inbox", "Approvals — nothing sends without you"],
           mail: ["Mail", "Outreach · Resend drafts"],
           revenue: ["Revenue", "Finance · Stripe test metrics"],
@@ -1878,6 +2042,7 @@
         else if (folderId === "board") html = renderBoardHtml(false);
         else if (folderId === "meetings") html = renderMeetings();
         else if (folderId === "notes") html = renderNotes();
+        else if (folderId === "settings") html = renderSettings();
         else if (folderId === "inbox" || folderId === "mail") html = renderInbox();
         else if (folderId === "deals") html = renderDeals();
         else if (folderId === "revenue" || folderId === "product") html = renderMetrics();
@@ -1885,6 +2050,26 @@
 
         root.innerHTML = html;
         bindWorkspace(root);
+        if (folderId === "settings") bindSettings(root);
+      }
+
+      function bindSettings(root) {
+        root.querySelectorAll("[data-rescan]").forEach((btn) => {
+          btn.onclick = () => refreshConnectors(true);
+        });
+        const tickField = root.querySelector("#settings-tick");
+        if (tickField) {
+          tickField.value = document.getElementById("tick-secret")?.value || "";
+          tickField.oninput = () => {
+            const side = document.getElementById("tick-secret");
+            if (side) side.value = tickField.value;
+          };
+        }
+        root.querySelector("#btn-settings-tick")?.addEventListener("click", () => {
+          const side = document.getElementById("tick-secret");
+          if (side && tickField) side.value = tickField.value;
+          runTick();
+        });
       }
 
       function bindWorkspace(root) {
@@ -2150,6 +2335,25 @@
         bots = ((await (await fetch("/api/bots")).json()).bots) || [];
       }
 
+      async function refreshConnectors(force = false) {
+        const status = document.getElementById("run-status");
+        if (status && force) status.textContent = "Rescanning connectors…";
+        try {
+          const url = force ? "/api/connectors/refresh" : "/api/connectors";
+          const res = await fetch(url, { method: force ? "POST" : "GET" });
+          connectors = await res.json();
+          if (status && force) {
+            status.textContent = connectors.mock
+              ? "Mock mode — fixtures only"
+              : `Rescan ok · ${connectors.liveCount || 0} live · ${connectors.connectionCount || 0} discovered`;
+          }
+        } catch (err) {
+          if (status) status.textContent = String(err);
+        }
+        if (folderId === "settings") renderWorkspace();
+        renderAlley();
+      }
+
       async function loadState() {
         state = await (await fetch("/api/state")).json();
         if (!state.board) {
@@ -2339,6 +2543,7 @@
       applyTheme(currentTheme());
       (async () => {
         await loadBots();
+        await refreshConnectors(false);
         await loadState();
         renderChatChrome();
         await refillFeed();

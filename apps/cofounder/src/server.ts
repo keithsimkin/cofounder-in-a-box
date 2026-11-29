@@ -185,24 +185,47 @@ app.get("/api/bots", async (_req, res) => {
   res.json({ bots: listBotsPublic(), mock: MOCK });
 });
 
-/** Connected + available Sprites connectors (from gateway/list). */
-app.get("/api/connectors", async (_req, res) => {
-  const discovered = await refreshConnections(true);
-  const needed: Array<{ key: GatewayProvider; label: string; why: string }> = [
-    { key: "github", label: "GitHub", why: "Fix PRs · never merges" },
-    { key: "stripe", label: "Stripe", why: "MRR / ARR / churn" },
-    { key: "linear", label: "Linear", why: "Issues from product signals" },
-    { key: "posthog", label: "PostHog (Custom API)", why: "Downloads · WAU · exceptions" },
-    { key: "slack_bot", label: "Slack (Bot)", why: "Daily briefing delivery" },
-    { key: "resend", label: "Resend", why: "Approve-then-send email" },
-    { key: "ollama", label: "Ollama", why: "Primary AI provider (Cloud via Sprites)" },
-    { key: "openai", label: "OpenAI", why: "Fallback LLM if Ollama missing" },
-    { key: "openrouter", label: "OpenRouter", why: "Fallback LLM if available" },
+function connectorsPayload(discovered: ReturnType<typeof listDiscovered>) {
+  const needed: Array<{
+    key: GatewayProvider;
+    label: string;
+    why: string;
+    group: string;
+    required: boolean;
+  }> = [
+    { key: "github", label: "GitHub", why: "Fix PRs · never merges", group: "shipping", required: true },
+    { key: "linear", label: "Linear", why: "Issues from product signals", group: "shipping", required: false },
+    { key: "stripe", label: "Stripe", why: "MRR / ARR / churn", group: "finance", required: false },
+    { key: "posthog", label: "PostHog (Custom API)", why: "Downloads · WAU · exceptions", group: "shipping", required: false },
+    { key: "slack_bot", label: "Slack (Bot)", why: "Daily briefing delivery", group: "support", required: false },
+    { key: "resend", label: "Resend", why: "Approve-then-send email", group: "outreach", required: false },
+    { key: "ollama", label: "Ollama", why: "Primary AI via Sprites gateway", group: "core", required: false },
+    { key: "openai", label: "OpenAI", why: "Fallback LLM", group: "core", required: false },
+    { key: "openrouter", label: "OpenRouter", why: "Fallback LLM", group: "core", required: false },
   ];
-  res.json({
+  const bots = needed.map((n) => ({
+    ...n,
+    status: providerStatus(n.key),
+    connectionId: connectionId(n.key) || null,
+  }));
+  const liveCount = bots.filter((b) => b.status === "live").length;
+  return {
     mock: MOCK,
+    at: new Date().toISOString(),
+    scannedAt: discovered.at ? new Date(discovered.at).toISOString() : null,
+    publicUrl: process.env.PUBLIC_URL || null,
+    sprite: "cofounder",
+    tickSecretConfigured: Boolean(process.env.TICK_SECRET),
+    tickSecretHint: TICK_SECRET === "dev-tick-secret" ? "dev-tick-secret" : "(custom)",
+    granola: granolaConfigured(),
+    telegram: telegramConfigured(),
     dashboard: "https://fly.io/dashboard",
+    connectorsDashboard: "https://fly.io/dashboard",
+    docs: "https://docs.fly.io/sprites/concepts/connectors",
+    hacksgiving: "https://fly.io/hacksgiving/",
     llm: "ollama",
+    liveCount,
+    connectionCount: discovered.connections.length,
     connections: discovered.connections,
     available: discovered.available.filter((a) =>
       [
@@ -217,14 +240,52 @@ app.get("/api/connectors", async (_req, res) => {
         "openrouter",
         "custom_api",
         "agentmail",
+        "apify",
       ].includes(a.provider),
     ),
-    bots: needed.map((n) => ({
-      ...n,
-      status: providerStatus(n.key),
-      connectionId: connectionId(n.key) || null,
-    })),
-  });
+    bots,
+    checklist: [
+      {
+        id: "sprite",
+        label: "Agent runs on Sprite cofounder",
+        done: true,
+      },
+      {
+        id: "mock",
+        label: "MOCK_CONNECTORS off (live gateway)",
+        done: !MOCK,
+      },
+      {
+        id: "connector",
+        label: "At least one Sprites connector live",
+        done: liveCount > 0,
+      },
+      {
+        id: "github",
+        label: "GitHub connector granted to cofounder",
+        done: providerStatus("github") === "live",
+      },
+      {
+        id: "tick",
+        label: "Tick secret set on Sprite service",
+        done: Boolean(process.env.TICK_SECRET),
+      },
+    ],
+    note:
+      "Provider API keys stay in the Fly Connectors dashboard — never pasted into Sprite env. This page only rescans gateway/list and shows status.",
+  };
+}
+
+/** Connected + available Sprites connectors (from gateway/list). */
+app.get("/api/connectors", async (_req, res) => {
+  const discovered = await refreshConnections(true);
+  res.json(connectorsPayload(discovered));
+});
+
+/** Force a fresh gateway/list scan (Settings → Rescan). */
+app.post("/api/connectors/refresh", async (_req, res) => {
+  const discovered = await refreshConnections(true);
+  res.json(connectorsPayload(discovered));
 });
 
 app.get("/api/threads/:botId", (req, res) => {
