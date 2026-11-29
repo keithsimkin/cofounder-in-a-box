@@ -44,6 +44,8 @@ export type TrackedIssue = {
   state?: IssueWorkflowState;
   stateName?: string;
   identifier?: string;
+  /** When set (e.g. after board DnD), wins over derived column from state/PR. */
+  boardColumn?: BoardColumnId;
 };
 
 export type MeetingNote = {

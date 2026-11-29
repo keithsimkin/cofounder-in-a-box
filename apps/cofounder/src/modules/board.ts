@@ -79,6 +79,7 @@ export function columnForIssue(
   issue: TrackedIssue,
   prs: TrackedPr[],
 ): BoardColumnId {
+  if (issue.boardColumn) return issue.boardColumn;
   const pr = linkedPr(issue, prs);
   const state = issue.state || "unstarted";
 

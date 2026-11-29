@@ -6,7 +6,12 @@ import { runTick, getPublicState } from "./modules/tick.js";
 import { collectMetrics, formatMetricsReport } from "./modules/metrics.js";
 import { handleChat, getThread } from "./modules/chat.js";
 import { listBotsPublic, getBot } from "./modules/bots.js";
-import { loadState, saveState } from "./lib/store.js";
+import {
+  loadState,
+  saveState,
+  type BoardColumnId,
+  type IssueWorkflowState,
+} from "./lib/store.js";
 import { ensureDemoSeed } from "./modules/seed.js";
 import { buildBoard } from "./modules/board.js";
 import {
@@ -142,6 +147,53 @@ app.get("/api/board", (_req, res) => {
     issues: state.issues,
     prs: state.prs,
     at: new Date().toISOString(),
+  });
+});
+
+const BOARD_COLUMNS_VALID: BoardColumnId[] = [
+  "triage",
+  "doing",
+  "needs_pr",
+  "in_review",
+  "done",
+];
+
+const COLUMN_TO_WORKFLOW: Record<
+  BoardColumnId,
+  { state: IssueWorkflowState; stateName: string }
+> = {
+  triage: { state: "triage", stateName: "Triage" },
+  doing: { state: "started", stateName: "In Progress" },
+  needs_pr: { state: "needs_pr", stateName: "Needs PR" },
+  in_review: { state: "started", stateName: "In Review" },
+  done: { state: "completed", stateName: "Done" },
+};
+
+app.post("/api/board/move", (req, res) => {
+  const issueId = String(req.body?.issueId || "");
+  const column = req.body?.column as BoardColumnId;
+  if (!issueId || !BOARD_COLUMNS_VALID.includes(column)) {
+    return res.status(400).json({
+      error: "issueId and column (triage|doing|needs_pr|in_review|done) required",
+    });
+  }
+  const state = loadState();
+  const issue = state.issues.find(
+    (i) => i.linearId === issueId || i.identifier === issueId,
+  );
+  if (!issue) return res.status(404).json({ error: "issue not found" });
+
+  const mapped = COLUMN_TO_WORKFLOW[column];
+  issue.boardColumn = column;
+  issue.state = mapped.state;
+  issue.stateName = mapped.stateName;
+
+  saveState(state);
+  const publicState = getPublicState();
+  res.json({
+    ok: true,
+    board: buildBoard(loadState()),
+    state: publicState,
   });
 });
 

@@ -67,7 +67,7 @@
       }
       html[data-theme="dark"] {
         --bg: #000000;
-        --side: #000000;
+        --side: #050505;
         --panel: #0a0a0a;
         --panel-2: #141414;
         --line: rgba(255, 255, 255, 0.1);
@@ -733,6 +733,238 @@
         stroke-width: 2; stroke-linecap: round;
       }
 
+      /* Linear / Intray issue shell */
+      .issue-shell {
+        display: flex; flex: 1; min-height: 0;
+        border: 1px solid var(--line); border-radius: 14px;
+        overflow: hidden; background: var(--panel);
+        min-height: min(68vh, 720px);
+      }
+      .issue-mid {
+        width: min(380px, 42vw); flex: none;
+        display: flex; flex-direction: column; min-height: 0;
+        border-right: 1px solid var(--line); background: var(--bg);
+      }
+      .issue-mid .issue-toolbar {
+        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        padding: 12px 12px 8px; border-bottom: 1px solid var(--line);
+      }
+      .issue-mid .issue-toolbar .search-box { min-width: 0; flex: 1; padding: 6px 9px; }
+      .issue-mid .issue-sections { flex: 1; overflow: auto; padding: 6px 0 12px; }
+      .issue-sec-label {
+        display: flex; align-items: center; gap: 8px;
+        padding: 10px 14px 6px; font-size: 0.66rem; font-weight: 700;
+        color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;
+      }
+      .issue-sec-label .count {
+        margin-left: auto; font-size: 0.62rem; font-weight: 700; color: var(--soft);
+        background: var(--panel-2); border: 1px solid var(--line);
+        border-radius: 999px; padding: 1px 7px; text-transform: none; letter-spacing: 0;
+      }
+      .issue-list { display: flex; flex-direction: column; }
+      .issue-row {
+        display: grid; grid-template-columns: 34px minmax(0, 1fr) auto;
+        gap: 10px; align-items: start; width: 100%; text-align: left;
+        padding: 10px 14px 10px 12px; border: 0; border-left: 2px solid transparent;
+        background: transparent; color: inherit; cursor: pointer;
+        position: relative;
+      }
+      .issue-row:hover { background: var(--hover); }
+      .issue-row.active {
+        background: var(--elevated);
+        border-left-color: var(--accent);
+        box-shadow: inset 0 0 0 1px var(--line);
+      }
+      .issue-row .av {
+        width: 34px; height: 34px; border-radius: 50%; flex: none;
+        display: grid; place-items: center; font-size: 0.62rem; font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+      .issue-row .body { min-width: 0; }
+      .issue-row .meta-line {
+        display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+        font-size: 0.64rem; color: var(--muted); margin-bottom: 2px;
+      }
+      .issue-row .meta-line .id { font-weight: 700; color: var(--soft); }
+      .issue-row .title {
+        font-size: 0.8rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.35;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .issue-row .preview {
+        margin: 3px 0 0; font-size: 0.68rem; color: var(--muted); line-height: 1.35;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .issue-row .aside {
+        display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+        font-size: 0.62rem; color: var(--muted); flex: none;
+      }
+      .issue-board-pane {
+        flex: 1.35; min-width: 0; min-height: 0; overflow: auto;
+        padding: 12px; background: var(--bg);
+        border-right: 1px solid var(--line);
+      }
+      .issue-board-pane .board { min-width: 980px; }
+      .issue-detail {
+        flex: 1; min-width: 0; min-height: 0; overflow: auto;
+        padding: 18px 22px 28px; background: var(--panel);
+      }
+      .issue-detail .detail-empty {
+        height: 100%; min-height: 240px; display: grid; place-items: center;
+        color: var(--muted); font-size: 0.82rem; text-align: center; padding: 24px;
+      }
+      .issue-detail .detail-toolbar {
+        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .issue-detail .detail-toolbar .spacer { flex: 1; }
+      .issue-detail .detail-kicker {
+        margin: 0 0 6px; font-size: 0.68rem; font-weight: 700; color: var(--muted);
+        letter-spacing: 0.02em;
+      }
+      .issue-detail h2 {
+        margin: 0 0 12px; font-size: 1.35rem; font-weight: 700;
+        letter-spacing: -0.03em; line-height: 1.25;
+      }
+      .issue-props {
+        display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+      }
+      .issue-props .prop {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 5px 10px; border-radius: 8px;
+        background: var(--panel-2); border: 1px solid var(--line);
+        font-size: 0.7rem; color: var(--soft);
+      }
+      .issue-props .prop strong { color: var(--ink); font-weight: 650; }
+      .issue-detail .detail-body {
+        font-size: 0.84rem; color: var(--soft); line-height: 1.55;
+        margin: 0 0 20px; white-space: pre-wrap;
+      }
+      .issue-activity { margin: 0 0 18px; }
+      .issue-activity h4 {
+        margin: 0 0 10px; font-size: 0.72rem; font-weight: 700;
+        color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;
+      }
+      .act-row {
+        display: grid; grid-template-columns: 12px 1fr; gap: 10px;
+        padding: 8px 0; border-top: 1px solid var(--line);
+        font-size: 0.76rem; color: var(--soft);
+      }
+      .act-row .dot {
+        width: 8px; height: 8px; border-radius: 50%; margin-top: 5px;
+        background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+      }
+      .act-row .when { display: block; font-size: 0.64rem; color: var(--muted); margin-top: 2px; }
+      .pr-card {
+        border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+        background: var(--elevated); margin-bottom: 16px;
+      }
+      .pr-card header {
+        display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
+      }
+      .pr-card header strong { flex: 1; font-size: 0.8rem; }
+      .pr-card p { margin: 0; font-size: 0.72rem; color: var(--muted); }
+
+      .view-toggle.seg { flex: none; }
+      .pulse-strip {
+        display: flex; gap: 0; margin-bottom: 14px;
+        border: 1px solid var(--line); border-radius: 12px;
+        background: var(--panel); overflow: hidden;
+      }
+      .pulse-strip .m {
+        flex: 1; padding: 10px 14px; border-right: 1px solid var(--line);
+        min-width: 0;
+      }
+      .pulse-strip .m:last-child { border-right: 0; }
+      .pulse-strip .m span {
+        display: block; font-size: 0.62rem; font-weight: 700; color: var(--muted);
+        text-transform: uppercase; letter-spacing: 0.04em;
+      }
+      .pulse-strip .m strong {
+        display: block; margin-top: 2px; font-size: 1.05rem; font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .bcard.dragging { opacity: 0.45; }
+      .bcard.active {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent-soft), var(--shadow-sm);
+      }
+      .col.drag-over {
+        border-style: dashed; border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+      .col-drop {
+        flex: 1; min-height: 48px; display: flex; flex-direction: column;
+      }
+
+      .org-conn-head {
+        display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;
+      }
+      .org-conn-head .txt { flex: 1; min-width: 0; }
+      .org-conn-head h3 { margin: 0; font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; }
+      .org-conn-head p { margin: 4px 0 0; font-size: 0.74rem; color: var(--muted); line-height: 1.4; }
+      .org-conn-list { display: grid; gap: 10px; margin-bottom: 22px; }
+      .org-conn {
+        display: grid; grid-template-columns: 44px minmax(0, 1fr) auto;
+        gap: 14px; align-items: center;
+        padding: 14px 16px; border-radius: 14px;
+        background: var(--panel); border: 1px solid var(--line);
+        box-shadow: var(--shadow-sm);
+      }
+      .org-conn .logo {
+        width: 44px; height: 44px; border-radius: 12px;
+        background: var(--panel-2); color: var(--muted);
+        display: grid; place-items: center; font-size: 1.05rem; font-weight: 800;
+      }
+      .org-conn .logo svg {
+        width: 22px; height: 22px; fill: currentColor;
+      }
+      .org-conn .who { min-width: 0; }
+      .org-conn .who .name-row {
+        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      }
+      .org-conn .who strong { font-size: 0.9rem; font-weight: 700; }
+      .badge-key, .badge-oauth {
+        display: inline-flex; align-items: center; gap: 4px;
+        padding: 2px 8px; border-radius: 999px; font-size: 0.62rem; font-weight: 700;
+      }
+      .badge-key { background: var(--tint-amber); color: var(--orange); }
+      .badge-oauth { background: var(--tint-violet); color: var(--violet); }
+      .org-conn .who .sub {
+        margin-top: 3px; font-size: 0.72rem; color: var(--muted);
+      }
+      .org-conn .warns {
+        display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;
+        font-size: 0.68rem; color: var(--muted);
+      }
+      .org-conn .warns .w {
+        display: inline-flex; align-items: center; gap: 5px;
+      }
+      .org-conn .warns .w.warn { color: var(--orange); }
+      .org-conn .tail {
+        display: flex; align-items: center; gap: 10px; color: var(--muted);
+      }
+      .org-conn .live-dot {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: var(--green); box-shadow: 0 0 0 3px var(--tint-green);
+      }
+      .org-conn .live-dot.demo {
+        background: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
+        opacity: 0.85;
+      }
+      .org-conn .chev { font-size: 1.1rem; opacity: 0.45; }
+      .org-conn .sub.demo-ok { color: #0f7a53; }
+      html[data-theme="dark"] .org-conn .sub.demo-ok { color: #6ee7b7; }
+
+      html[data-theme="dark"] .sidebar {
+        background: #050505;
+      }
+      html[data-theme="dark"] .issue-mid { background: #000; }
+      html[data-theme="dark"] .issue-detail { background: #0a0a0a; }
+      html[data-theme="dark"] .bcard { border-color: var(--line); }
+      html[data-theme="dark"] .col-empty,
+      html[data-theme="dark"] .col-add { border-color: var(--line-strong); }
+
       .chipx {
         display: inline-flex; align-items: center; gap: 4px;
         padding: 2px 7px; border-radius: 6px;
@@ -1033,6 +1265,14 @@
         .main-head .spacer { flex: 1; }
         .board { grid-template-columns: repeat(5, minmax(230px, 1fr)); }
         .board.compact { grid-template-columns: repeat(4, minmax(230px, 1fr)); }
+        .issue-shell { flex-direction: column; min-height: 0; }
+        .issue-mid, .issue-board-pane {
+          width: 100%; max-height: 46vh; border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .issue-board-pane .board { min-width: 720px; }
+        .pulse-strip { flex-wrap: wrap; }
+        .pulse-strip .m { flex: 1 1 40%; border-right: 0; border-bottom: 1px solid var(--line); }
       }
     </style>
   </head>
@@ -1051,12 +1291,12 @@
           <div class="side-scroll">
             <button type="button" class="dash-item active" id="btn-dashboard" data-folder="today">
               <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 11.5h16M8 3.5v4M16 3.5v4"/><rect x="3.5" y="5.5" width="17" height="15" rx="2"/></svg></span>
-              <span>Today</span>
+              <span>Pulse</span>
               <span class="nav-count hot" id="side-needs-count">0</span>
             </button>
             <button type="button" class="dash-item" data-folder="board">
               <span class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="5" height="15" rx="1.2"/><rect x="9.5" y="4.5" width="5" height="10" rx="1.2"/><rect x="15.5" y="4.5" width="5" height="13" rx="1.2"/></svg></span>
-              <span>Board</span>
+              <span>Issues</span>
             </button>
             <button type="button" class="dash-item" data-folder="meetings">
               <span class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M8 3.5v4M16 3.5v4M3.5 10h17"/></svg></span>
@@ -1092,7 +1332,7 @@
             <div class="page-id" id="view-icon"></div>
             <div>
               <h1 id="view-title">Today</h1>
-              <p id="view-sub">What needs you · next meeting · board</p>
+              <p id="view-sub">What needs you</p>
             </div>
             <div class="spacer"></div>
             <button class="chip icon-chip theme-btn" type="button" id="btn-theme" title="Toggle dark mode" aria-label="Toggle dark mode">
@@ -1177,8 +1417,8 @@
       };
 
       const FOLDERS = [
-        { id: "today", label: "Today", icon: "today", botId: "cofounder", topicId: "daily-briefing" },
-        { id: "board", label: "Board", icon: "board", botId: "linear", topicId: "open-issues", countKey: "board" },
+        { id: "today", label: "Pulse", icon: "today", botId: "cofounder", topicId: "daily-briefing" },
+        { id: "board", label: "Issues", icon: "board", botId: "linear", topicId: "open-issues", countKey: "board" },
         { id: "meetings", label: "Meetings", icon: "meetings", botId: "calendar", topicId: "today" },
         { id: "notes", label: "Notes", icon: "notes", botId: "notes", topicId: "recent", countKey: "notes" },
         { id: "settings", label: "Settings", icon: "settings", botId: "cofounder", topicId: "general" },
@@ -1218,6 +1458,10 @@
       let selectedNoteId = null;
       let alleyQuery = "";
       let leadTab = "all";
+      let boardLayout = localStorage.getItem("cofounder-board-layout") || "list"; // list | board
+      let selectedIssueId = null;
+      let todayFocus = null; // { kind: 'draft'|'issue'|'lead', id }
+      let boardFilter = "all";
       let recognizing = false;
       let recognition = null;
 
@@ -1557,14 +1801,38 @@
         });
       }
 
+      function flatBoardCards() {
+        return boardColumns().flatMap((col) =>
+          (col.cards || []).map((card) => ({ ...card, colId: card.boardColumn || col.id, colLabel: col.label })),
+        );
+      }
+      function findBoardCard(id) {
+        return flatBoardCards().find((c) => c.id === id) || null;
+      }
+      function colStatusLabel(colId) {
+        if (colId === "in_review") return ["Needs merge", "violet"];
+        if (colId === "needs_pr") return ["Needs PR", "amber"];
+        if (colId === "doing") return ["In progress", "blue"];
+        if (colId === "done") return ["Shipped", "green"];
+        return ["Triage", "gray"];
+      }
+      function avatarTone(seed) {
+        const tones = [
+          ["#e9f0fe", "#1d4ed8"],
+          ["#e8f7ef", "#0f7a53"],
+          ["#fdf3e2", "#a55a08"],
+          ["#fdecea", "#b42318"],
+          ["#eef1f5", "#475569"],
+        ];
+        const s = String(seed || "");
+        let n = 0;
+        for (let i = 0; i < s.length; i++) n = (n + s.charCodeAt(i) * (i + 1)) % tones.length;
+        return tones[n];
+      }
+
       function boardCardHtml(card, colId) {
         const tone = COL_TONE[colId] || COL_TONE.triage;
-        const chips = [];
-        if (colId === "in_review") chips.push(["Needs merge", "violet"]);
-        else if (colId === "needs_pr") chips.push(["Needs PR", "amber"]);
-        else if (colId === "doing") chips.push(["In progress", "blue"]);
-        else if (colId === "done") chips.push(["Shipped", "green"]);
-        else chips.push(["Triage", "gray"]);
+        const chips = [colStatusLabel(colId)];
         if (card.prNumber) chips.push([`PR #${card.prNumber}`, "gray"]);
         const desc = card.prTitle || CARD_HINT[colId] || "";
         const checks =
@@ -1572,7 +1840,8 @@
         const link = card.url
           ? `<a class="mini-link" href="${escapeAttr(card.url)}" target="_blank" rel="noreferrer" title="Open in Linear"><svg viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19 5l-8 8M18 13.5v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h5"/></svg></a>`
           : "";
-        return `<div class="bcard" role="button" tabindex="0" data-card="${escapeAttr(card.id)}" data-col="${colId}" data-pr="${card.prNumber ? 1 : 0}" data-search="${escapeAttr(`${card.identifier || ""} ${card.title || ""}`.toLowerCase())}">
+        const active = selectedIssueId === card.id ? " active" : "";
+        return `<div class="bcard${active}" role="button" tabindex="0" draggable="true" data-card="${escapeAttr(card.id)}" data-col="${colId}" data-pr="${card.prNumber ? 1 : 0}" data-search="${escapeAttr(`${card.identifier || ""} ${card.title || ""}`.toLowerCase())}">
           <div class="chips">${chips.map(([label, tone2]) => `<span class="chipx ${tone2}">${escapeHtml(label)}</span>`).join("")}</div>
           <div class="head">
             <span class="tile" style="background:${tone.tint};color:${tone.ink}">${escapeHtml(issuePrefix(card))}</span>
@@ -1592,62 +1861,257 @@
       function boardColumnHtml(col) {
         const tone = COL_TONE[col.id] || COL_TONE.triage;
         const cards = (col.cards || []).map((card) => boardCardHtml(card, col.id)).join("");
-        return `<div class="col" style="--col-accent:${tone.bar}">
+        return `<div class="col" data-col-id="${escapeAttr(col.id)}" style="--col-accent:${tone.bar}">
           <div class="col-head">
             <span class="bar"></span>
             <strong>${escapeHtml(col.label)}</strong>
             <span class="count">${col.cards.length}</span>
           </div>
           <div class="col-hint">${escapeHtml(col.hint || "")}</div>
-          ${cards || `<div class="col-empty">Nothing here yet</div>`}
+          <div class="col-drop" data-drop-col="${escapeAttr(col.id)}">
+            ${cards || `<div class="col-empty">Nothing here yet</div>`}
+          </div>
           <button type="button" class="col-add" data-new-issue="${col.id}"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Add issue</button>
         </div>`;
+      }
+
+      function issueRowHtml(card) {
+        const colId = card.colId || "triage";
+        const [stLabel, stTone] = colStatusLabel(colId);
+        const [bg, fg] = avatarTone(card.identifier || card.id);
+        const active = selectedIssueId === card.id ? " active" : "";
+        return `<button type="button" class="issue-row${active}" data-issue-row="${escapeAttr(card.id)}" data-col="${colId}" data-pr="${card.prNumber ? 1 : 0}" data-search="${escapeAttr(`${card.identifier || ""} ${card.title || ""} ${card.prTitle || ""}`.toLowerCase())}">
+          <span class="av" style="background:${bg};color:${fg}">${escapeHtml(issuePrefix(card))}</span>
+          <span class="body">
+            <span class="meta-line"><span class="id">${escapeHtml(card.identifier || card.linearId || "CF")}</span><span>·</span><span>${escapeHtml(card.colLabel || colId)}</span></span>
+            <span class="title">${escapeHtml(card.title)}</span>
+            <span class="preview">${escapeHtml(card.prTitle || CARD_HINT[colId] || "Open in Linear")}</span>
+          </span>
+          <span class="aside">
+            <span>${escapeHtml(relTime(card.createdAt))}</span>
+            <span class="chipx ${stTone}">${escapeHtml(stLabel)}</span>
+          </span>
+        </button>`;
+      }
+
+      function issueDetailHtml(card) {
+        if (!card) {
+          return `<div class="detail-empty">Select an issue to inspect status, activity, and linked PRs.</div>`;
+        }
+        const colId = card.colId || card.boardColumn || "triage";
+        const [stLabel, stTone] = colStatusLabel(colId);
+        const priority = card.priority || "Normal";
+        const assignee = card.assignee || "Unassigned";
+        const cycle = card.cycle || "Current";
+        const desc =
+          card.description ||
+          card.prTitle ||
+          CARD_HINT[colId] ||
+          "No description yet — ask @linear for context.";
+        const activities = [
+          { text: `Created ${card.identifier || card.linearId || "issue"}`, when: card.createdAt },
+          card.prNumber
+            ? {
+                text: `Linked PR #${card.prNumber}${card.prTitle ? ` · ${card.prTitle}` : ""}`,
+                when: card.updatedAt || card.createdAt,
+              }
+            : { text: "Waiting on a fix PR from Cursor / GitHub", when: card.updatedAt || card.createdAt },
+          colId === "in_review"
+            ? { text: "Ready for your merge review", when: card.updatedAt || card.createdAt }
+            : null,
+        ].filter(Boolean);
+        const prBlock = card.prNumber
+          ? `<div class="pr-card">
+              <header>
+                <strong>#${escapeHtml(String(card.prNumber))} ${escapeHtml(card.prTitle || "Pull request")}</strong>
+                <span class="chipx ${card.prStatus === "checks_green" ? "green" : "amber"}">${escapeHtml(card.prStatus === "checks_green" ? "Checks green" : card.prStatus || "open")}</span>
+              </header>
+              <p>keithsimkin/cofounder-in-a-box</p>
+              <div class="row-actions" style="margin-top:10px">
+                ${card.prUrl ? `<a class="ghost-btn" href="${escapeAttr(card.prUrl)}" target="_blank" rel="noreferrer">Open PR</a>` : ""}
+                <button class="ghost-btn" type="button" data-merge="${escapeAttr(String(card.prNumber))}">Try merge</button>
+              </div>
+            </div>`
+          : "";
+        return `
+          <div class="detail-toolbar">
+            <button class="ghost-btn primary" type="button" data-ask-bot="linear" data-ask-topic="open-issues" data-ask="status on ${escapeAttr(card.identifier || card.linearId || card.title)}">Ask AI</button>
+            ${card.url ? `<a class="ghost-btn" href="${escapeAttr(card.url)}" target="_blank" rel="noreferrer">Open Linear</a>` : ""}
+            ${card.prUrl ? `<a class="ghost-btn" href="${escapeAttr(card.prUrl)}" target="_blank" rel="noreferrer">Open PR</a>` : ""}
+            <span class="spacer"></span>
+            <span class="chipx ${stTone}">${escapeHtml(stLabel)}</span>
+          </div>
+          <p class="detail-kicker">${escapeHtml(card.identifier || card.linearId || "Issue")}</p>
+          <h2>${escapeHtml(card.title)}</h2>
+          <div class="issue-props">
+            <span class="prop">Status <strong>${escapeHtml(stLabel)}</strong></span>
+            <span class="prop">Priority <strong>${escapeHtml(priority)}</strong></span>
+            <span class="prop">Assignee <strong>${escapeHtml(assignee)}</strong></span>
+            <span class="prop">Cycle <strong>${escapeHtml(cycle)}</strong></span>
+          </div>
+          <div class="detail-body">${escapeHtml(desc)}</div>
+          ${prBlock}
+          <div class="issue-activity">
+            <h4>Activity</h4>
+            ${activities
+              .map(
+                (a) => `<div class="act-row"><span class="dot"></span><div>${escapeHtml(a.text)}<span class="when">${escapeHtml(relTime(a.when))}</span></div></div>`,
+              )
+              .join("")}
+          </div>`;
+      }
+
+      function viewToggleHtml() {
+        return `<div class="seg view-toggle" id="board-layout">
+          <button type="button" data-layout="list" class="${boardLayout === "list" ? "active" : ""}">List</button>
+          <button type="button" data-layout="board" class="${boardLayout === "board" ? "active" : ""}">Board</button>
+        </div>`;
+      }
+
+      function boardToolbarHtml(total, prs) {
+        return `<div class="board-bar">
+          <label class="search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="board-search" type="search" placeholder="Search issues…" autocomplete="off" /></label>
+          <div class="seg" id="board-filter">
+            <button type="button" class="${boardFilter === "all" ? "active" : ""}" data-filter="all">All</button>
+            <button type="button" class="${boardFilter === "mine" ? "active" : ""}" data-filter="mine">Active</button>
+            <button type="button" class="${boardFilter === "nopr" ? "active" : ""}" data-filter="nopr">Needs PR</button>
+          </div>
+          ${viewToggleHtml()}
+          <span class="board-count" id="board-count">${total} issues · ${prs} PRs</span>
+          <div class="spacer"></div>
+          <button type="button" class="chip" data-refresh-board>Sync Linear</button>
+          <button type="button" class="chip primary" data-new-issue="triage">New issue</button>
+        </div>`;
+      }
+
+      function filterBoardCards(cards) {
+        return cards.filter((card) => {
+          if (boardFilter === "mine") return card.colId === "in_review" || card.colId === "doing";
+          if (boardFilter === "nopr") return !card.prNumber && card.colId !== "done";
+          return true;
+        });
       }
 
       function renderBoardHtml(compact) {
         const all = boardColumns();
         if (!all.length) return `<div class="empty">Board empty — run a tick</div>`;
-        const cols = compact ? all.filter((c) => c.id !== "triage") : all;
-        const total = all.reduce((n, c) => n + c.cards.length, 0);
-        const prs = all.flatMap((c) => c.cards).filter((c) => c.prNumber).length;
-        const toolbar = compact
-          ? ""
-          : `<div class="board-bar">
-              <label class="search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="board-search" type="search" placeholder="Search issues…" autocomplete="off" /></label>
-              <div class="seg" id="board-filter">
-                <button type="button" class="active" data-filter="all">All</button>
-                <button type="button" data-filter="mine">Needs me</button>
-                <button type="button" data-filter="nopr">No PR</button>
+        const flat = flatBoardCards().sort((a, b) =>
+          String(b.createdAt || "").localeCompare(String(a.createdAt || "")),
+        );
+        const total = flat.length;
+        const prs = flat.filter((c) => c.prNumber).length;
+        if (!selectedIssueId && flat[0]) selectedIssueId = flat[0].id;
+        const selected = findBoardCard(selectedIssueId);
+
+        if (compact) {
+          const cols = all.filter((c) => c.id !== "triage");
+          return `<div class="board compact">${cols.map(boardColumnHtml).join("")}</div>`;
+        }
+
+        if (boardLayout === "list") {
+          const rows = filterBoardCards(flat);
+          return `${boardToolbarHtml(total, prs)}
+            <div class="issue-shell">
+              <div class="issue-mid">
+                <div class="issue-sections">
+                  <div class="issue-sec-label">Issues<span class="count">${rows.length}</span></div>
+                  <div class="issue-list" id="issue-list">
+                    ${rows.map(issueRowHtml).join("") || `<div class="empty" style="margin:12px">No issues match</div>`}
+                  </div>
+                </div>
               </div>
-              <span class="board-count" id="board-count">${total} issues · ${prs} PRs</span>
-              <div class="spacer"></div>
-              <button type="button" class="chip" data-refresh-board>Sync Linear</button>
-              <button type="button" class="chip primary" data-new-issue="triage">New issue</button>
+              <div class="issue-detail" id="issue-detail">${issueDetailHtml(selected)}</div>
             </div>`;
-        return `${toolbar}<div class="board ${compact ? "compact" : ""}">${cols.map(boardColumnHtml).join("")}</div>`;
+        }
+
+        const boardPane = `<div class="board">${all.map(boardColumnHtml).join("")}</div>`;
+        if (selected) {
+          return `${boardToolbarHtml(total, prs)}
+            <div class="issue-shell">
+              <div class="issue-board-pane">${boardPane}</div>
+              <div class="issue-detail" id="issue-detail">${issueDetailHtml(selected)}</div>
+            </div>`;
+        }
+        return `${boardToolbarHtml(total, prs)}${boardPane}`;
+      }
+
+      async function moveBoardCard(issueId, column) {
+        try {
+          const res = await fetch("/api/board/move", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ issueId, column }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            document.getElementById("run-status").textContent = data.error || "Move failed";
+            return;
+          }
+          if (data.state) state = data.state;
+          else await loadState();
+          selectedIssueId = issueId;
+          renderWorkspace();
+          document.getElementById("run-status").textContent = `Moved to ${column}`;
+        } catch (err) {
+          document.getElementById("run-status").textContent = String(err);
+        }
       }
 
       function bindBoardCards(root) {
-        root.querySelectorAll("[data-card]").forEach((el) => {
-          const open = () => {
-            const id = el.getAttribute("data-card");
-            const card = boardColumns()
-              .flatMap((c) => c.cards)
-              .find((c) => c.id === id);
-            if (!card) return;
-            openChat("linear", "open-issues").then(() =>
-              sendChat(`status on ${card.identifier || card.linearId}`),
-            );
-          };
+        const selectCard = (id) => {
+          selectedIssueId = id;
+          renderWorkspace();
+        };
+
+        root.querySelectorAll("[data-issue-row]").forEach((el) => {
+          el.addEventListener("click", () => selectCard(el.getAttribute("data-issue-row")));
+        });
+
+        root.querySelectorAll(".bcard[data-card]").forEach((el) => {
+          const id = el.getAttribute("data-card");
           el.addEventListener("click", (e) => {
             if (e.target.closest("a")) return;
-            open();
+            selectCard(id);
           });
           el.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              open();
+              selectCard(id);
             }
+          });
+          el.addEventListener("dragstart", (e) => {
+            el.classList.add("dragging");
+            e.dataTransfer.setData("text/plain", id);
+            e.dataTransfer.effectAllowed = "move";
+          });
+          el.addEventListener("dragend", () => el.classList.remove("dragging"));
+        });
+
+        root.querySelectorAll("[data-drop-col]").forEach((zone) => {
+          const colEl = zone.closest(".col");
+          const column = zone.getAttribute("data-drop-col");
+          zone.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = "move";
+            colEl?.classList.add("drag-over");
+          });
+          zone.addEventListener("dragleave", () => colEl?.classList.remove("drag-over"));
+          zone.addEventListener("drop", (e) => {
+            e.preventDefault();
+            colEl?.classList.remove("drag-over");
+            const issueId = e.dataTransfer.getData("text/plain");
+            if (!issueId || !column) return;
+            const card = findBoardCard(issueId);
+            if (card && card.colId === column) return;
+            moveBoardCard(issueId, column);
+          });
+        });
+
+        root.querySelectorAll("[data-layout]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            boardLayout = btn.getAttribute("data-layout") || "list";
+            localStorage.setItem("cofounder-board-layout", boardLayout);
+            renderWorkspace();
           });
         });
 
@@ -1660,29 +2124,39 @@
 
         const search = root.querySelector("#board-search");
         const filterWrap = root.querySelector("#board-filter");
-        if (!search && !filterWrap) return;
         const apply = () => {
           const q = (search?.value || "").toLowerCase().trim();
-          const f = filterWrap?.querySelector("button.active")?.getAttribute("data-filter") || "all";
+          const f =
+            filterWrap?.querySelector("button.active")?.getAttribute("data-filter") || boardFilter;
+          boardFilter = f;
           let shown = 0;
-          root.querySelectorAll("[data-card]").forEach((card) => {
+          const cards = root.querySelectorAll("[data-card], [data-issue-row]");
+          cards.forEach((card) => {
             const matchesQ = !q || (card.getAttribute("data-search") || "").includes(q);
             const col = card.getAttribute("data-col");
             const hasPr = card.getAttribute("data-pr") === "1";
             const matchesF =
-              f === "all" || (f === "mine" && col === "in_review") || (f === "nopr" && !hasPr);
+              f === "all" ||
+              (f === "mine" && (col === "in_review" || col === "doing")) ||
+              (f === "nopr" && !hasPr && col !== "done");
             const ok = matchesQ && matchesF;
             card.hidden = !ok;
             if (ok) shown++;
           });
           const count = root.querySelector("#board-count");
-          if (count) count.textContent = `${shown} shown · ${root.querySelectorAll(".col").length} columns`;
+          if (count) {
+            const cols = root.querySelectorAll(".col").length;
+            count.textContent = cols
+              ? `${shown} shown · ${cols} columns`
+              : `${shown} shown`;
+          }
         };
         search?.addEventListener("input", apply);
         filterWrap?.querySelectorAll("button").forEach((btn) => {
           btn.addEventListener("click", () => {
             filterWrap.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
             btn.classList.add("active");
+            boardFilter = btn.getAttribute("data-filter") || "all";
             apply();
           });
         });
@@ -1709,94 +2183,168 @@
         </div>`;
       }
 
-      function renderToday() {
-        const meet = nextMeeting();
-        const note = meet ? noteForEvent(meet.id) : notesSorted()[0];
-        const pending = pendingDrafts();
-        const latestNote = notesSorted()[0];
-        const triage = (state?.board || []).find((c) => c.id === "triage")?.cards.length || 0;
-        let html = renderKpis();
+      function pulseStripHtml() {
+        const m = state?.latestMetrics;
+        const pending = pendingDrafts().length;
+        const open = openIssueCount();
+        const leads = DEMO_LEADS.length;
+        return `<div class="pulse-strip">
+          <div class="m"><span>MRR</span><strong>${m ? money(m.mrr) : "—"}</strong></div>
+          <div class="m"><span>Open issues</span><strong>${open}</strong></div>
+          <div class="m"><span>Leads</span><strong>${leads}</strong></div>
+          <div class="m"><span>Needs you</span><strong>${pending}</strong></div>
+        </div>`;
+      }
 
-        html += `<div class="today-grid">`;
-        if (meet) {
-          const d = dateParts(meet.start);
-          const people = meet.attendees || [];
-          const avatars = people
-            .slice(0, 3)
-            .map(
-              (a) =>
-                `<span class="avatar" title="${escapeAttr(a)}">${escapeHtml(initials(a))}</span>`,
-            )
-            .join("");
-          const more =
-            people.length > 3 ? `<span class="avatar more">+${people.length - 3}</span>` : "";
-          html += `<div class="card">
-            <div class="meet-hero">
-              <div class="date-tile"><span>${d.mon}</span><strong>${d.day}</strong><em>${d.weekday}</em></div>
-              <div class="meet-body">
-                <span class="meet-when">${escapeHtml(d.time)}${meet.where ? " · " + escapeHtml(meet.where) : ""}</span>
-                <h2>${escapeHtml(meet.title)}</h2>
-                <div class="meta">
-                  <span class="att-stack">
-                    ${people.length ? `<span class="avatars">${avatars}${more}</span>` : ""}
-                    ${people.length ? `${people.length} attendee${people.length > 1 ? "s" : ""}` : "No attendees"}
-                  </span>
-                  <span>${note ? "Granola note ready" : "No note yet"}</span>
-                </div>
-                <div class="body">${escapeHtml(meet.notes || (note ? note.summary.slice(0, 170) + "…" : "Agenda is clear — ask @calendar for prep."))}</div>
-                <div class="row-actions">
-                  <button class="ghost-btn primary" type="button" data-goto="meetings">Open agenda</button>
-                  <button class="ghost-btn" type="button" data-ask="prep me for ${escapeAttr(meet.title)}">Prep me</button>
-                  ${note ? `<button class="ghost-btn" type="button" data-goto="notes">View note</button>` : ""}
-                </div>
+      function todayItems() {
+        const pending = pendingDrafts();
+        const attention = flatBoardCards().filter(
+          (c) => c.colId === "in_review" || c.colId === "triage",
+        );
+        return { pending, attention, leads: DEMO_LEADS };
+      }
+
+      function ensureTodayFocus() {
+        const { pending, attention, leads } = todayItems();
+        if (todayFocus) {
+          const ok =
+            (todayFocus.kind === "draft" && pending.some((d) => d.id === todayFocus.id)) ||
+            (todayFocus.kind === "issue" && attention.some((c) => c.id === todayFocus.id)) ||
+            (todayFocus.kind === "lead" && leads.some((l) => l.email === todayFocus.id));
+          if (ok) return;
+        }
+        if (pending[0]) todayFocus = { kind: "draft", id: pending[0].id };
+        else if (attention[0]) todayFocus = { kind: "issue", id: attention[0].id };
+        else if (leads[0]) todayFocus = { kind: "lead", id: leads[0].email };
+        else todayFocus = null;
+      }
+
+      function todayRowHtml(kind, id, opts) {
+        const active =
+          todayFocus && todayFocus.kind === kind && todayFocus.id === id ? " active" : "";
+        const [bg, fg] = avatarTone(id);
+        return `<button type="button" class="issue-row${active}" data-today-kind="${kind}" data-today-id="${escapeAttr(id)}">
+          <span class="av" style="background:${bg};color:${fg}">${escapeHtml(opts.av)}</span>
+          <span class="body">
+            <span class="meta-line"><span class="id">${escapeHtml(opts.meta)}</span></span>
+            <span class="title">${escapeHtml(opts.title)}</span>
+            ${opts.preview ? `<span class="preview">${escapeHtml(opts.preview)}</span>` : ""}
+          </span>
+          <span class="aside">
+            <span>${escapeHtml(opts.when || "")}</span>
+            ${opts.pill || ""}
+          </span>
+        </button>`;
+      }
+
+      function todayDetailHtml() {
+        if (!todayFocus) {
+          return `<div class="detail-empty">You're clear — nothing needs you right now.</div>`;
+        }
+        const { pending, attention, leads } = todayItems();
+        if (todayFocus.kind === "draft") {
+          const d = pending.find((x) => x.id === todayFocus.id);
+          if (!d) return `<div class="detail-empty">Draft gone</div>`;
+          const channel = draftChannel(d);
+          return `
+            <div class="detail-toolbar">
+              ${renderNeedActions(d)}
+              <span class="spacer"></span>
+              <button class="ghost-btn" type="button" data-ask-bot="cofounder" data-ask-topic="approvals" data-ask="show drafts">Ask AI</button>
+            </div>
+            <p class="detail-kicker">Approval · ${escapeHtml(channel)}</p>
+            <h2>${escapeHtml(d.title)}</h2>
+            <div class="issue-props">
+              <span class="prop">Channel <strong>${escapeHtml(channel)}</strong></span>
+              <span class="prop">Status <strong>${escapeHtml(d.status)}</strong></span>
+            </div>
+            <div class="detail-body">${escapeHtml(d.body || "")}</div>`;
+        }
+        if (todayFocus.kind === "issue") {
+          const card = attention.find((c) => c.id === todayFocus.id) || findBoardCard(todayFocus.id);
+          return issueDetailHtml(card);
+        }
+        const lead = leads.find((l) => l.email === todayFocus.id);
+        if (!lead) return `<div class="detail-empty">Lead gone</div>`;
+        return `
+          <div class="detail-toolbar">
+            <button class="ghost-btn primary" type="button" data-ask-bot="linkedin" data-ask-topic="leads" data-ask="draft outreach to ${escapeAttr(lead.name)}">Ask AI</button>
+            <button class="ghost-btn" type="button" data-ask-bot="linkedin" data-ask-topic="leads" data-ask="show leads">Open @linkedin</button>
+          </div>
+          <p class="detail-kicker">Lead · ${escapeHtml(lead.source)}</p>
+          <h2>${escapeHtml(lead.name)}</h2>
+          <div class="issue-props">
+            <span class="prop">Company <strong>${escapeHtml(lead.company)}</strong></span>
+            <span class="prop">Status <strong>${escapeHtml(lead.status)}</strong></span>
+            <span class="prop">Score <strong>${escapeHtml(String(lead.score))}/10</strong></span>
+          </div>
+          <div class="detail-body">${escapeHtml(lead.email)} · manager ${escapeHtml(lead.manager)} · created ${escapeHtml(lead.created)}</div>`;
+      }
+
+      function renderToday() {
+        if (folderId === "leads") return renderLeadsTable();
+        const { pending, attention, leads } = todayItems();
+        ensureTodayFocus();
+        const needCount = pending.length + attention.length;
+        const approvalRows = pending
+          .map((d) => {
+            const channel = draftChannel(d);
+            return todayRowHtml("draft", d.id, {
+              av: channel.slice(0, 2).toUpperCase(),
+              meta: channel,
+              title: d.title,
+              preview: (d.body || "").slice(0, 120),
+              when: relTime(d.createdAt),
+              pill: `<span class="chipx amber">Approve</span>`,
+            });
+          })
+          .join("");
+        const issueRows = attention
+          .map((c) => {
+            const [stLabel, stTone] = colStatusLabel(c.colId);
+            return todayRowHtml("issue", c.id, {
+              av: issuePrefix(c),
+              meta: c.identifier || c.linearId || "CF",
+              title: c.title,
+              preview: c.prTitle || CARD_HINT[c.colId] || "",
+              when: relTime(c.createdAt),
+              pill: `<span class="chipx ${stTone}">${escapeHtml(stLabel)}</span>`,
+            });
+          })
+          .join("");
+        const leadRows = leads
+          .map((l) =>
+            todayRowHtml("lead", l.email, {
+              av: initials(l.name),
+              meta: l.company,
+              title: l.name,
+              preview: `${l.source} · score ${l.score}/10`,
+              when: l.created,
+              pill: `<span class="status-pill ${escapeHtml(l.status)}">${escapeHtml(l.status.toUpperCase())}</span>`,
+            }),
+          )
+          .join("");
+
+        return `${pulseStripHtml()}
+          <div class="issue-shell">
+            <div class="issue-mid">
+              <div class="issue-toolbar">
+                <strong style="font-size:0.82rem">Needs you</strong>
+                <span class="board-count">${needCount}</span>
+                <div class="spacer" style="flex:1"></div>
+                <button class="ghost-btn" type="button" data-goto="board">All issues</button>
+              </div>
+              <div class="issue-sections">
+                <div class="issue-sec-label">Approvals<span class="count">${pending.length}</span></div>
+                <div class="issue-list">${approvalRows || `<div class="empty" style="margin:8px 14px">Queue clear</div>`}</div>
+                <div class="issue-sec-label">Open issues<span class="count">${attention.length}</span></div>
+                <div class="issue-list">${issueRows || `<div class="empty" style="margin:8px 14px">No triage / review items</div>`}</div>
+                <div class="issue-sec-label">Leads<span class="count">${leads.length}</span></div>
+                <div class="issue-list">${leadRows}</div>
               </div>
             </div>
+            <div class="issue-detail" id="today-detail">${todayDetailHtml()}</div>
           </div>`;
-        } else {
-          html += `<div class="card">
-            <p class="card-kicker">Next up</p>
-            <h2>No meetings scheduled</h2>
-            <div class="body">Ask @calendar to book something, or sync Google Calendar from the Calendar agent.</div>
-            <div class="row-actions"><button class="ghost-btn primary" type="button" data-goto="meetings">Open calendar</button></div>
-          </div>`;
-        }
-
-        if (latestNote) {
-          html += `<div class="card">
-            <p class="card-kicker"><span class="dot-live"></span> Granola · latest note</p>
-            <h2>${escapeHtml(latestNote.title)}</h2>
-            <div class="meta">
-              <span>${escapeHtml(timeLabel(latestNote.meetingAt || latestNote.updatedAt))}</span>
-              <span class="pill teal">${escapeHtml(latestNote.source)}</span>
-            </div>
-            <div class="body">${escapeHtml(latestNote.summary.slice(0, 300))}${latestNote.summary.length > 300 ? "…" : ""}</div>
-            <div class="row-actions">
-              <button class="ghost-btn primary" type="button" data-goto="notes">All notes</button>
-              <button class="ghost-btn" type="button" data-ask="action items from ${escapeAttr(latestNote.title)}">Action items</button>
-            </div>
-          </div>`;
-        } else {
-          html += `<div class="card quiet">
-            <p class="card-kicker">Granola</p>
-            <h2>No meeting notes yet</h2>
-            <div class="body">Notes land here after your next call. Set <code>GRANOLA_API_KEY</code> on the cofounder Sprite for live sync.</div>
-            <div class="row-actions"><button class="ghost-btn" type="button" data-goto="notes">Open notes</button></div>
-          </div>`;
-        }
-        html += `</div>`;
-
-        html += `<div class="section-head"><h3>Needs you</h3><span>Approvals stay with you</span><div class="spacer"></div>
-          <button class="ghost-btn" type="button" data-ask-bot="cofounder" data-ask-topic="approvals" data-ask="show drafts">Open approvals</button></div>`;
-        html += pending.length
-          ? `<div class="need-list">${pending.map(needRowHtml).join("")}</div>`
-          : `<div class="empty" style="margin-bottom:22px">Queue clear — nothing waiting on you</div>`;
-
-        html += renderLeadsTable();
-
-        html += `<div class="section-head"><h3>Conversion board</h3><span>Shipping · Linear + PRs${triage ? ` · ${triage} in triage` : ""}</span><div class="spacer"></div>
-          <button class="ghost-btn" type="button" data-goto="board">Open board</button></div>`;
-        html += renderBoardHtml(true);
-        return html;
       }
 
       function renderMeetings() {
@@ -1920,6 +2468,84 @@
         return `<span class="pill ${cls}">${escapeHtml(s)}</span>`;
       }
 
+      function connectorBotStatus(matchers) {
+        const botsList = connectors?.bots || [];
+        const hit = botsList.find((b) => {
+          const hay = `${b.id || ""} ${b.label || ""} ${b.group || ""}`.toLowerCase();
+          return matchers.some((m) => hay.includes(m));
+        });
+        return hit?.status || null;
+      }
+
+      function orgConnectorCard(cfg) {
+        const status = connectorBotStatus(cfg.match);
+        const live = status === "live" && !connectors?.mock;
+        const demo = !live;
+        const badge =
+          cfg.badge === "oauth"
+            ? `<span class="badge-oauth">○ OAuth</span>`
+            : `<span class="badge-key">🔑 Your Key</span>`;
+        const sub = live
+          ? escapeHtml(cfg.liveSub || cfg.sub)
+          : escapeHtml(cfg.demoSub || "Demo · sample data");
+        const warns = live
+          ? `<div class="warns"><span class="w">Granted to Sprite cofounder</span><span class="w">Sprites gateway</span></div>`
+          : `<div class="warns"><span class="w warn">⚠ Grant to Sprite cofounder</span><span class="w">0 sprites · No sprites with access</span></div>`;
+        return `<div class="org-conn">
+          <div class="logo">${cfg.logo}</div>
+          <div class="who">
+            <div class="name-row"><strong>${escapeHtml(cfg.name)}</strong>${badge}</div>
+            <div class="sub${demo ? " demo-ok" : ""}">${sub}</div>
+            ${warns}
+          </div>
+          <div class="tail">
+            <span class="live-dot${demo ? " demo" : ""}" title="${live ? "Live Sprites gateway" : "Demo showcase"}"></span>
+            <span class="chev">›</span>
+          </div>
+        </div>`;
+      }
+
+      function renderOrgConnectors() {
+        const cards = [
+          orgConnectorCard({
+            name: "Apify",
+            badge: "key",
+            match: ["apify"],
+            sub: "Apify",
+            demoSub: "Demo · sample leads",
+            liveSub: "keithsimkin · live actors",
+            logo: `<span style="font-family:Georgia,serif">A</span>`,
+          }),
+          orgConnectorCard({
+            name: "GitHub · keithsimkin",
+            badge: "oauth",
+            match: ["github", "gh"],
+            sub: "keithsimkin · keithsimkin",
+            demoSub: "Demo · keithsimkin/cofounder-in-a-box",
+            liveSub: "keithsimkin · OAuth granted",
+            logo: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>`,
+          }),
+          orgConnectorCard({
+            name: "Linear",
+            badge: "key",
+            match: ["linear"],
+            sub: "Linear",
+            demoSub: "Demo · CF-* sample issues",
+            liveSub: "keithsimkin · API key live",
+            logo: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 14.2a.7.7 0 0 1 1-.1L17.9 3.8a.7.7 0 0 1 1 1L4.7 16.2a.7.7 0 0 1-1-.1 9.2 9.2 0 0 1-.9-1.9zM3.6 18.1a.7.7 0 0 1 1 0l12.4-12.4a.7.7 0 1 1 1 1L5.6 19.1a.7.7 0 0 1-1 0 9 9 0 0 1-1-1zM7.2 20.6a.7.7 0 0 1 1-.1L20.7 8a.7.7 0 0 1 1 1L9.1 21.5a.7.7 0 0 1-1-.1 9.1 9.1 0 0 1-.9-.8z"/></svg>`,
+          }),
+        ].join("");
+        return `
+          <div class="org-conn-head">
+            <div class="txt">
+              <h3>Organization connectors</h3>
+              <p>OAuth and API-key connections available to sprites in this organization. Demo login is browser-only. Live GitHub/Linear/Apify require Sprites Connectors granted to this Sprite.</p>
+            </div>
+            <button class="ghost-btn primary" type="button" data-rescan>Add connector</button>
+          </div>
+          <div class="org-conn-list">${cards}</div>`;
+      }
+
       function renderSettings() {
         const c = connectors;
         if (!c) {
@@ -1988,6 +2614,7 @@
               </div>
             </div>
           </div>
+          ${renderOrgConnectors()}
           <div class="section-head"><h3>Sprites connectors</h3><span>Org credentials · gateway only</span><div class="spacer"></div>
             <button class="ghost-btn" type="button" data-rescan>Rescan</button></div>
           <div class="conn-list">${rows || `<div class="empty">No connector targets</div>`}</div>
@@ -2071,8 +2698,8 @@
 
       function renderWorkspace() {
         const titles = {
-          today: ["Today", "Glance · leads · needs you · shipping board"],
-          board: ["Board", "Shipping · Linear activity · PRs need your merge"],
+          today: ["Pulse", "What needs you"],
+          board: ["Issues", "List · board · Linear + GitHub"],
           meetings: ["Meetings", "Support · agenda + Granola notes"],
           notes: ["Notes", "Support · Granola summaries"],
           settings: ["Settings", "Sprites connectors · tick secret · no keys on the box"],
@@ -2199,6 +2826,15 @@
 
       function bindWorkspace(root) {
         bindBoardCards(root);
+        root.querySelectorAll("[data-today-kind]").forEach((btn) => {
+          btn.onclick = () => {
+            todayFocus = {
+              kind: btn.getAttribute("data-today-kind"),
+              id: btn.getAttribute("data-today-id"),
+            };
+            renderWorkspace();
+          };
+        });
         root.querySelectorAll("[data-goto]").forEach((btn) => {
           btn.onclick = () => openFolder(btn.getAttribute("data-goto"));
         });
