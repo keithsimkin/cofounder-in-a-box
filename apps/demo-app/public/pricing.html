@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pricing — Ripple</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script>
+      !(function (t, e) {
+        var o, n, p, r;
+        e.__SV ||
+          ((window.posthog = e),
+          (e._i = []),
+          (e.init = function (i, s, a) {
+            function g(t, e) {
+              var o = e.split(".");
+              2 == o.length && ((t = t[o[0]]), (e = o[1]));
+              t[e] = function () {
+                t.push([e].concat(Array.prototype.slice.call(arguments, 0)));
+              };
+            }
+            ((p = t.createElement("script")).type = "text/javascript"),
+              (p.async = !0),
+              (p.src = s.api_host + "/static/array.js"),
+              (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(
+                p,
+                r,
+              );
+            var u = e;
+            for (
+              void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
+                u.people = u.people || [],
+                u.toString = function (t) {
+                  var e = "posthog";
+                  return (
+                    "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e
+                  );
+                },
+                u.people.toString = function () {
+                  return u.toString(1) + ".people (stub)";
+                },
+                o =
+                  "capture identify alias people.set people.set_once register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys getNextSurveyStep onSessionId".split(
+                    " ",
+                  ),
+                n = 0;
+              n < o.length;
+              n++
+            )
+              g(u, o[n]);
+            e._i.push([i, s, a]);
+          }),
+          (e.__SV = 1));
+      })(document, window.posthog || []);
+    </script>
+  </head>
+  <body>
+    <div class="bg"></div>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="/"><img class="brand-logo" src="/img/ripple-mark.svg" alt="" width="34" height="34" />Ripple</a>
+        <nav class="side-nav">
+          <a class="side-link" href="/"><span class="side-dot"></span>Home</a>
+          <a class="side-link active" href="/pricing.html"><span class="side-dot"></span>Pricing</a>
+          <a class="side-link" href="/dashboard.html"><span class="side-dot"></span>Dashboard</a>
+        </nav>
+        <div class="side-meta">
+          <strong>Stripe test mode</strong>
+          <span>No real charges — demo checkout only.</span>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="nav-mobile">
+          <a class="brand" href="/"><img class="brand-logo" src="/img/ripple-mark.svg" alt="" width="34" height="34" />Ripple</a>
+          <a class="btn ghost" href="/dashboard.html">Dashboard</a>
+        </header>
+
+        <div class="topbar">
+          <div class="search">
+            <span>Search plans</span>
+            <kbd>⌘ F</kbd>
+          </div>
+          <div class="top-actions">
+            <a class="btn primary" href="/dashboard.html">Open dashboard</a>
+            <div class="avatar" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <header class="page-head">
+          <p class="eyebrow">Simple pricing</p>
+          <h1>Pick a plan</h1>
+          <p class="lede">
+            Checkout uses Stripe test keys. Your cofounder agent watches MRR,
+            churn, and paid conversions from here.
+          </p>
+        </header>
+
+        <div class="pricing-grid">
+          <article class="plan">
+            <span class="pill pink">Starter</span>
+            <h2>Starter</h2>
+            <p class="price">$9 <span>/ month</span></p>
+            <ul>
+              <li>Daily focus score</li>
+              <li>Weekly ship checklist</li>
+              <li>Email digests</li>
+            </ul>
+            <button class="btn ghost" type="button" disabled>Coming soon</button>
+          </article>
+          <article class="plan featured">
+            <span class="pill blue">Most popular</span>
+            <h2>Pro</h2>
+            <p class="price">$29 <span>/ month</span></p>
+            <ul>
+              <li>Everything in Starter</li>
+              <li>Investor update drafts</li>
+              <li>Priority support</li>
+            </ul>
+            <button class="btn primary" id="checkout-btn" type="button">
+              Subscribe — test mode
+            </button>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

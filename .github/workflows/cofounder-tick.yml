@@ -1,0 +1,22 @@
+name: Cofounder daily tick
+
+on:
+  schedule:
+    # ~15:00 UTC ≈ morning US / afternoon EU — adjust as needed
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wake cofounder Sprite
+        env:
+          TICK_SECRET: ${{ secrets.TICK_SECRET }}
+          COFOUNDER_URL: ${{ vars.COFOUNDER_URL || 'https://cofounder-b635i.sprites.app' }}
+        run: |
+          if [ -z "$TICK_SECRET" ]; then
+            echo "TICK_SECRET secret not set — skipping"
+            exit 0
+          fi
+          curl -fsS --get "$COFOUNDER_URL/tick" --data-urlencode "secret=$TICK_SECRET"

@@ -1,0 +1,21 @@
+{
+  "name": "cofounder-in-a-box",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cofounder in a Box — personal founder agent on a Fly.io Sprite (Hacksgiving 2026)",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:demo": "npm run dev -w @cofounder/demo-app",
+    "dev:agent": "npm run dev -w @cofounder/agent",
+    "build": "npm run build -w @cofounder/demo-app && npm run build -w @cofounder/agent",
+    "start:demo": "npm run start -w @cofounder/demo-app",
+    "start:agent": "npm run start -w @cofounder/agent",
+    "test": "npm run test -w @cofounder/agent",
+    "test:metrics": "npm run test:metrics -w @cofounder/agent"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

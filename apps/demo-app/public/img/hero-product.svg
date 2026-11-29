@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-label="Ripple product">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="55%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1F2937"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="760" fill="url(#bg)"/>
+  <circle cx="980" cy="120" r="180" fill="#2563EB" opacity=".18" filter="url(#glow)"/>
+  <circle cx="180" cy="640" r="160" fill="#22C55E" opacity=".12" filter="url(#glow)"/>
+
+  <!-- App chrome -->
+  <rect x="90" y="70" width="1020" height="620" rx="28" fill="url(#panel)" stroke="#334155" stroke-width="2"/>
+  <rect x="90" y="70" width="220" height="620" rx="28" fill="#0F172A"/>
+  <rect x="290" y="70" width="820" height="620" rx="28" fill="#111827"/>
+  <rect x="290" y="70" width="40" height="620" fill="#111827"/>
+
+  <!-- Sidebar -->
+  <circle cx="150" cy="130" r="18" fill="#38BDF8"/>
+  <text x="180" y="137" fill="#F8FAFC" font-family="Segoe UI, Arial" font-size="22" font-weight="700">Ripple</text>
+  <rect x="120" y="190" width="160" height="42" rx="12" fill="#1D4ED8"/>
+  <text x="145" y="217" fill="#fff" font-family="Segoe UI, Arial" font-size="15" font-weight="600">Focus board</text>
+  <rect x="120" y="248" width="160" height="42" rx="12" fill="#1E293B"/>
+  <text x="145" y="275" fill="#94A3B8" font-family="Segoe UI, Arial" font-size="15">Ship checklist</text>
+  <rect x="120" y="306" width="160" height="42" rx="12" fill="#1E293B"/>
+  <text x="145" y="333" fill="#94A3B8" font-family="Segoe UI, Arial" font-size="15">Investor draft</text>
+
+  <!-- Header -->
+  <text x="340" y="130" fill="#F8FAFC" font-family="Segoe UI, Arial" font-size="28" font-weight="800">Ship week 47</text>
+  <text x="340" y="160" fill="#94A3B8" font-family="Segoe UI, Arial" font-size="15">Founder operating system — live metrics</text>
+  <rect x="920" y="110" width="140" height="40" rx="12" fill="url(#accent)"/>
+  <text x="948" y="136" fill="#0B1220" font-family="Segoe UI, Arial" font-size="14" font-weight="800">Run briefing</text>
+
+  <!-- Metric cards -->
+  <rect x="340" y="200" width="210" height="120" rx="18" fill="#0F172A" stroke="#334155"/>
+  <text x="360" y="235" fill="#94A3B8" font-family="Segoe UI, Arial" font-size="13">MRR</text>
+  <text x="360" y="280" fill="#F8FAFC" font-family="Segoe UI, Arial" font-size="36" font-weight="800">$120</text>
+  <text x="360" y="305" fill="#22C55E" font-family="Segoe UI, Arial" font-size="13" font-weight="700">+18% vs last week</text>
+
+  <rect x="570" y="200" width="210" height="120" rx="18" fill="#0F172A" stroke="#334155"/>
+  <text x="590" y="235" fill="#94A3B8" font-family="Segoe UI, Arial" font-size="13">WAU</text>
+  <text x="590" y="280" fill="#F8FAFC" font-family="Segoe UI, Arial" font-size="36" font-weight="800">47</text>
+  <text x="590" y="305" fill="#38BDF8" font-family="Segoe UI, Arial" font-size="13" font-weight="700">12 DAU today</text>
+
+  <rect x="800" y="200" width="210" height="120" rx="18" fill="#0F172A" stroke="#334155"/>
+  <text x="820" y="235" fill="#94A3B8" font-family="Segoe UI, Arial" font-size="13">Churn</text>
+  <text x="820" y="280" fill="#F8FAFC" font-family="Segoe UI, Arial" font-size="36" font-weight="800">17%</text>
+  <text x="820" y="305" fill="#FB923C" font-family="Segoe UI, Arial" font-size="13" font-weight="700">1 logo lost / 7d</text>
+
+  <!-- Chart -->
+  <rect x="340" y="350" width="440" height="280" rx="18" fill="#0F172A" stroke="#334155"/>
+  <text x="360" y="385" fill="#E2E8F0" font-family="Segoe UI, Arial" font-size="16" font-weight="700">Revenue run rate</text>
+  <polyline fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" points="380,560 430,540 480,545 530,500 580,470 630,455 680,420 730,390"/>
+  <polyline fill="none" stroke="#22C55E" stroke-width="3" stroke-dasharray="6 8" points="380,580 430,570 480,565 530,550 580,530 630,510 680,490 730,470"/>
+
+  <!-- Issue list -->
+  <rect x="800" y="350" width="210" height="280" rx="18" fill="#0F172A" stroke="#334155"/>
+  <text x="820" y="385" fill="#E2E8F0" font-family="Segoe UI, Arial" font-size="16" font-weight="700">On fire</text>
+  <rect x="820" y="410" width="170" height="54" rx="12" fill="#1E293B"/>
+  <circle cx="842" cy="437" r="7" fill="#EF4444"/>
+  <text x="860" y="433" fill="#F8FAFC" font-family="Segoe UI, Arial" font-size="12" font-weight="700">computeMrr crash</text>
+  <text x="860" y="450" fill="#94A3B8" font-family="Segoe UI, Arial" font-size="11">PostHog · Linear filed</text>
+  <rect x="820" y="478" width="170" height="54" rx="12" fill="#1E293B"/>
+  <circle cx="842" cy="505" r="7" fill="#FB923C"/>
+  <text x="860" y="501" fill="#F8FAFC" font-family="Segoe UI, Arial" font-size="12" font-weight="700">Checkout drop-off</text>
+  <text x="860" y="518" fill="#94A3B8" font-family="Segoe UI, Arial" font-size="11">Funnel watch</text>
+  <rect x="820" y="546" width="170" height="54" rx="12" fill="#1E293B"/>
+  <circle cx="842" cy="573" r="7" fill="#22C55E"/>
+  <text x="860" y="569" fill="#F8FAFC" font-family="Segoe UI, Arial" font-size="12" font-weight="700">PR #108 ready</text>
+  <text x="860" y="586" fill="#94A3B8" font-family="Segoe UI, Arial" font-size="11">Merge blocked · you decide</text>
+</svg>

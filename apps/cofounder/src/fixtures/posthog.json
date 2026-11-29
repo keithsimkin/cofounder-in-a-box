@@ -1,0 +1,23 @@
+{
+  "downloads24h": 18,
+  "downloads7d": 64,
+  "dau": 12,
+  "wau": 47,
+  "mau": 120,
+  "exceptions": [
+    {
+      "fingerprint": "ripple-computeMrr-infinity",
+      "message": "Ripple dashboard crash: computeMrr() returned Infinity (planted demo bug)",
+      "count": 7,
+      "url": "https://us.posthog.com/project/demo/error_tracking/ripple-computeMrr-infinity",
+      "firstSeen": "2026-11-28T10:00:00Z",
+      "lastSeen": "2026-11-28T14:30:00Z"
+    }
+  ],
+  "rageClicks": 4,
+  "funnel": {
+    "landing": 210,
+    "checkoutStarted": 48,
+    "checkoutCompleted": 11
+  }
+}

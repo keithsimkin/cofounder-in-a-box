@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Investors">
+  <defs>
+    <linearGradient id="iv" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9A3412"/>
+      <stop offset="100%" stop-color="#FB923C"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#iv)"/>
+  <path fill="#fff" d="M18 44V28l14-10 14 10v16H18zm6-4h4v-8h-4v8zm8 0h4v-12h-4v12zm8 0h4v-6h-4v6z"/>
+  <circle cx="48" cy="18" r="8" fill="#FEF3C7"/>
+  <path fill="#C2410C" d="M48 13v6l4 2" stroke="#C2410C" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>
