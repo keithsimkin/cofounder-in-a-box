@@ -3,2552 +3,520 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cofounder</title>
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem("cofounder-theme");
-          var theme =
-            stored === "dark" || stored === "light"
-              ? stored
-              : window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
-          document.documentElement.setAttribute("data-theme", theme);
-        } catch (_) {
-          document.documentElement.setAttribute("data-theme", "light");
-        }
-      })();
-    </script>
+    <title>Cofounder — Your whole team on a Sprite</title>
+    <meta
+      name="description"
+      content="Personal founder agent on Fly.io Sprites. Metrics, issues, PRs, outreach — connectors in the cloud, nothing ships without you."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg: #f5f6f8;
-        --side: #f7f8fa;
-        --panel: #ffffff;
-        --panel-2: #f2f4f7;
-        --line: #e6e9ef;
-        --line-strong: #d7dce5;
-        --hover: #eef0f4;
-        --ink: #101319;
-        --soft: #454c5c;
-        --muted: #7b8392;
-        --accent: #0f766e;
-        --accent-2: #0d9488;
-        --accent-soft: #e6f6f3;
-        --crm: #e85d04;
-        --crm-soft: #fff1e6;
-        --crm-ink: #9a3412;
-        --green: #12805c;
-        --orange: #b45309;
-        --red: #c0392b;
-        --blue: #1d4ed8;
-        --violet: #6d28d9;
-        --tint-green: #e8f7ef;
-        --tint-amber: #fdf3e2;
-        --tint-red: #fdecea;
-        --tint-blue: #e9f0fe;
-        --tint-violet: #f1ebfe;
-        --tint-slate: #eef1f5;
-        --elevated: #ffffff;
-        --table-head: #fbfcfd;
-        --table-row: #eef1f5;
-        --table-hover: #fafbfc;
-        --scroll: #d3d8e1;
-        --shadow-sm: 0 1px 2px rgba(16, 19, 25, 0.05);
-        --shadow-md: 0 8px 24px rgba(16, 19, 25, 0.08);
-        --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-        --side-w: 268px;
-        --desk-w: min(430px, 94vw);
-        color-scheme: light;
-      }
-      html[data-theme="dark"] {
-        --bg: #0d0f14;
-        --side: #12151c;
-        --panel: #171a21;
-        --panel-2: #21252e;
-        --line: rgba(255, 255, 255, 0.08);
-        --line-strong: rgba(255, 255, 255, 0.14);
-        --hover: rgba(255, 255, 255, 0.06);
-        --ink: #f4f5f7;
-        --soft: #c7cad2;
-        --muted: #8d93a1;
-        --accent: #14b8a6;
-        --accent-2: #5eead4;
-        --accent-soft: rgba(45, 212, 191, 0.16);
-        --crm: #f97316;
-        --crm-soft: rgba(249, 115, 22, 0.16);
-        --crm-ink: #fdba74;
-        --green: #34d399;
-        --orange: #fb923c;
-        --red: #f87171;
-        --blue: #60a5fa;
-        --violet: #a78bfa;
-        --tint-green: rgba(52, 211, 153, 0.14);
-        --tint-amber: rgba(251, 146, 60, 0.14);
-        --tint-red: rgba(248, 113, 113, 0.14);
-        --tint-blue: rgba(96, 165, 250, 0.14);
-        --tint-violet: rgba(167, 139, 250, 0.14);
-        --tint-slate: rgba(255, 255, 255, 0.06);
-        --elevated: #1b1f27;
-        --table-head: #141820;
-        --table-row: rgba(255, 255, 255, 0.06);
-        --table-hover: rgba(255, 255, 255, 0.04);
-        --scroll: #3a4050;
-        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-        --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
-        color-scheme: dark;
+        --bg: #000000;
+        --fg: #ededed;
+        --muted: #8a8f98;
+        --line: rgba(255, 255, 255, 0.1);
+        --surface: #0a0a0a;
+        --elevated: #121214;
+        --brand: #0f766e;
+        --brand-2: #14b8a6;
+        --ink: #ffffff;
+        --font: "Instrument Sans", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
       }
       * { box-sizing: border-box; }
-      html, body {
-        margin: 0; height: 100%; overflow: hidden;
-        font-family: var(--font); color: var(--ink); background: var(--bg);
+      html { background: #000; color-scheme: dark; scroll-behavior: smooth; }
+      body {
+        margin: 0; min-height: 100%;
+        background: #000; color: var(--fg);
+        font-family: var(--font);
         -webkit-font-smoothing: antialiased;
       }
-      button, input, textarea { font: inherit; color: inherit; }
-      button { cursor: pointer; }
-      a { color: var(--accent-2); text-decoration: none; }
-      [hidden] { display: none !important; }
-      ::-webkit-scrollbar { width: 8px; height: 8px; }
-      ::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 8px; }
-      ::-webkit-scrollbar-track { background: transparent; }
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; cursor: pointer; }
+      img { display: block; max-width: 100%; }
+      .wrap { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
 
-      .shell { height: 100%; display: flex; flex-direction: column; }
-      .app {
-        flex: 1; min-height: 0;
-        display: grid;
-        grid-template-columns: var(--side-w) minmax(0, 1fr);
+      /* Nav — Intray-style pill */
+      .nav-shell { position: sticky; top: 0; z-index: 50; padding: 1rem 1rem 0; }
+      .nav {
+        width: min(64rem, 100%); margin: 0 auto;
+        height: 3.5rem; display: flex; align-items: center; justify-content: space-between;
+        gap: 1rem; padding: 0 0.75rem 0 1rem;
+        border-radius: 999px; border: 1px solid var(--line);
+        background: rgba(18, 18, 20, 0.8);
+        backdrop-filter: blur(20px);
+        box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.55);
       }
-
-      .sidebar {
-        background: var(--side);
-        border-right: 1px solid var(--line);
-        display: flex; flex-direction: column; min-height: 0;
-        padding: 12px 10px 10px;
-      }
-      .ws-switch {
-        display: flex; align-items: center; gap: 10px;
-        margin: 0 0 10px; padding: 8px 8px; border-radius: 10px;
-        border: 0; background: transparent;
-        width: 100%; text-align: left;
-      }
-      .ws-switch:hover { background: var(--hover); }
-      .ws-switch .mark {
-        width: 30px; height: 30px; border-radius: 9px; flex: none;
+      .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 700; letter-spacing: -0.02em; }
+      .brand .mark {
+        width: 1.75rem; height: 1.75rem; border-radius: 0.55rem;
         background: linear-gradient(145deg, #14b8a6, #0f766e);
-        color: #fff; display: grid; place-items: center;
-        font-size: 0.74rem; font-weight: 800;
+        display: grid; place-items: center; font-size: 0.7rem; font-weight: 800; color: #fff;
       }
-      .ws-switch .ws-text { flex: 1; min-width: 0; }
-      .ws-switch strong {
-        display: block; font-size: 0.82rem; font-weight: 700; color: var(--ink);
-        letter-spacing: -0.01em;
+      .nav-links { display: none; gap: 0.15rem; font-size: 0.875rem; color: rgba(255,255,255,0.65); }
+      @media (min-width: 900px) { .nav-links { display: flex; } }
+      .nav-links a {
+        padding: 0.45rem 0.85rem; border-radius: 999px;
       }
-      .ws-switch .ws-text span {
-        display: block; font-size: 0.64rem; color: var(--muted); margin-top: 1px;
+      .nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(255,255,255,0.06); }
+      .nav-cta { display: flex; align-items: center; gap: 0.5rem; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+        border-radius: 999px; border: 1px solid transparent;
+        padding: 0.55rem 1.05rem; font-size: 0.875rem; font-weight: 650;
+        transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
       }
-      .side-search {
-        display: flex; align-items: center; gap: 8px;
-        margin: 0 2px 10px; padding: 8px 10px;
-        background: var(--elevated); border: 1px solid var(--line); border-radius: 10px;
-      }
-      .side-search svg {
-        width: 14px; height: 14px; stroke: var(--muted); fill: none;
-        stroke-width: 1.8; flex: none;
-      }
-      .side-search input {
-        border: 0; outline: 0; background: transparent; width: 100%;
-        font-size: 0.74rem; color: var(--ink);
-      }
-      .side-search input::placeholder { color: #9aa2b1; }
-      .side-scroll { flex: 1; overflow: auto; padding: 0 2px 8px; }
-      .dash-item {
-        width: 100%; display: grid; grid-template-columns: 18px 1fr auto; gap: 10px;
-        align-items: center; border: 0; background: transparent; text-align: left;
-        padding: 8px 10px; border-radius: 9px; color: #4c5464;
-        font-size: 0.8rem; font-weight: 650; margin: 0 0 6px;
-      }
-      .dash-item:hover { background: var(--hover); color: var(--ink); }
-      .dash-item.active { background: var(--elevated); color: var(--ink); box-shadow: var(--shadow-sm); border: 1px solid var(--line); }
-      .dash-item .ico {
-        width: 18px; height: 18px; display: grid; place-items: center; color: #8a92a1;
-      }
-      .dash-item.active .ico { color: var(--accent); }
-      .dash-item .ico svg {
-        width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7;
-        stroke-linecap: round; stroke-linejoin: round;
-      }
-      .nav-count {
-        min-width: 18px; text-align: center; color: var(--muted);
-        font-size: 0.7rem; font-weight: 650;
-      }
-      .nav-count.hot {
-        background: var(--accent-soft); color: var(--accent);
-        border-radius: 999px; padding: 1px 7px;
-      }
-      .nav-label {
-        padding: 14px 10px 5px; font-size: 0.6rem; font-weight: 750;
-        color: #8a92a1; letter-spacing: 0.08em; text-transform: uppercase;
-      }
-      .nav-label .hint {
-        display: block; font-size: 0.58rem; font-weight: 550; letter-spacing: 0;
-        text-transform: none; color: #a3aab6; margin-top: 2px;
-      }
-      .bot-block { margin: 2px 0 8px; }
-      .bot-head {
-        width: 100%; display: grid; grid-template-columns: 22px 1fr auto; gap: 8px;
-        align-items: center; border: 0; background: transparent; text-align: left;
-        padding: 6px 8px; border-radius: 8px; color: var(--ink);
-        font-size: 0.78rem; font-weight: 650;
-      }
-      .bot-head:hover { background: var(--hover); }
-      .bot-head.active { background: var(--panel-2); }
-      .bot-head .av {
-        width: 22px; height: 22px; border-radius: 6px; overflow: hidden;
-        background: var(--panel-2); display: grid; place-items: center;
-        font-size: 0.52rem; font-weight: 800; color: var(--soft);
-      }
-      .bot-head .av img { width: 100%; height: 100%; object-fit: cover; }
-      .bot-head .soon {
-        font-size: 0.55rem; font-weight: 700; color: var(--crm-ink);
-        background: var(--crm-soft); border-radius: 999px; padding: 2px 6px;
-      }
-      .bot-dot {
-        width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
-        box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.18);
-      }
-      html[data-theme="dark"] .bot-dot {
-        box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.2);
-      }
-      .bot-dot.missing { background: var(--muted); box-shadow: none; }
-      .bot-dot.mock { background: var(--orange); }
-      .channels { padding: 0 0 2px 30px; display: grid; gap: 1px; }
-      .channel {
-        width: 100%; border: 0; background: transparent; text-align: left;
-        padding: 4px 8px; border-radius: 7px; color: #6b7383;
-        font-size: 0.74rem; font-weight: 550;
-      }
-      .channel::before { content: "#"; color: #a0a7b4; margin-right: 2px; font-weight: 650; }
-      .channel:hover { background: var(--hover); color: var(--ink); }
-      .channel.active { background: var(--elevated); color: var(--ink); font-weight: 650; box-shadow: var(--shadow-sm); }
-      .dot-live {
-        width: 6px; height: 6px; border-radius: 50%; background: #10b981;
-        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
-      }
-      .side-foot {
-        margin-top: 6px; padding: 10px 6px 4px; border-top: 1px solid var(--line);
-        display: grid; gap: 8px;
-      }
-      .tick-row {
-        display: flex; align-items: center; gap: 8px;
-        background: var(--elevated); border: 1px solid var(--line); border-radius: 10px;
-        padding: 7px 9px;
-      }
-      .tick-row label {
-        font-size: 0.62rem; font-weight: 700; color: var(--muted);
-        text-transform: uppercase; letter-spacing: 0.04em; flex: none;
-      }
-      .tick-row input {
-        border: 0; outline: 0; background: transparent; width: 100%;
-        font-size: 0.74rem; letter-spacing: 0.12em;
-      }
-      .side-who {
-        display: flex; align-items: center; gap: 9px; padding: 2px 4px;
-      }
-      .side-who .you {
-        width: 28px; height: 28px; border-radius: 50%; flex: none;
-        background: linear-gradient(135deg, #5eead4, #0f766e);
-      }
-      .side-who .who { flex: 1; min-width: 0; }
-      .side-who strong { display: block; font-size: 0.76rem; font-weight: 650; }
-      .side-who .who span { display: block; font-size: 0.62rem; color: var(--muted); }
-      .side-who .gear {
-        width: 30px; height: 30px; border: 0; border-radius: 8px;
-        background: transparent; color: var(--muted); display: grid; place-items: center;
-      }
-      .side-who .gear:hover { background: var(--hover); color: var(--ink); }
-      .side-who .gear svg {
-        width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.6;
-      }
+      .btn:hover { transform: translateY(-1px); }
+      .btn-ghost { color: rgba(255,255,255,0.8); border-color: var(--line); background: transparent; }
+      .btn-ghost:hover { background: rgba(255,255,255,0.06); color: #fff; }
+      .btn-primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+      .btn-primary:hover { background: #0b5f59; }
 
-      .main {
-        min-width: 0; min-height: 0; display: flex; flex-direction: column;
-        background: var(--bg);
+      /* Hero */
+      .hero {
+        position: relative; overflow: hidden;
+        padding: 2rem 0 0; text-align: center;
       }
-      .main-head {
-        padding: 14px 24px; background: var(--panel);
-        display: flex; align-items: center; gap: 12px;
-        border-bottom: 1px solid var(--line);
+      .hero::before {
+        content: ""; position: absolute; inset: -20% 10% auto; height: 55%;
+        background: radial-gradient(ellipse at center, rgba(20,184,166,0.18), transparent 65%);
+        pointer-events: none;
       }
-      .page-id {
-        width: 34px; height: 34px; border-radius: 10px; flex: none;
-        background: var(--panel-2); color: var(--soft);
-        display: grid; place-items: center;
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        margin: 0 0 1.1rem; padding: 0.35rem 0.75rem; border-radius: 999px;
+        border: 1px solid var(--line); background: rgba(255,255,255,0.03);
+        font-size: 0.75rem; font-weight: 650; color: rgba(255,255,255,0.7);
       }
-      .page-id svg {
-        width: 17px; height: 17px; stroke: currentColor; fill: none;
-        stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+      .eyebrow i {
+        width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--brand-2);
+        box-shadow: 0 0 0 3px rgba(20,184,166,0.2);
       }
-      .main-head h1 {
-        margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em;
+      .hero h1 {
+        margin: 0 auto; max-width: 16ch;
+        font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.02;
+        letter-spacing: -0.045em; font-weight: 700; color: #fff;
       }
-      .main-head p {
-        margin: 2px 0 0; font-size: 0.74rem; color: var(--muted);
+      .hero .lede {
+        margin: 1.15rem auto 0; max-width: 42rem;
+        font-size: clamp(1rem, 2vw, 1.15rem); line-height: 1.55; color: var(--muted);
       }
-      .main-head .spacer { flex: 1; }
-      .chip {
-        border: 1px solid var(--line); background: var(--panel); color: var(--soft);
-        border-radius: 10px; padding: 8px 13px; font-size: 0.74rem; font-weight: 650;
-        box-shadow: var(--shadow-sm); display: inline-flex; align-items: center; gap: 6px;
+      .hero-cta {
+        margin-top: 1.75rem; display: flex; flex-wrap: wrap;
+        justify-content: center; gap: 0.75rem;
       }
-      .chip:hover { background: var(--panel-2); color: var(--ink); }
-      .chip svg {
-        width: 14px; height: 14px; stroke: currentColor; fill: none;
-        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
-      }
-      .chip.icon-chip { padding: 8px 10px; color: var(--muted); }
-      .chip.primary {
-        background: var(--accent); border-color: var(--accent); color: #fff;
-      }
-      .chip.primary:hover { background: #0b5f59; border-color: #0b5f59; color: #fff; }
-      html[data-theme="dark"] .chip.primary:hover {
-        background: #0f766e; border-color: #0f766e;
-      }
-      .chip.crm {
-        background: var(--crm); border-color: var(--crm); color: #fff;
-      }
+      .hero-cta .btn { padding: 0.75rem 1.35rem; font-size: 0.95rem; }
 
-      .workspace {
-        flex: 1; min-height: 0; overflow: auto; padding: 20px 24px 32px;
+      .rail {
+        margin: 1.75rem auto 0; width: min(48rem, 100%);
+        display: flex; align-items: center; gap: 0.85rem; justify-content: center;
       }
-      /* chat pane also uses .workspace flex rules via .desk */
+      .rail .line {
+        flex: 1; height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2));
+      }
+      .rail .line.rev { background: linear-gradient(270deg, transparent, rgba(255,255,255,0.2)); }
+      .rail .hub {
+        width: 3rem; height: 3rem; border-radius: 0.85rem; flex: none;
+        background: linear-gradient(145deg, #14b8a6, #0f766e); color: #fff;
+        display: grid; place-items: center; font-weight: 800; font-size: 0.85rem;
+        box-shadow: 0 0 0 1px rgba(255,255,255,0.1), 0 18px 44px -16px rgba(20,184,166,0.55);
+      }
+      .tiles { display: flex; gap: 0.4rem; align-items: center; }
+      .tile {
+        width: 2.15rem; height: 2.15rem; border-radius: 0.55rem;
+        border: 1px solid var(--line); background: #121214;
+        display: grid; place-items: center; overflow: hidden;
+      }
+      .tile img { width: 1.25rem; height: 1.25rem; object-fit: contain; }
+      .tile span { font-size: 0.55rem; font-weight: 800; color: #fff; }
 
-      /* Today KPIs — Conceptzilla-style glance */
-      .kpis {
-        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 12px; margin-bottom: 16px;
+      .frame-wrap { margin: 2.25rem auto 0; width: min(64rem, 100%); padding: 0 1rem; }
+      .frame {
+        overflow: hidden; border-radius: 1rem 1rem 0 0;
+        border: 1px solid var(--line); border-bottom: 0;
+        background: #121214;
+        box-shadow: 0 30px 80px -30px rgba(0,0,0,0.9);
       }
-      @media (max-width: 900px) { .kpis { grid-template-columns: 1fr 1fr; } }
+      .frame-bar {
+        display: flex; align-items: center; gap: 0.4rem;
+        padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line);
+      }
+      .frame-bar i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #333; }
+      .frame-bar i:nth-child(1) { background: #ff5f57; }
+      .frame-bar i:nth-child(2) { background: #febc2e; }
+      .frame-bar i:nth-child(3) { background: #28c840; }
+      .frame-bar em {
+        margin-left: 0.5rem; font-style: normal; font-size: 0.7rem; color: var(--muted);
+      }
+      .frame-body {
+        display: grid; grid-template-columns: 11rem 1fr; min-height: 18rem;
+      }
+      @media (max-width: 720px) { .frame-body { grid-template-columns: 1fr; } .frame-side { display: none; } }
+      .frame-side {
+        border-right: 1px solid var(--line); background: #0a0a0a; padding: 0.85rem 0.7rem;
+      }
+      .frame-side .g { font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; color: #666; margin: 0.7rem 0.4rem 0.35rem; }
+      .frame-side .row {
+        display: flex; align-items: center; gap: 0.45rem;
+        padding: 0.4rem 0.45rem; border-radius: 0.45rem; font-size: 0.72rem; color: #bbb;
+      }
+      .frame-side .row.on { background: #161616; color: #fff; }
+      .frame-side .dot { width: 0.35rem; height: 0.35rem; border-radius: 50%; background: var(--brand-2); margin-left: auto; }
+      .frame-main { padding: 1rem 1.1rem; background: #000; }
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.55rem; }
+      @media (max-width: 720px) { .kpis { grid-template-columns: 1fr 1fr; } }
       .kpi {
-        background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
-        padding: 14px 15px 12px; box-shadow: var(--shadow-sm);
-        display: grid; grid-template-columns: 1fr auto; gap: 4px 10px;
-        align-items: end;
-      }
-      .kpi .k-top {
-        grid-column: 1 / -1;
-        display: flex; align-items: center; gap: 8px;
-        font-size: 0.68rem; font-weight: 650; color: var(--muted);
-        text-transform: uppercase; letter-spacing: 0.05em;
-      }
-      .kpi .k-icon {
-        width: 24px; height: 24px; border-radius: 7px; background: var(--accent-soft);
-        display: grid; place-items: center; color: var(--accent);
-      }
-      .kpi .k-icon.lead { background: var(--crm-soft); color: var(--crm); }
-      .kpi .k-icon.svg-soft { background: var(--panel-2); color: var(--soft); }
-      .kpi .k-icon svg {
-        width: 13px; height: 13px; stroke: currentColor; fill: none;
-        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
-      }
-      .kpi strong {
-        display: block; font-size: 1.55rem; font-weight: 750;
-        letter-spacing: -0.03em; line-height: 1;
-      }
-      .kpi .k-sub { display: block; font-size: 0.68rem; color: var(--muted); margin-top: 4px; grid-column: 1; }
-      .kpi .spark {
-        width: 72px; height: 34px; color: var(--accent); opacity: 0.9;
-      }
-      .kpi .spark.lead { color: var(--crm); }
-      .kpi .up { color: var(--green); font-weight: 650; }
-      .kpi .down { color: var(--red); font-weight: 650; }
-
-      .tabs-bar {
-        display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-        margin: 4px 0 12px;
-      }
-      .tabs-bar .tab {
-        border: 0; background: transparent; color: var(--muted);
-        font-size: 0.74rem; font-weight: 650; padding: 7px 11px; border-radius: 8px;
-      }
-      .tabs-bar .tab:hover { color: var(--ink); background: var(--hover); }
-      .tabs-bar .tab.active { background: var(--elevated); color: var(--ink); box-shadow: var(--shadow-sm); border: 1px solid var(--line); }
-      .tabs-bar .spacer { flex: 1; }
-
-      .leads-card {
-        background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
-        box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 20px;
-      }
-      .leads-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
-      .leads-table th {
-        text-align: left; font-size: 0.64rem; font-weight: 700; color: var(--muted);
-        text-transform: uppercase; letter-spacing: 0.05em;
-        padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--table-head);
-      }
-      .leads-table td {
-        padding: 12px 14px; border-bottom: 1px solid var(--table-row); color: var(--soft);
-        vertical-align: middle;
-      }
-      .leads-table tr:last-child td { border-bottom: 0; }
-      .leads-table tr:hover td { background: var(--table-hover); }
-      .lead-who { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 650; }
-      .lead-av {
-        width: 28px; height: 28px; border-radius: 50%; background: var(--panel-2);
-        display: grid; place-items: center; font-size: 0.62rem; font-weight: 800; color: var(--soft);
-      }
-      .status-pill {
-        display: inline-flex; align-items: center; border-radius: 999px;
-        padding: 3px 9px; font-size: 0.62rem; font-weight: 750; letter-spacing: 0.04em;
-      }
-      .status-pill.hot { background: var(--tint-amber); color: var(--crm-ink); }
-      .status-pill.open { background: var(--tint-blue); color: var(--blue); }
-      .status-pill.new { background: var(--tint-green); color: var(--green); }
-      .status-pill.qualified { background: var(--tint-violet); color: var(--violet); }
-      .status-pill.pending { background: var(--tint-slate); color: var(--muted); }
-      .score-bar {
-        display: inline-flex; gap: 2px; align-items: center;
-      }
-      .score-bar i {
-        width: 7px; height: 14px; border-radius: 2px; background: var(--crm-soft);
-        display: inline-block;
-      }
-      .score-bar i.on { background: var(--crm); }
-      .theme-btn .icon-moon { display: none; }
-      html[data-theme="dark"] .theme-btn .icon-sun { display: none; }
-      html[data-theme="dark"] .theme-btn .icon-moon { display: block; }
-
-      /* Settings */
-      .settings-grid {
-        display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-        gap: 14px; align-items: start; margin-bottom: 16px;
-      }
-      @media (max-width: 1080px) { .settings-grid { grid-template-columns: 1fr; } }
-      .conn-list { display: grid; gap: 8px; }
-      .conn-row {
-        display: grid; grid-template-columns: 1fr auto; gap: 10px 14px;
-        align-items: center; background: var(--panel); border: 1px solid var(--line);
-        border-radius: 12px; padding: 12px 14px; box-shadow: var(--shadow-sm);
-      }
-      .conn-row .why { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
-      .conn-row .meta {
-        display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px;
-      }
-      .conn-row code {
-        font-size: 0.68rem; background: var(--panel-2); padding: 2px 6px; border-radius: 6px;
-        color: var(--soft);
-      }
-      .pill.live { background: var(--tint-green); color: var(--green); }
-      .pill.mock { background: var(--tint-amber); color: var(--orange); }
-      .pill.missing { background: var(--tint-red); color: var(--red); }
-      .pill.na { background: var(--tint-slate); color: var(--muted); }
-      .check-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-      .check-list li {
-        display: flex; gap: 10px; align-items: flex-start;
-        font-size: 0.8rem; color: var(--soft); line-height: 1.4;
-      }
-      .check-list li i {
-        width: 16px; height: 16px; border-radius: 50%; flex: none; margin-top: 1px;
-        border: 1.5px solid var(--line-strong); display: grid; place-items: center;
-        font-size: 0.55rem; font-style: normal; font-weight: 800;
-      }
-      .check-list li.done { color: var(--ink); }
-      .check-list li.done i {
-        background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
-      }
-      .settings-note {
-        margin: 0 0 14px; padding: 12px 14px; border-radius: 12px;
-        background: var(--accent-soft); border: 1px solid var(--line);
-        font-size: 0.78rem; color: var(--soft); line-height: 1.45;
-      }
-      .field-row {
-        display: grid; gap: 6px; margin-top: 10px;
-      }
-      .field-row label {
-        font-size: 0.68rem; font-weight: 700; color: var(--muted);
-        text-transform: uppercase; letter-spacing: 0.04em;
-      }
-      .field-row input {
-        border: 1px solid var(--line); background: var(--bg); border-radius: 10px;
-        padding: 10px 12px; font-size: 0.84rem; outline: none;
-      }
-      .field-row input:focus { border-color: var(--accent); }
-      .field-row .hint { font-size: 0.7rem; color: var(--muted); }
-      .score-bar span { margin-left: 6px; font-size: 0.68rem; color: var(--muted); font-weight: 650; }
-
-      .today-grid {
-        display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.9fr);
-        gap: 14px; margin-bottom: 20px; align-items: start;
-      }
-      @media (max-width: 1080px) { .today-grid { grid-template-columns: 1fr; } }
-
-      .card {
-        background: var(--panel); border: 1px solid var(--line);
-        border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow-sm);
-      }
-      .card.quiet { background: var(--table-head); box-shadow: none; }
-      .card-kicker {
-        margin: 0 0 8px; font-size: 0.64rem; font-weight: 700;
-        color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;
-        display: flex; align-items: center; gap: 6px;
-      }
-      .card h2 {
-        margin: 0 0 6px; font-size: 1.02rem; font-weight: 700; letter-spacing: -0.02em;
-      }
-      .card .meta {
-        display: flex; flex-wrap: wrap; gap: 8px 14px;
-        font-size: 0.74rem; color: var(--muted); margin-bottom: 10px;
-      }
-      .card .body {
-        font-size: 0.82rem; line-height: 1.5; color: var(--soft);
-      }
-      .card .row-actions {
-        display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center;
-      }
-
-      /* Meeting hero */
-      .meet-hero { display: flex; gap: 16px; align-items: flex-start; }
-      .date-tile {
-        width: 58px; flex: none; border-radius: 12px; overflow: hidden;
-        border: 1px solid #d9e9e6; background: var(--accent-soft); text-align: center;
-      }
-      .date-tile span {
-        display: block; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.08em;
-        color: #0f766e; background: #d5efeb; padding: 4px 0;
-      }
-      .date-tile strong {
-        display: block; font-size: 1.35rem; font-weight: 700; color: #0b5f59;
-        line-height: 1; padding: 8px 0 2px; letter-spacing: -0.03em;
-      }
-      .date-tile em {
-        display: block; font-style: normal; font-size: 0.6rem; color: #4f8b85;
-        padding-bottom: 7px;
-      }
-      .meet-body { flex: 1; min-width: 0; }
-      .meet-when {
-        display: inline-flex; align-items: center; gap: 6px;
-        font-size: 0.72rem; font-weight: 650; color: #0f766e;
-        background: var(--accent-soft); border-radius: 999px; padding: 3px 9px;
-        margin-bottom: 8px;
-      }
-      .avatars { display: flex; align-items: center; margin-left: 2px; }
-      .att-stack { display: inline-flex; align-items: center; gap: 6px; }
-      .avatar {
-        width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff;
-        background: #e6eaf1; color: #4b5563; display: grid; place-items: center;
-        font-size: 0.55rem; font-weight: 700; margin-left: -6px;
-      }
-      .avatar:first-child { margin-left: 0; }
-      .avatar.more { background: var(--panel-2); color: var(--muted); }
-
-      .section-head {
-        display: flex; align-items: baseline; gap: 10px;
-        margin: 4px 0 12px;
-      }
-      .section-head h3 {
-        margin: 0; font-size: 0.9rem; font-weight: 700; letter-spacing: -0.01em;
-      }
-      .section-head span { font-size: 0.72rem; color: var(--muted); }
-      .section-head .spacer { flex: 1; }
-
-      /* Approval rows */
-      .need-list { display: grid; gap: 8px; margin-bottom: 22px; }
-      .need-row {
-        display: flex; align-items: center; gap: 12px;
-        background: var(--panel); border: 1px solid var(--line);
-        border-radius: 12px; padding: 11px 14px; box-shadow: var(--shadow-sm);
-      }
-      .need-row .tile {
-        width: 34px; height: 34px; border-radius: 9px; flex: none;
-        display: grid; place-items: center; font-size: 0.66rem; font-weight: 800;
-      }
-      .need-row .txt { flex: 1; min-width: 0; }
-      .need-row .txt strong {
-        display: flex; align-items: center; gap: 8px;
-        font-size: 0.82rem; font-weight: 650; margin-bottom: 2px;
-      }
-      .need-row .txt strong span {
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      }
-      .need-row .txt p {
-        margin: 0; font-size: 0.72rem; color: var(--muted); line-height: 1.4;
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      }
-      .need-row .actions { display: flex; gap: 6px; flex: none; }
-
-      .needs-grid {
-        display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-        gap: 10px; margin-bottom: 20px;
-      }
-      .need {
-        text-align: left; border: 1px solid var(--line); background: var(--panel);
-        border-radius: 12px; padding: 13px 14px; color: inherit; width: 100%;
-        box-shadow: var(--shadow-sm);
-      }
-      .need:hover { border-color: var(--line-strong); }
-      .need header {
-        display: flex; gap: 8px; align-items: center; margin-bottom: 6px;
-      }
-      .need header strong {
-        flex: 1; font-size: 0.8rem; font-weight: 650;
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      }
-      .need p {
-        margin: 0 0 10px; font-size: 0.72rem; color: var(--muted); line-height: 1.4;
-        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-      }
-      .need .actions { display: flex; gap: 6px; }
-
-      /* Board */
-      .board-bar {
-        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-        margin-bottom: 14px;
-      }
-      .search-box {
-        display: flex; align-items: center; gap: 8px;
-        background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
-        padding: 8px 11px; min-width: 250px; box-shadow: var(--shadow-sm);
-      }
-      .search-box svg {
-        width: 15px; height: 15px; stroke: var(--muted); fill: none;
-        stroke-width: 1.8; stroke-linecap: round; flex: none;
-      }
-      .search-box input {
-        border: 0; outline: 0; background: transparent; width: 100%;
-        font-size: 0.78rem; color: var(--ink);
-      }
-      .search-box input::placeholder { color: #9aa2b1; }
-      .seg {
-        display: inline-flex; background: var(--panel); border: 1px solid var(--line);
-        border-radius: 10px; padding: 3px; gap: 2px; box-shadow: var(--shadow-sm);
-      }
-      .seg button {
-        border: 0; background: transparent; color: var(--muted);
-        font-size: 0.72rem; font-weight: 650; padding: 6px 10px; border-radius: 7px;
-      }
-      .seg button:hover { color: var(--ink); }
-      .seg button.active { background: var(--panel-2); color: var(--ink); }
-      .board-count { font-size: 0.72rem; color: var(--muted); }
-      .board-bar .spacer { flex: 1; }
-
-      .board {
-        display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 12px; align-items: stretch;
-        overflow-x: auto; padding-bottom: 6px;
-      }
-      @media (max-width: 1280px) {
-        .board { grid-template-columns: repeat(5, minmax(230px, 1fr)); }
-      }
-      .board.compact {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        overflow: visible;
-      }
-      .col {
-        background: var(--panel-2);
-        border: 1px solid var(--line); border-radius: 14px;
-        min-height: 150px; padding: 10px;
-        display: flex; flex-direction: column;
-      }
-      .col-head {
-        display: flex; align-items: center; gap: 8px;
-        padding: 2px 4px 10px;
-      }
-      .col-head .bar {
-        width: 4px; height: 14px; border-radius: 99px;
-        background: var(--col-accent, #94a3b8); flex: none;
-      }
-      .col-head strong {
-        font-size: 0.78rem; font-weight: 700; letter-spacing: -0.01em;
-      }
-      .col-head .count {
-        margin-left: auto; font-size: 0.64rem; font-weight: 700; color: var(--soft);
-        background: var(--panel); border: 1px solid var(--line);
-        border-radius: 999px; padding: 1px 8px;
-      }
-      .col-hint {
-        font-size: 0.64rem; color: var(--muted); margin: -6px 4px 10px;
-      }
-      .board.compact .col-hint { display: none; }
-
-      .bcard {
-        display: block; width: 100%; text-align: left; color: inherit;
-        background: var(--panel); border: 1px solid #e4e8ef; border-radius: 12px;
-        padding: 12px; margin-bottom: 8px; cursor: pointer;
-        box-shadow: 0 1px 1px rgba(16, 19, 25, 0.03);
-        transition: box-shadow 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-      }
-      .bcard:hover, .bcard:focus-visible {
-        border-color: #cfd6e2; box-shadow: var(--shadow-md);
-        transform: translateY(-1px); outline: none;
-      }
-      .bcard .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 9px; }
-      .bcard .head { display: flex; gap: 8px; align-items: flex-start; }
-      .bcard .tile {
-        width: 22px; height: 22px; border-radius: 6px; flex: none; margin-top: 1px;
-        display: grid; place-items: center; font-size: 0.5rem; font-weight: 800;
-        letter-spacing: 0.02em;
-      }
-      .bcard .title {
-        font-size: 0.79rem; font-weight: 650; line-height: 1.35; letter-spacing: -0.01em;
-        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-      }
-      .bcard .desc {
-        margin: 6px 0 0 30px; font-size: 0.7rem; color: var(--muted); line-height: 1.4;
-        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-      }
-      .bcard .divider { height: 1px; background: var(--line); margin: 10px 0 8px; }
-      .bcard .foot {
-        display: flex; align-items: center; gap: 7px;
-        font-size: 0.64rem; color: var(--muted);
-      }
-      .bcard .foot .id { font-weight: 700; color: var(--soft); }
-      .bcard .foot .dot { width: 3px; height: 3px; border-radius: 50%; background: #c3c9d4; }
-      .bcard .foot .right { margin-left: auto; display: flex; align-items: center; gap: 6px; }
-      .bcard .foot .checks { color: var(--green); font-weight: 700; }
-      .bcard .foot .mini-link {
-        width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center;
-        color: var(--muted); background: var(--panel-2);
-      }
-      .bcard .foot .mini-link:hover { color: var(--ink); background: var(--hover); }
-      .bcard .foot .mini-link svg {
-        width: 11px; height: 11px; stroke: currentColor; fill: none;
-        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
-      }
-      .col-empty {
-        border: 1px dashed #d4dae4; border-radius: 10px; padding: 14px 8px;
-        text-align: center; font-size: 0.66rem; color: #98a0af; margin-bottom: 8px;
-      }
-      .col-add {
-        width: 100%; border: 1px dashed #ccd3df; background: transparent;
-        color: var(--muted); border-radius: 10px; padding: 8px; margin-top: auto;
-        font-size: 0.7rem; font-weight: 650;
-        display: flex; align-items: center; justify-content: center; gap: 5px;
-      }
-      .col-add:hover { background: var(--panel); color: var(--soft); border-color: var(--line-strong); }
-      .col-add svg {
-        width: 12px; height: 12px; stroke: currentColor; fill: none;
-        stroke-width: 2; stroke-linecap: round;
-      }
-
-      .chipx {
-        display: inline-flex; align-items: center; gap: 4px;
-        padding: 2px 7px; border-radius: 6px;
-        font-size: 0.6rem; font-weight: 700; letter-spacing: 0.01em;
-        background: var(--tint-slate); color: #4b5563;
-      }
-      .chipx.green { background: var(--tint-green); color: #0f7a53; }
-      .chipx.amber { background: var(--tint-amber); color: #a55a08; }
-      .chipx.violet { background: var(--tint-violet); color: var(--violet); }
-      .chipx.blue { background: var(--tint-blue); color: var(--blue); }
-      .chipx.red { background: var(--tint-red); color: #b42318; }
-      .chipx.gray { background: var(--tint-slate); color: var(--soft); }
-
-      .split {
-        display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 0.95fr);
-        gap: 14px; min-height: 0;
-      }
-      @media (max-width: 980px) {
-        .split { grid-template-columns: 1fr; }
-      }
-      .list {
-        display: grid; gap: 8px; align-content: start;
-      }
-      .list-row {
-        width: 100%; text-align: left; border: 1px solid var(--line);
-        background: var(--panel); border-radius: 12px; padding: 11px 13px;
-        color: inherit; box-shadow: var(--shadow-sm);
-        display: flex; align-items: center; gap: 11px;
-      }
-      .list-row.active, .list-row:hover {
-        border-color: var(--line-strong); background: var(--table-head);
-      }
-      .list-row.active { border-color: var(--accent); background: var(--accent-soft); }
-      .list-row .lr-text { flex: 1; min-width: 0; }
-      .list-row strong {
-        display: block; font-size: 0.8rem; font-weight: 650; margin-bottom: 3px;
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      }
-      .list-row .meta { font-size: 0.7rem; color: var(--muted); }
-      .list-row .date-tile {
-        width: 44px; flex: none; border-radius: 9px; overflow: hidden;
-        border: 1px solid var(--line); background: var(--panel-2); text-align: center;
-      }
-      .list-row .date-tile span {
-        display: block; font-size: 0.5rem; font-weight: 800; letter-spacing: 0.07em;
-        color: var(--muted); background: var(--hover); padding: 3px 0;
-      }
-      .list-row .date-tile strong {
-        display: block; font-size: 0.95rem; font-weight: 700; margin: 0;
-        padding: 5px 0 4px; letter-spacing: -0.02em;
-      }
-      .list-row .note-tile {
-        width: 34px; height: 34px; border-radius: 9px; flex: none;
-        background: var(--tint-violet); color: var(--violet);
-        display: grid; place-items: center;
-      }
-      .list-row .note-tile svg {
-        width: 15px; height: 15px; stroke: currentColor; fill: none;
-        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
-      }
-      .detail .body {
-        font-size: 0.84rem; line-height: 1.6; color: var(--soft); white-space: pre-wrap;
-      }
-      .detail .meta-row {
-        display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.72rem;
-        color: var(--muted); margin-bottom: 12px;
-      }
-      .detail hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }
-
-      .metric-strip {
-        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
-        margin-bottom: 14px;
-      }
-      @media (max-width: 700px) {
-        .metric-strip { grid-template-columns: 1fr 1fr; }
-      }
-      .metric-strip .m {
-        background: var(--panel); border: 1px solid var(--line);
-        border-radius: 12px; padding: 12px 13px; box-shadow: var(--shadow-sm);
-      }
-      .metric-strip .m span { display: block; font-size: 0.64rem; color: var(--muted); }
-      .metric-strip .m strong { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
-
-      .ghost-btn {
-        border: 1px solid var(--line); background: var(--panel); color: var(--soft);
-        border-radius: 9px; padding: 6px 11px; font-size: 0.72rem; font-weight: 650;
-        display: inline-flex; align-items: center; gap: 5px; box-shadow: var(--shadow-sm);
-      }
-      .ghost-btn:hover { background: var(--panel-2); color: var(--ink); }
-      .ghost-btn.primary {
-        background: var(--accent); border-color: var(--accent); color: #fff;
-      }
-      .ghost-btn.primary:hover { background: #0b5f59; border-color: #0b5f59; color: #fff; }
-      html[data-theme="dark"] .ghost-btn.primary:hover {
-        background: #0f766e; border-color: #0f766e;
-      }
+        border: 1px solid var(--line); border-radius: 0.7rem; background: #0a0a0a;
+        padding: 0.7rem 0.75rem; text-align: left;
+      }
+      .kpi span { display: block; font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+      .kpi strong { display: block; margin-top: 0.35rem; font-size: 1.15rem; letter-spacing: -0.03em; color: #fff; }
+      .fake-table { margin-top: 0.85rem; border: 1px solid var(--line); border-radius: 0.7rem; overflow: hidden; }
+      .fake-table .tr {
+        display: grid; grid-template-columns: 1.2fr 1fr 0.7fr 0.6fr;
+        gap: 0.5rem; padding: 0.55rem 0.75rem; font-size: 0.7rem;
+        border-top: 1px solid var(--line); color: #aaa;
+      }
+      .fake-table .tr:first-child { border-top: 0; color: #666; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.04em; background: #0a0a0a; }
       .pill {
-        display: inline-flex; align-items: center; gap: 4px;
-        padding: 2px 8px; border-radius: 6px; font-size: 0.62rem; font-weight: 700;
-        background: var(--tint-slate); color: #4b5563;
-      }
-      .pill.orange { background: var(--tint-amber); color: #a55a08; }
-      .pill.green { background: var(--tint-green); color: #0f7a53; }
-      .pill.teal { background: var(--accent-soft); color: #0b5f59; }
-      .pill.blue { background: var(--tint-blue); color: var(--blue); }
-      .pill.violet { background: var(--tint-violet); color: var(--violet); }
-      .empty {
-        padding: 28px 12px; text-align: center; color: var(--muted); font-size: 0.8rem;
-        border: 1px dashed var(--line-strong); border-radius: 12px;
+        display: inline-flex; padding: 0.15rem 0.45rem; border-radius: 999px;
+        font-size: 0.58rem; font-weight: 700; background: rgba(20,184,166,0.15); color: #5eead4;
       }
 
-      /* Full-screen chat pane (alley rooms) — not a slide-over */
-      .desk-backdrop { display: none !important; }
-      .main { position: relative; }
-      .workspace { flex: 1; min-height: 0; overflow: auto; }
-      .shell.chat-open .workspace { display: none; }
-      .shell.chat-open .main-head { display: none; }
-      .desk {
-        display: none;
-        flex: 1; min-height: 0; min-width: 0;
-        flex-direction: column;
-        background: var(--bg);
+      /* Sections */
+      section.block { padding: 4.5rem 0; border-top: 1px solid var(--line); }
+      .block h2 {
+        margin: 0; font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+        letter-spacing: -0.035em; line-height: 1.1; color: #fff; text-align: center;
       }
-      .shell.chat-open .desk {
-        display: flex;
+      .block .sub {
+        margin: 0.85rem auto 0; max-width: 36rem; text-align: center;
+        color: var(--muted); line-height: 1.55; font-size: 1rem;
       }
-      .desk-head {
-        padding: 14px 24px; display: flex; align-items: center; gap: 10px;
-        border-bottom: 1px solid var(--line); background: var(--panel);
-        flex: none;
+      .cards {
+        margin-top: 2.25rem;
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem;
       }
-      .desk .chip {
-        background: var(--panel); border-color: var(--line); color: var(--soft);
+      @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+      .card {
+        border: 1px solid var(--line); border-radius: 1rem; background: var(--surface);
+        padding: 1.25rem 1.3rem; text-align: left;
       }
-      .desk .chip:hover { background: var(--panel-2); color: var(--ink); }
-      .desk-head .bot-av {
-        width: 34px; height: 34px; border-radius: 10px; overflow: hidden;
-        background: var(--panel-2); display: grid; place-items: center; flex: none;
-      }
-      .desk-head .bot-av img { width: 100%; height: 100%; object-fit: cover; }
-      .desk-head h2 { margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; }
-      .desk-head p { margin: 2px 0 0; font-size: 0.74rem; color: var(--muted); }
-      .desk-head .spacer { flex: 1; }
-      .topics {
-        display: flex; gap: 6px; padding: 12px 24px 0; overflow-x: auto; flex: none;
-        background: var(--panel); border-bottom: 1px solid var(--line);
-        padding-bottom: 10px;
-      }
-      .topic {
-        border: 0; background: transparent; color: var(--muted);
-        border-radius: 999px; padding: 6px 12px; font-size: 0.74rem; font-weight: 600;
-        white-space: nowrap;
-      }
-      .topic::before { content: "#"; opacity: 0.55; margin-right: 1px; }
-      .topic.active { background: var(--accent-soft); color: var(--accent-2); }
-      .feed {
-        flex: 1; overflow: auto; padding: 20px 24px 12px;
-        display: flex; flex-direction: column; gap: 14px;
-        max-width: 920px; width: 100%; margin: 0 auto;
-      }
-      .msg {
-        display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px;
-      }
-      .msg.you { margin-left: auto; grid-template-columns: minmax(0, 1fr) 32px; width: min(100%, 720px); }
-      .msg.you .bubble { order: -1; background: var(--panel-2); }
-      .msg-av {
-        width: 32px; height: 32px; border-radius: 50%; overflow: hidden;
-        display: grid; place-items: center; font-size: 0.55rem; font-weight: 700;
-        background: var(--panel-2); color: var(--soft);
-      }
-      .msg-av img { width: 100%; height: 100%; object-fit: cover; }
-      .bubble {
-        background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
-        padding: 12px 14px; box-shadow: var(--shadow-sm);
-      }
-      .bubble .meta {
-        display: flex; gap: 8px; align-items: baseline; margin-bottom: 3px;
-      }
-      .bubble .meta strong { font-size: 0.74rem; }
-      .bubble .meta time { font-size: 0.64rem; color: var(--muted); }
-      .bubble .body {
-        font-size: 0.82rem; line-height: 1.45; color: var(--soft); white-space: pre-wrap;
-      }
-      .mention { color: var(--accent-2); font-weight: 600; }
-      .artifacts { margin-top: 8px; display: grid; gap: 8px; }
-      .artifact {
-        background: var(--panel-2); border-radius: 10px; padding: 9px 11px;
-      }
-      .artifact-kicker {
-        margin: 0; font-size: 0.6rem; color: var(--muted); font-weight: 650;
-        text-transform: uppercase; letter-spacing: 0.04em;
-      }
-      .artifact h4 { margin: 2px 0 6px; font-size: 0.8rem; }
-      .artifact p { margin: 0; font-size: 0.72rem; color: var(--muted); }
-      .artifact-metrics {
-        display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 6px;
-        margin-top: 8px;
-      }
-      .metric-card {
-        background: var(--hover); border-radius: 8px; padding: 7px;
-      }
-      .metric-card span { display: block; font-size: 0.6rem; color: var(--muted); }
-      .metric-card strong { font-size: 0.86rem; }
-      .artifact-sheet {
-        margin: 8px 0 0; white-space: pre-wrap; font-size: 0.76rem; color: var(--soft); line-height: 1.4;
-      }
-      .artifact-checks { list-style: none; margin: 8px 0 0; padding: 0; }
-      .artifact-checks li {
-        display: flex; gap: 8px; padding: 3px 0; font-size: 0.76rem; color: var(--soft);
-      }
-      .artifact-checks li i {
-        width: 12px; height: 12px; border-radius: 50%;
-        border: 1.5px solid #3a3f4a; margin-top: 2px; flex-shrink: 0;
-      }
-      .artifact-checks li.done { color: var(--muted); text-decoration: line-through; }
-      .artifact-funnel, .artifact-kv, .artifact-cal { margin-top: 8px; display: grid; gap: 6px; }
-      .artifact-funnel-step label, .info-kv-row, .artifact-cal-row {
-        display: flex; justify-content: space-between; gap: 8px; font-size: 0.72rem;
-      }
-      .artifact-funnel-step em, .info-kv-row span, .artifact-cal-row time {
-        font-style: normal; color: var(--muted);
-      }
-      .artifact-funnel-bar {
-        height: 5px; border-radius: 99px; background: var(--panel-2); overflow: hidden; margin-top: 3px;
-      }
-      .artifact-funnel-bar i {
-        display: block; height: 100%; background: var(--accent); border-radius: 99px;
-      }
-      .artifact-foot {
-        margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
-      }
-      .ok { color: var(--green); }
-      .warn { color: var(--orange); }
-      .bad { color: var(--red); }
-      .muted { color: var(--muted); }
+      .card h3 { margin: 0; font-size: 1.05rem; letter-spacing: -0.02em; color: #fff; }
+      .card p { margin: 0.55rem 0 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
 
-      .composer-wrap {
-        padding: 12px 24px 18px; border-top: 1px solid var(--line);
-        background: var(--panel); flex: none;
+      .quotes {
+        margin-top: 2rem;
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem;
       }
-      .composer-wrap .composer-inner {
-        max-width: 920px; margin: 0 auto;
+      @media (max-width: 860px) { .quotes { grid-template-columns: 1fr; } }
+      .quote {
+        border: 1px solid var(--line); border-radius: 1rem; background: #0a0a0a;
+        padding: 1.2rem 1.25rem;
       }
-      .hints { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-      .hint {
-        border: 1px solid var(--line); background: var(--bg); color: var(--muted);
-        border-radius: 999px; padding: 5px 10px; font-size: 0.7rem; font-weight: 600;
-      }
-      .hint:hover { color: var(--ink); background: var(--panel-2); }
-      .composer {
-        background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
-        padding: 10px 11px 9px;
-      }
-      .composer textarea {
-        width: 100%; border: 0; background: transparent; resize: none; outline: none;
-        min-height: 44px; font-size: 0.86rem; line-height: 1.4;
-      }
-      .composer-bar {
-        display: flex; align-items: center; gap: 6px; margin-top: 6px;
-      }
-      .composer-bar .spacer { flex: 1; }
-      .icon-btn {
-        width: 32px; height: 32px; border: 0; border-radius: 8px;
-        background: transparent; color: var(--muted); display: grid; place-items: center;
-      }
-      .icon-btn:hover { background: var(--hover); color: var(--ink); }
-      .icon-btn.listening { color: var(--red); }
-      .send-btn {
-        border: 0; background: var(--accent); color: #fff;
-        border-radius: 9px; padding: 7px 14px; font-size: 0.78rem; font-weight: 700;
-      }
-      .send-btn:disabled { opacity: 0.5; }
-      .status-line {
-        margin: 8px 2px 0; font-size: 0.66rem; color: var(--muted);
-      }
+      .quote p { margin: 0; color: #d6d6d6; font-size: 0.92rem; line-height: 1.5; }
+      .quote .who { margin-top: 1rem; font-size: 0.78rem; color: var(--muted); }
+      .quote .who strong { display: block; color: #fff; font-weight: 650; }
 
-      .mobile-bar {
-        display: none; position: fixed; inset: auto 0 0 0; z-index: 40;
-        background: var(--panel); padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-        gap: 6px; border-top: 1px solid var(--line);
+      .cta-band {
+        margin: 1rem auto 0; width: min(52rem, 100%);
+        border: 1px solid var(--line); border-radius: 1.25rem;
+        background: radial-gradient(ellipse at top, rgba(20,184,166,0.12), transparent 55%), #0a0a0a;
+        padding: 2.5rem 1.5rem; text-align: center;
       }
-      .mobile-bar button {
-        flex: 1; border: 0; border-radius: 9px; padding: 10px;
-        background: var(--panel-2); color: var(--muted); font-size: 0.76rem; font-weight: 650;
-      }
-      .mobile-bar button.active { background: var(--accent); color: #fff; }
+      .cta-band h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.03em; color: #fff; }
+      .cta-band p { margin: 0.75rem auto 0; max-width: 30rem; color: var(--muted); }
+      .cta-band .hero-cta { margin-top: 1.35rem; }
 
-      @media (max-width: 900px) {
-        .app { grid-template-columns: 1fr; }
-        .sidebar { display: none; }
-        .shell.show-nav .sidebar {
-          display: flex; position: fixed; inset: 0 28% 56px 0; z-index: 30;
-          background: var(--side); box-shadow: 8px 0 30px rgba(16,19,25,0.18);
-        }
-        .mobile-bar { display: flex; }
-        .workspace { padding: 16px 16px 80px; }
-        .main-head { padding: 12px 16px; flex-wrap: wrap; }
-        .main-head .spacer { flex: 1; }
-        .board { grid-template-columns: repeat(5, minmax(230px, 1fr)); }
-        .board.compact { grid-template-columns: repeat(4, minmax(230px, 1fr)); }
+      footer {
+        border-top: 1px solid var(--line); padding: 2rem 0 3rem;
+        color: var(--muted); font-size: 0.85rem;
       }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+      footer a:hover { color: #fff; }
+
+      /* Demo login modal */
+      .modal-bg {
+        position: fixed; inset: 0; z-index: 80;
+        background: rgba(0,0,0,0.72); backdrop-filter: blur(8px);
+        display: none; align-items: center; justify-content: center; padding: 1rem;
+      }
+      .modal-bg.open { display: flex; }
+      .modal {
+        width: min(26rem, 100%);
+        border: 1px solid var(--line); border-radius: 1.15rem; background: #0a0a0a;
+        padding: 1.4rem 1.35rem 1.3rem;
+        box-shadow: 0 30px 80px -20px rgba(0,0,0,0.85);
+      }
+      .modal h2 { margin: 0; font-size: 1.25rem; letter-spacing: -0.02em; color: #fff; }
+      .modal .note { margin: 0.45rem 0 1.1rem; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+      .field { display: grid; gap: 0.35rem; margin-bottom: 0.75rem; }
+      .field label { font-size: 0.7rem; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.04em; }
+      .field input {
+        border: 1px solid var(--line); background: #000; color: #fff;
+        border-radius: 0.7rem; padding: 0.75rem 0.85rem; outline: none;
+      }
+      .field input:focus { border-color: var(--brand-2); }
+      .modal .actions { display: grid; gap: 0.55rem; margin-top: 1rem; }
+      .modal .actions .btn { width: 100%; padding: 0.8rem 1rem; }
+      .modal .fine { margin: 0.85rem 0 0; text-align: center; font-size: 0.72rem; color: #666; }
     </style>
   </head>
   <body>
-    <div class="shell" id="shell">
-      <div class="app" id="app">
-        <aside class="sidebar">
-          <button class="ws-switch" type="button" id="btn-brand">
-            <span class="mark">Cf</span>
-            <span class="ws-text"><strong>Cofounder</strong><span>Personal HQ</span></span>
-          </button>
-          <label class="side-search">
-            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-            <input id="alley-search" type="search" placeholder="Search bots & rooms" autocomplete="off" />
-          </label>
-          <div class="side-scroll">
-            <button type="button" class="dash-item active" id="btn-dashboard" data-folder="today">
-              <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 11.5h16M8 3.5v4M16 3.5v4"/><rect x="3.5" y="5.5" width="17" height="15" rx="2"/></svg></span>
-              <span>Today</span>
-              <span class="nav-count hot" id="side-needs-count">0</span>
-            </button>
-            <button type="button" class="dash-item" data-folder="board">
-              <span class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="5" height="15" rx="1.2"/><rect x="9.5" y="4.5" width="5" height="10" rx="1.2"/><rect x="15.5" y="4.5" width="5" height="13" rx="1.2"/></svg></span>
-              <span>Board</span>
-            </button>
-            <button type="button" class="dash-item" data-folder="meetings">
-              <span class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M8 3.5v4M16 3.5v4M3.5 10h17"/></svg></span>
-              <span>Meetings</span>
-            </button>
-            <button type="button" class="dash-item" data-folder="notes">
-              <span class="ico"><svg viewBox="0 0 24 24"><path d="M7 4.5h7.5L18.5 8v11.5a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19.5v-13A1.5 1.5 0 0 1 7 4.5z"/><path d="M14 4.8V8h3.4M8.5 12h7M8.5 15.5h5"/></svg></span>
-              <span>Notes</span>
-            </button>
-            <button type="button" class="dash-item" data-folder="settings">
-              <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
-              <span>Settings</span>
-            </button>
-            <div id="alley-nav"></div>
-          </div>
-          <div class="side-foot">
-            <div class="tick-row">
-              <label for="tick-secret">Tick secret</label>
-              <input id="tick-secret" type="password" value="dev-tick-secret" autocomplete="off" />
-            </div>
-            <div class="side-who">
-              <div class="you"></div>
-              <div class="who"><strong>You</strong><span>Founder</span></div>
-              <button class="gear" type="button" id="btn-tick" title="Run tick">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
-              </button>
-            </div>
-          </div>
-        </aside>
-
-        <section class="main">
-          <div class="main-head">
-            <div class="page-id" id="view-icon"></div>
-            <div>
-              <h1 id="view-title">Today</h1>
-              <p id="view-sub">What needs you · next meeting · board</p>
-            </div>
-            <div class="spacer"></div>
-            <button class="chip icon-chip theme-btn" type="button" id="btn-theme" title="Toggle dark mode" aria-label="Toggle dark mode">
-              <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
-              <svg class="icon-moon" viewBox="0 0 24 24"><path d="M19.5 13.2A7.5 7.5 0 0 1 10.8 4.5 7.6 7.6 0 1 0 19.5 13.2z"/></svg>
-            </button>
-            <button class="chip icon-chip" type="button" id="btn-refresh" title="Refresh">
-              <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4.5V11h-6.5"/></svg>
-            </button>
-            <button class="chip" type="button" id="btn-run-tick">Run tick</button>
-            <button class="chip primary" type="button" id="btn-ask">
-              <svg viewBox="0 0 24 24"><path d="M12 3.5l1.6 4.4 4.4 1.6-4.4 1.6L12 15.5l-1.6-4.4L6 9.5l4.4-1.6L12 3.5z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg>
-              Ask Cofounder
-            </button>
-          </div>
-          <div class="workspace" id="workspace"></div>
-          <aside class="desk" id="desk" aria-label="Bot chat">
-            <div class="desk-head">
-              <div class="bot-av" id="bot-av"></div>
-              <div>
-                <h2 id="chat-title">Cofounder</h2>
-                <p id="chat-sub">Nothing goes out without you</p>
-              </div>
-              <div class="spacer"></div>
-              <button class="chip" type="button" id="btn-run-tick-chat">Run tick</button>
-              <button class="chip" type="button" id="btn-close-desk">Today</button>
-            </div>
-            <div class="topics" id="topics"></div>
-            <div class="feed" id="feed"></div>
-            <div class="composer-wrap">
-              <div class="composer-inner">
-                <div class="hints" id="hints"></div>
-                <div class="composer">
-                  <textarea id="chat-input" rows="2" placeholder="Message this room…"></textarea>
-                  <div class="composer-bar">
-                    <button class="icon-btn" type="button" id="mic-btn" title="Voice">🎙</button>
-                    <div class="spacer"></div>
-                    <button class="send-btn" type="button" id="chat-send">Send</button>
-                  </div>
-                </div>
-                <p class="status-line" id="run-status">Ready · bots in the alley · nothing sends without you</p>
-              </div>
-            </div>
-          </aside>
-        </section>
+    <div class="nav-shell">
+      <div class="nav">
+        <a class="brand" href="/">
+          <span class="mark">Cf</span>
+          <span>Cofounder</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#product">Product</a>
+          <a href="#connectors">Connectors</a>
+          <a href="#security">Security</a>
+          <a href="#proof">Proof</a>
+        </nav>
+        <div class="nav-cta">
+          <button class="btn btn-ghost" type="button" data-login>Log in</button>
+          <button class="btn btn-primary" type="button" data-login>Open HQ</button>
+        </div>
       </div>
     </div>
 
-    <div class="mobile-bar">
-      <button type="button" data-mobile="nav">Menu</button>
-      <button type="button" data-mobile="work" class="active">Today</button>
-      <button type="button" data-mobile="ask">Ask</button>
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <p class="eyebrow"><i></i> Lives on a Fly.io Sprite · Hacksgiving 2026</p>
+          <h1>Your whole team, on one Sprite</h1>
+          <p class="lede">
+            Cofounder watches product metrics, files issues, opens fix PRs, drafts outreach,
+            and briefs you daily — through Sprites connectors. Keys stay in the org. Nothing
+            ships without you.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" type="button" data-login>Log in to HQ</button>
+            <a class="btn btn-ghost" href="#product">See how it works</a>
+          </div>
+
+          <div class="rail" aria-hidden="true">
+            <div class="tiles">
+              <span class="tile" title="Stripe"><img src="/logos/stripe.png" alt="" /></span>
+              <span class="tile" title="PostHog"><img src="/logos/posthog.png" alt="" /></span>
+              <span class="tile" title="Linear"><img src="/logos/linear.png" alt="" /></span>
+            </div>
+            <span class="line"></span>
+            <span class="hub">Cf</span>
+            <span class="line rev"></span>
+            <div class="tiles">
+              <span class="tile" title="GitHub"><img src="/logos/github.png" alt="" /></span>
+              <span class="tile" title="Slack"><img src="/logos/slack.svg" alt="" /></span>
+              <span class="tile" title="LinkedIn"><img src="/logos/linkedin.svg" alt="" /></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <div class="frame">
+            <div class="frame-bar"><i></i><i></i><i></i><em>cofounder · personal HQ</em></div>
+            <div class="frame-body">
+              <aside class="frame-side">
+                <div class="g">Core</div>
+                <div class="row on">Today <span class="dot"></span></div>
+                <div class="row">Board</div>
+                <div class="g">Shipping</div>
+                <div class="row">Linear</div>
+                <div class="row">GitHub</div>
+                <div class="g">Outreach</div>
+                <div class="row">LinkedIn</div>
+              </aside>
+              <div class="frame-main">
+                <div class="kpis">
+                  <div class="kpi"><span>New leads</span><strong>42</strong></div>
+                  <div class="kpi"><span>MRR</span><strong>$4.2k</strong></div>
+                  <div class="kpi"><span>Open issues</span><strong>7</strong></div>
+                  <div class="kpi"><span>Needs you</span><strong>3</strong></div>
+                </div>
+                <div class="fake-table">
+                  <div class="tr"><span>Customer</span><span>Company</span><span>Status</span><span>Source</span></div>
+                  <div class="tr"><span>Emma Johansson</span><span>Nordic Soft</span><span><span class="pill">HOT</span></span><span>LinkedIn</span></div>
+                  <div class="tr"><span>Ethan Wilson</span><span>Travel Ventures</span><span><span class="pill">OPEN</span></span><span>Website</span></div>
+                  <div class="tr"><span>Ava Chen</span><span>Lattice Labs</span><span><span class="pill">NEW</span></span><span>X</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="product">
+        <div class="wrap">
+          <h2>Run the company from one alley</h2>
+          <p class="sub">
+            Today glance, shipping board, outreach CRM, and connector bots in nested rooms —
+            full-screen chat when you need a situation, not a popup.
+          </p>
+          <div class="cards">
+            <article class="card">
+              <h3>Shipping</h3>
+              <p>PostHog signals → Linear issues → GitHub fix PRs. The agent never merges without you.</p>
+            </article>
+            <article class="card">
+              <h3>Outreach</h3>
+              <p>LinkedIn leads and drafts, Resend outbound, investor updates — approve, then send.</p>
+            </article>
+            <article class="card">
+              <h3>Daily loop</h3>
+              <p>External cron wakes the Sprite. Tick pulls metrics, drafts briefings, and queues approvals.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="connectors">
+        <div class="wrap">
+          <h2>Sprites connectors. Zero keys on the box.</h2>
+          <p class="sub">
+            Credentials live in your Fly org. The Sprite calls the gateway; the gateway attaches
+            the secret. Settings rescans live status — it does not paste provider tokens onto disk.
+          </p>
+          <div class="cards">
+            <article class="card">
+              <h3>GitHub · Linear · Stripe</h3>
+              <p>First-party and community connectors for code, issues, and test-mode revenue.</p>
+            </article>
+            <article class="card">
+              <h3>PostHog · Slack · Resend</h3>
+              <p>Product health, briefing delivery, and approve-then-send mail through the gateway.</p>
+            </article>
+            <article class="card">
+              <h3>Ollama / OpenRouter</h3>
+              <p>Planner models via Sprites — bring managed or BYOK without env sprawl.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="security">
+        <div class="wrap">
+          <h2>Built for the Sprite model</h2>
+          <p class="sub">Hardware-isolated microVM. Sleeps when idle. Wakes on tick or chat.</p>
+          <div class="cards">
+            <article class="card">
+              <h3>Deny-by-default access</h3>
+              <p>Grant the <code>cofounder</code> Sprite per connector. No policy, no calls.</p>
+            </article>
+            <article class="card">
+              <h3>Human in the loop</h3>
+              <p>Approvals for posts, mail, and merges. The agent suggests; you decide.</p>
+            </article>
+            <article class="card">
+              <h3>Demo login</h3>
+              <p>This HQ uses a client-side demo session — no real auth backend for the hackathon UI.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="proof">
+        <div class="wrap">
+          <h2>What founders want from a cofounder</h2>
+          <div class="quotes">
+            <blockquote class="quote">
+              <p>“I need MRR, exceptions, and a fix PR before breakfast — without babysitting five tabs.”</p>
+              <div class="who"><strong>Maya R.</strong> Solo founder</div>
+            </blockquote>
+            <blockquote class="quote">
+              <p>“Connectors on the Sprite means I stop pasting keys into every agent sandbox.”</p>
+              <div class="who"><strong>Jon K.</strong> Staff engineer</div>
+            </blockquote>
+            <blockquote class="quote">
+              <p>“Outreach drafts are fine. Auto-posting to LinkedIn is not. Cofounder gets that.”</p>
+              <div class="who"><strong>Ava M.</strong> Indie hacker</div>
+            </blockquote>
+          </div>
+
+          <div class="cta-band" style="margin-top: 2.5rem">
+            <h2>Open the founder HQ</h2>
+            <p>Demo login drops you into Today — alley, Settings, and live connector rescan.</p>
+            <div class="hero-cta">
+              <button class="btn btn-primary" type="button" data-login>Log in</button>
+              <a class="btn btn-ghost" href="https://fly.io/hacksgiving/" target="_blank" rel="noreferrer">Hacksgiving</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>Cofounder · Fly.io Sprites · Hacksgiving 2026</span>
+        <span>
+          <a href="https://github.com/keithsimkin/cofounder-in-a-box" target="_blank" rel="noreferrer">GitHub</a>
+          ·
+          <a href="https://docs.fly.io/sprites/concepts/connectors" target="_blank" rel="noreferrer">Connectors docs</a>
+        </span>
+      </div>
+    </footer>
+
+    <div class="modal-bg" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <div class="modal">
+        <h2 id="login-title">Log in to Cofounder</h2>
+        <p class="note">Demo session only — any email works. Nothing is verified on a backend.</p>
+        <form id="login-form">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="username" value="founder@cofounder.demo" required />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" value="demo" required />
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Continue to HQ</button>
+            <button class="btn btn-ghost" type="button" id="btn-demo">Continue as demo founder</button>
+          </div>
+        </form>
+        <p class="fine">Session stored in this browser · Log out from Settings</p>
+      </div>
     </div>
 
     <script>
-      const ICONS = {
-        today: `<svg viewBox="0 0 24 24"><path d="M4 11.5h16M8 3.5v4M16 3.5v4"/><rect x="3.5" y="5.5" width="17" height="15" rx="2"/></svg>`,
-        board: `<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="5" height="15" rx="1.2"/><rect x="9.5" y="4.5" width="5" height="10" rx="1.2"/><rect x="15.5" y="4.5" width="5" height="13" rx="1.2"/></svg>`,
-        meetings: `<svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M8 3.5v4M16 3.5v4M3.5 10h17"/></svg>`,
-        notes: `<svg viewBox="0 0 24 24"><path d="M7 4.5h7.5L18.5 8v11.5a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19.5v-13A1.5 1.5 0 0 1 7 4.5z"/><path d="M14 4.8V8h3.4M8.5 12h7M8.5 15.5h5"/></svg>`,
-        inbox: `<svg viewBox="0 0 24 24"><path d="M3.5 13.5h4.2l1.3 2.2h6l1.3-2.2h4.2V19a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 3.5 19v-5.5z"/><path d="M3.5 13.5 6.2 5.8A1.5 1.5 0 0 1 7.6 4.8h8.8a1.5 1.5 0 0 1 1.4 1l2.7 7.7"/></svg>`,
-        mail: `<svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg>`,
-        revenue: `<svg viewBox="0 0 24 24"><path d="M4 18V7M4 18h16"/><path d="M7.5 14.5v-3M11.5 14.5V9M15.5 14.5v-5M19 14.5v-7"/></svg>`,
-        product: `<svg viewBox="0 0 24 24"><path d="M5 8.5 12 4.5l7 4v7l-7 4-7-4v-7z"/><path d="M12 12.5v7M5 8.5l7 4 7-4"/></svg>`,
-        deals: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25"/><path d="M12 7.2v9.6M14.6 9.2c-.5-.8-1.4-1.3-2.6-1.3-1.7 0-2.8 1-2.8 2.3 0 3.2 5.4 1.5 5.4 4.5 0 1.3-1.1 2.4-2.9 2.4-1.3 0-2.3-.6-2.8-1.5"/></svg>`,
-        settings: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>`,
-      };
+      const AUTH_KEY = "cofounder-demo-session";
 
-      const FOLDERS = [
-        { id: "today", label: "Today", icon: "today", botId: "cofounder", topicId: "daily-briefing" },
-        { id: "board", label: "Board", icon: "board", botId: "linear", topicId: "open-issues", countKey: "board" },
-        { id: "meetings", label: "Meetings", icon: "meetings", botId: "calendar", topicId: "today" },
-        { id: "notes", label: "Notes", icon: "notes", botId: "notes", topicId: "recent", countKey: "notes" },
-        { id: "settings", label: "Settings", icon: "settings", botId: "cofounder", topicId: "general" },
-        { id: "inbox", label: "Inbox", icon: "inbox", botId: "cofounder", topicId: "approvals", countKey: "inbox" },
-        { id: "mail", label: "Mail", icon: "mail", botId: "email", topicId: "inbox", countKey: "mail" },
-        { id: "revenue", label: "Revenue", icon: "revenue", botId: "stripe", topicId: "mrr" },
-        { id: "product", label: "Product", icon: "product", botId: "posthog", topicId: "general" },
-        { id: "deals", label: "Deals", icon: "deals", botId: "investors", topicId: "updates" },
-        { id: "leads", label: "Leads", icon: "deals", botId: "linkedin", topicId: "leads" },
-      ];
-
-      const GROUP_META = {
-        core: { label: "Core", hint: "Orchestrator · daily loop" },
-        shipping: { label: "Shipping", hint: "Ship product · issues · PRs" },
-        outreach: { label: "Outreach", hint: "CRM · contacts · outbound" },
-        support: { label: "Support", hint: "Comms · calendar · notes" },
-        marketing: { label: "Marketing", hint: "Social signal · content angles" },
-        finance: { label: "Finance", hint: "Revenue · Stripe test mode" },
-      };
-      const GROUP_ORDER = ["core", "shipping", "outreach", "support", "marketing", "finance"];
-
-      const DEMO_LEADS = [
-        { name: "Emma Johansson", company: "Nordic Soft AB", email: "emma@nordicsoft.io", status: "hot", source: "LinkedIn", score: 9, manager: "You", created: "Nov 28" },
-        { name: "Ethan Wilson", company: "Travel Ventures", email: "ethan@travelventures.co", status: "open", source: "Website", score: 6, manager: "You", created: "Nov 27" },
-        { name: "Ava Chen", company: "Lattice Labs", email: "ava@latticelabs.io", status: "new", source: "X", score: 8, manager: "You", created: "Nov 27" },
-        { name: "Noah Patel", company: "Orbit Pay", email: "noah@orbitpay.com", status: "qualified", source: "LinkedIn", score: 7, manager: "You", created: "Nov 26" },
-        { name: "Mia Torres", company: "Harbor AI", email: "mia@harbor.ai", status: "pending", source: "TikTok", score: 5, manager: "You", created: "Nov 25" },
-      ];
-
-      let bots = [];
-      let state = null;
-      let connectors = null;
-      let folderId = "today";
-      let currentBotId = "cofounder";
-      let currentTopicId = "daily-briefing";
-      let selectedMeetingId = null;
-      let selectedNoteId = null;
-      let alleyQuery = "";
-      let leadTab = "all";
-      let recognizing = false;
-      let recognition = null;
-
-      function iconHtml(name) {
-        return ICONS[name] || ICONS.today;
+      function openLogin() {
+        document.getElementById("login-modal").classList.add("open");
+        document.getElementById("email")?.focus();
       }
-      function escapeHtml(s) {
-        return String(s ?? "")
-          .replaceAll("&", "&amp;")
-          .replaceAll("<", "&lt;")
-          .replaceAll(">", "&gt;");
+      function closeLogin() {
+        document.getElementById("login-modal").classList.remove("open");
       }
-      function formatBody(text) {
-        return escapeHtml(text).replace(
-          /(@[\w.-]+|#[\w.-]+)/g,
-          '<span class="mention">$1</span>',
+      function enterApp(email) {
+        localStorage.setItem(
+          AUTH_KEY,
+          JSON.stringify({ email: email || "founder@cofounder.demo", at: Date.now() }),
         );
-      }
-      function timeLabel(iso) {
-        try {
-          return new Date(iso || Date.now()).toLocaleString([], {
-            weekday: "short",
-            month: "short",
-            day: "numeric",
-            hour: "numeric",
-            minute: "2-digit",
-          });
-        } catch {
-          return "";
-        }
-      }
-      function money(n) {
-        return "$" + Number(n || 0).toLocaleString([], { maximumFractionDigits: 0 });
-      }
-      function pendingDrafts() {
-        return (state?.drafts || []).filter((d) => d.status === "pending");
-      }
-      function currentFolder() {
-        return FOLDERS.find((f) => f.id === folderId) || FOLDERS[0];
-      }
-      function currentBot() {
-        return (
-          bots.find((b) => b.id === currentBotId) || {
-            id: "cofounder",
-            name: "Cofounder",
-            handle: "@cofounder",
-            initials: "CF",
-            color: "#2dd4bf",
-            subtitle: "Your founder agent",
-            hints: ["status", "show board", "meeting notes", "run tick"],
-            welcome: "Hey — ask me anything about the company.",
-            logo: "/logos/cofounder.svg",
-            topics: [{ id: "general", label: "general" }],
-          }
-        );
-      }
-      function defaultTopicId(bot) {
-        return bot?.topics?.[0]?.id || "general";
-      }
-      function boardColumns() {
-        return state?.board || [];
-      }
-      function openIssueCount() {
-        return (state?.issues || []).filter((i) => i.state !== "completed" && i.state !== "canceled").length;
-      }
-      function counts() {
-        const pending = pendingDrafts();
-        return {
-          inbox: pending.length || null,
-          mail:
-            pending.filter((d) =>
-              /email|newsletter|linkedin|investor|post/i.test(`${d.type} ${d.title}`),
-            ).length || null,
-          board: openIssueCount() || null,
-          notes: (state?.meetingNotes || []).length || null,
-        };
-      }
-      function draftChannel(d) {
-        const t = `${d.type || ""} ${d.title || ""}`.toLowerCase();
-        if (t.includes("linkedin")) return "LinkedIn";
-        if (t.includes("investor")) return "Investors";
-        if (t.includes("newsletter")) return "Newsletter";
-        return "Mail";
-      }
-      function toneClass(tone) {
-        if (tone === "ok" || tone === "warn" || tone === "bad" || tone === "muted") return tone;
-        return "";
-      }
-      function upcomingEvents() {
-        return (state?.calendar || [])
-          .filter((e) => e.status !== "canceled")
-          .sort((a, b) => new Date(a.start) - new Date(b.start));
-      }
-      function nextMeeting() {
-        const now = Date.now();
-        return (
-          upcomingEvents().find((e) => new Date(e.end).getTime() >= now) ||
-          upcomingEvents()[0] ||
-          null
-        );
-      }
-      function noteForEvent(eventId) {
-        return (state?.meetingNotes || []).find((n) => n.calendarEventId === eventId);
-      }
-      function notesSorted() {
-        return [...(state?.meetingNotes || [])].sort((a, b) =>
-          String(b.meetingAt || b.updatedAt).localeCompare(String(a.meetingAt || a.updatedAt)),
-        );
+        location.href = "/app.html";
       }
 
-      const COL_TONE = {
-        triage: { bar: "#94a3b8", tint: "#eef1f5", ink: "#475569" },
-        doing: { bar: "#3b82f6", tint: "#e9f0fe", ink: "#1d4ed8" },
-        needs_pr: { bar: "#f59e0b", tint: "#fdf3e2", ink: "#a55a08" },
-        in_review: { bar: "#8b5cf6", tint: "#f1ebfe", ink: "#6d28d9" },
-        done: { bar: "#10b981", tint: "#e8f7ef", ink: "#0f7a53" },
-      };
-      const CHANNEL_TONE = {
-        LinkedIn: ["#e9f0fe", "#1d4ed8"],
-        Investors: ["#f1ebfe", "#6d28d9"],
-        Newsletter: ["#fdf3e2", "#a55a08"],
-        Mail: ["#e8f7ef", "#0f7a53"],
-      };
-      const CARD_HINT = {
-        triage: "New signal — triage and assign",
-        doing: "Agent working — no PR yet",
-        needs_pr: "No fix PR yet — ask Cursor",
-        in_review: "Checks green — waiting on your merge",
-        done: "",
-      };
-
-      function escapeAttr(s) {
-        return escapeHtml(s).replaceAll('"', "&quot;");
-      }
-      function relTime(iso) {
-        const t = new Date(iso || Date.now()).getTime();
-        if (!Number.isFinite(t)) return "";
-        const diff = Date.now() - t;
-        if (diff < 0) {
-          const mins = Math.round(-diff / 60000);
-          if (mins < 60) return `in ${mins}m`;
-          const hrs = Math.round(mins / 60);
-          if (hrs < 24) return `in ${hrs}h`;
-          return `in ${Math.round(hrs / 24)}d`;
-        }
-        const mins = Math.round(diff / 60000);
-        if (mins < 1) return "just now";
-        if (mins < 60) return `${mins}m ago`;
-        const hrs = Math.round(mins / 60);
-        if (hrs < 24) return `${hrs}h ago`;
-        const days = Math.round(hrs / 24);
-        if (days < 7) return `${days}d ago`;
-        return new Date(t).toLocaleDateString([], { month: "short", day: "numeric" });
-      }
-      function dateParts(iso) {
-        const d = new Date(iso || Date.now());
-        return {
-          mon: d.toLocaleDateString([], { month: "short" }).toUpperCase(),
-          day: d.getDate(),
-          weekday: d.toLocaleDateString([], { weekday: "short" }),
-          time: d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
-        };
-      }
-      function initials(name) {
-        const s = String(name || "?")
-          .split("@")[0]
-          .replace(/[^a-zA-Z ]/g, " ")
-          .trim();
-        const parts = s.split(/\s+/).filter(Boolean);
-        return ((parts[0]?.[0] || "?") + (parts[1]?.[0] || "")).toUpperCase();
-      }
-      function issuePrefix(card) {
-        return String(card.identifier || card.linearId || "LIN").split("-")[0].slice(0, 4);
-      }
-      function deltaHtml(cur, prev, suffix = "%") {
-        if (cur == null || prev == null || !prev) return "";
-        const pct = ((cur - prev) / prev) * 100;
-        const up = pct >= 0;
-        return `<span class="${up ? "up" : "down"}">${up ? "▲" : "▼"} ${Math.abs(pct).toFixed(1)}${suffix}</span>`;
-      }
-      function sparkSvg(seed = 1) {
-        const pts = [8, 14, 11, 18, 16, 22, 19, 26, 24, 30].map(
-          (v, i) => `${i * 7},${34 - ((v + seed * 2) % 22) - 6}`,
-        );
-        return `<svg class="spark" viewBox="0 0 72 34" preserveAspectRatio="none" aria-hidden="true">
-          <polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(" ")}"/>
-        </svg>`;
-      }
-
-      function scoreBars(score) {
-        const n = Math.max(0, Math.min(10, Number(score) || 0));
-        let html = "";
-        for (let i = 1; i <= 10; i++) html += `<i class="${i <= n ? "on" : ""}"></i>`;
-        return `<span class="score-bar">${html}<span>${n}/10</span></span>`;
-      }
-
-      function renderKpis() {
-        const m = state?.latestMetrics;
-        const p = state?.previousMetrics;
-        const pending = pendingDrafts();
-        const open = openIssueCount();
-        const review = (state?.prs || []).filter((pr) => pr.status !== "closed").length;
-        const leads = DEMO_LEADS.length;
-        const hot = DEMO_LEADS.filter((l) => l.status === "hot").length;
-        const qualified = DEMO_LEADS.filter((l) => l.status === "qualified" || l.status === "hot").length;
-        return `<div class="kpis">
-          <div class="kpi">
-            <div class="k-top"><span class="k-icon lead">${iconHtml("deals")}</span>New leads</div>
-            <div><strong>${leads}</strong><span class="k-sub"><span class="up">▲ 1.2%</span> · Outreach CRM</span></div>
-            ${sparkSvg(1).replace('class="spark"', 'class="spark lead"')}
-          </div>
-          <div class="kpi">
-            <div class="k-top"><span class="k-icon">${iconHtml("revenue")}</span>MRR</div>
-            <div><strong>${m ? money(m.mrr) : "—"}</strong><span class="k-sub">${m && p ? deltaHtml(m.mrr, p.mrr) + " vs last" : "Stripe test"} · ARR ${m ? money(m.arr) : "—"}</span></div>
-            ${sparkSvg(2)}
-          </div>
-          <div class="kpi">
-            <div class="k-top"><span class="k-icon svg-soft">${iconHtml("board")}</span>Open issues</div>
-            <div><strong>${open}</strong><span class="k-sub">${review} PR${review === 1 ? "" : "s"} · ${qualified} qualified leads</span></div>
-            ${sparkSvg(3)}
-          </div>
-          <div class="kpi">
-            <div class="k-top"><span class="k-icon">${iconHtml("inbox")}</span>Needs you</div>
-            <div><strong>${pending.length}</strong><span class="k-sub">${hot} hot · ${pending.length ? "drafts waiting" : "queue clear"}</span></div>
-            ${sparkSvg(4)}
-          </div>
-        </div>`;
-      }
-
-      function renderLeadsTable() {
-        const tabs = [
-          ["all", "All"],
-          ["hot", "Hot"],
-          ["new", "New"],
-          ["qualified", "Qualified"],
-          ["linkedin", "LinkedIn"],
-        ];
-        const filtered = DEMO_LEADS.filter((l) => {
-          if (leadTab === "all") return true;
-          if (leadTab === "linkedin") return /linkedin/i.test(l.source);
-          return l.status === leadTab;
-        });
-        return `<div class="section-head"><h3>Leads</h3><span>Outreach CRM · LinkedIn first</span><div class="spacer"></div>
-          <button class="ghost-btn primary" type="button" data-ask-bot="linkedin" data-ask-topic="leads" data-ask="show leads">Open @linkedin</button>
-          <button class="chip crm" type="button" data-ask-bot="linkedin" data-ask-topic="leads" data-ask="show leads">+ Add lead</button>
-        </div>
-        <div class="tabs-bar">
-          ${tabs.map(([id, label]) => `<button type="button" class="tab ${leadTab === id ? "active" : ""}" data-lead-tab="${id}">${label}</button>`).join("")}
-          <div class="spacer"></div>
-          <span class="board-count">${filtered.length} shown</span>
-        </div>
-        <div class="leads-card"><table class="leads-table">
-          <thead><tr>
-            <th>Customer</th><th>Company</th><th>Email</th><th>Status</th><th>Source</th><th>Score</th><th>Created</th>
-          </tr></thead>
-          <tbody>${filtered
-            .map(
-              (l) => `<tr>
-                <td><div class="lead-who"><span class="lead-av">${escapeHtml(initials(l.name))}</span>${escapeHtml(l.name)}</div></td>
-                <td>${escapeHtml(l.company)}</td>
-                <td>${escapeHtml(l.email)}</td>
-                <td><span class="status-pill ${escapeHtml(l.status)}">${escapeHtml(l.status.toUpperCase())}</span></td>
-                <td>${escapeHtml(l.source)}</td>
-                <td>${scoreBars(l.score)}</td>
-                <td>${escapeHtml(l.created)}</td>
-              </tr>`,
-            )
-            .join("")}</tbody>
-        </table></div>`;
-      }
-
-      function isChatOpen() {
-        return document.getElementById("shell")?.classList.contains("chat-open");
-      }
-
-      function renderFolders() {
-        document.querySelectorAll(".dash-item[data-folder]").forEach((btn) => {
-          const id = btn.getAttribute("data-folder");
-          btn.classList.toggle("active", id === folderId && !isChatOpen());
-          btn.onclick = () => {
-            closeChat();
-            openFolder(id);
-          };
-        });
-        const sideCount = document.getElementById("side-needs-count");
-        if (sideCount) sideCount.textContent = String(counts().inbox || 0);
-        renderAlley();
-      }
-
-      function renderAlley() {
-        const root = document.getElementById("alley-nav");
-        if (!root) return;
-        const q = alleyQuery.trim().toLowerCase();
-        const chatOpen = isChatOpen();
-        const groups = GROUP_ORDER.map((g) => {
-          const meta = GROUP_META[g] || { label: g, hint: "" };
-          const list = bots.filter((b) => {
-            if ((b.group || "core") !== g) return false;
-            if (!q) return true;
-            const hay = `${b.name} ${b.handle} ${b.subtitle} ${(b.topics || []).map((t) => t.label).join(" ")}`.toLowerCase();
-            return hay.includes(q);
-          });
-          if (!list.length) return "";
-          return `<div class="nav-label">${escapeHtml(meta.label)}<span class="hint">${escapeHtml(meta.hint)}</span></div>
-            ${list
-              .map((b) => {
-                const botActive = chatOpen && currentBotId === b.id;
-                const topics = (b.topics || [])
-                  .map(
-                    (t) =>
-                      `<button type="button" class="channel ${botActive && currentTopicId === t.id ? "active" : ""}" data-bot="${escapeAttr(b.id)}" data-topic="${escapeAttr(t.id)}">${escapeHtml(t.label)}</button>`,
-                  )
-                  .join("");
-                const st = b.status || (b.comingSoon ? "n/a" : "mock");
-                const dot =
-                  b.comingSoon || st === "n/a"
-                    ? `<span class="soon">soon</span>`
-                    : `<span class="bot-dot ${st === "live" ? "" : st === "missing" ? "missing" : "mock"}" title="${escapeAttr(st)}"></span>`;
-                return `<div class="bot-block">
-                  <button type="button" class="bot-head ${botActive ? "active" : ""}" data-bot="${escapeAttr(b.id)}" data-topic="${escapeAttr((b.topics || [])[0]?.id || "general")}">
-                    <span class="av">${b.logo ? `<img src="${escapeAttr(b.logo)}" alt="" />` : escapeHtml(b.initials || "?")}</span>
-                    <span>${escapeHtml(b.name)}</span>
-                    ${dot}
-                  </button>
-                  <div class="channels">${topics}</div>
-                </div>`;
-              })
-              .join("")}`;
-        }).join("");
-        root.innerHTML = groups || `<div class="empty" style="padding:12px">No bots match</div>`;
-        root.querySelectorAll("[data-bot]").forEach((btn) => {
-          btn.onclick = async () => {
-            const botId = btn.getAttribute("data-bot");
-            const topicId = btn.getAttribute("data-topic") || "general";
-            await openChat(botId, topicId);
-          };
-        });
-      }
-
-      function boardCardHtml(card, colId) {
-        const tone = COL_TONE[colId] || COL_TONE.triage;
-        const chips = [];
-        if (colId === "in_review") chips.push(["Needs merge", "violet"]);
-        else if (colId === "needs_pr") chips.push(["Needs PR", "amber"]);
-        else if (colId === "doing") chips.push(["In progress", "blue"]);
-        else if (colId === "done") chips.push(["Shipped", "green"]);
-        else chips.push(["Triage", "gray"]);
-        if (card.prNumber) chips.push([`PR #${card.prNumber}`, "gray"]);
-        const desc = card.prTitle || CARD_HINT[colId] || "";
-        const checks =
-          card.prStatus === "checks_green" ? `<span class="checks">✓ checks</span>` : "";
-        const link = card.url
-          ? `<a class="mini-link" href="${escapeAttr(card.url)}" target="_blank" rel="noreferrer" title="Open in Linear"><svg viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19 5l-8 8M18 13.5v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h5"/></svg></a>`
-          : "";
-        return `<div class="bcard" role="button" tabindex="0" data-card="${escapeAttr(card.id)}" data-col="${colId}" data-pr="${card.prNumber ? 1 : 0}" data-search="${escapeAttr(`${card.identifier || ""} ${card.title || ""}`.toLowerCase())}">
-          <div class="chips">${chips.map(([label, tone2]) => `<span class="chipx ${tone2}">${escapeHtml(label)}</span>`).join("")}</div>
-          <div class="head">
-            <span class="tile" style="background:${tone.tint};color:${tone.ink}">${escapeHtml(issuePrefix(card))}</span>
-            <div class="title">${escapeHtml(card.title)}</div>
-          </div>
-          ${desc ? `<p class="desc">${escapeHtml(desc)}</p>` : ""}
-          <div class="divider"></div>
-          <div class="foot">
-            <span class="id">${escapeHtml(card.identifier || card.linearId)}</span>
-            <span class="dot"></span>
-            <span>${escapeHtml(relTime(card.createdAt))}</span>
-            <span class="right">${checks}${link}</span>
-          </div>
-        </div>`;
-      }
-
-      function boardColumnHtml(col) {
-        const tone = COL_TONE[col.id] || COL_TONE.triage;
-        const cards = (col.cards || []).map((card) => boardCardHtml(card, col.id)).join("");
-        return `<div class="col" style="--col-accent:${tone.bar}">
-          <div class="col-head">
-            <span class="bar"></span>
-            <strong>${escapeHtml(col.label)}</strong>
-            <span class="count">${col.cards.length}</span>
-          </div>
-          <div class="col-hint">${escapeHtml(col.hint || "")}</div>
-          ${cards || `<div class="col-empty">Nothing here yet</div>`}
-          <button type="button" class="col-add" data-new-issue="${col.id}"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Add issue</button>
-        </div>`;
-      }
-
-      function renderBoardHtml(compact) {
-        const all = boardColumns();
-        if (!all.length) return `<div class="empty">Board empty — run a tick</div>`;
-        const cols = compact ? all.filter((c) => c.id !== "triage") : all;
-        const total = all.reduce((n, c) => n + c.cards.length, 0);
-        const prs = all.flatMap((c) => c.cards).filter((c) => c.prNumber).length;
-        const toolbar = compact
-          ? ""
-          : `<div class="board-bar">
-              <label class="search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="board-search" type="search" placeholder="Search issues…" autocomplete="off" /></label>
-              <div class="seg" id="board-filter">
-                <button type="button" class="active" data-filter="all">All</button>
-                <button type="button" data-filter="mine">Needs me</button>
-                <button type="button" data-filter="nopr">No PR</button>
-              </div>
-              <span class="board-count" id="board-count">${total} issues · ${prs} PRs</span>
-              <div class="spacer"></div>
-              <button type="button" class="chip" data-refresh-board>Sync Linear</button>
-              <button type="button" class="chip primary" data-new-issue="triage">New issue</button>
-            </div>`;
-        return `${toolbar}<div class="board ${compact ? "compact" : ""}">${cols.map(boardColumnHtml).join("")}</div>`;
-      }
-
-      function bindBoardCards(root) {
-        root.querySelectorAll("[data-card]").forEach((el) => {
-          const open = () => {
-            const id = el.getAttribute("data-card");
-            const card = boardColumns()
-              .flatMap((c) => c.cards)
-              .find((c) => c.id === id);
-            if (!card) return;
-            openChat("linear", "open-issues").then(() =>
-              sendChat(`status on ${card.identifier || card.linearId}`),
-            );
-          };
-          el.addEventListener("click", (e) => {
-            if (e.target.closest("a")) return;
-            open();
-          });
-          el.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              open();
-            }
-          });
-        });
-
-        root.querySelectorAll("[data-new-issue]").forEach((btn) => {
-          btn.addEventListener("click", () =>
-            openChatDraft("Draft a Linear issue to fix ", "linear", "open-issues"),
-          );
-        });
-        root.querySelector("[data-refresh-board]")?.addEventListener("click", () => loadState());
-
-        const search = root.querySelector("#board-search");
-        const filterWrap = root.querySelector("#board-filter");
-        if (!search && !filterWrap) return;
-        const apply = () => {
-          const q = (search?.value || "").toLowerCase().trim();
-          const f = filterWrap?.querySelector("button.active")?.getAttribute("data-filter") || "all";
-          let shown = 0;
-          root.querySelectorAll("[data-card]").forEach((card) => {
-            const matchesQ = !q || (card.getAttribute("data-search") || "").includes(q);
-            const col = card.getAttribute("data-col");
-            const hasPr = card.getAttribute("data-pr") === "1";
-            const matchesF =
-              f === "all" || (f === "mine" && col === "in_review") || (f === "nopr" && !hasPr);
-            const ok = matchesQ && matchesF;
-            card.hidden = !ok;
-            if (ok) shown++;
-          });
-          const count = root.querySelector("#board-count");
-          if (count) count.textContent = `${shown} shown · ${root.querySelectorAll(".col").length} columns`;
-        };
-        search?.addEventListener("input", apply);
-        filterWrap?.querySelectorAll("button").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            filterWrap.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            apply();
-          });
-        });
-      }
-
-      function renderNeedActions(d) {
-        if (d.status !== "pending") return `<span class="pill green">${escapeHtml(d.status)}</span>`;
-        return `<div class="actions">
-          <button class="ghost-btn primary" type="button" data-approve="${d.id}">Approve</button>
-          <button class="ghost-btn" type="button" data-reject="${d.id}">Reject</button>
-        </div>`;
-      }
-
-      function needRowHtml(d) {
-        const channel = draftChannel(d);
-        const [bg, fg] = CHANNEL_TONE[channel] || ["#eef1f5", "#4b5563"];
-        return `<div class="need-row">
-          <span class="tile" style="background:${bg};color:${fg}">${escapeHtml(channel.slice(0, 2).toUpperCase())}</span>
-          <div class="txt">
-            <strong><span>${escapeHtml(d.title)}</span><span class="chipx gray">${escapeHtml(channel)}</span></strong>
-            <p>${escapeHtml((d.body || "").slice(0, 150))}</p>
-          </div>
-          ${renderNeedActions(d)}
-        </div>`;
-      }
-
-      function renderToday() {
-        const meet = nextMeeting();
-        const note = meet ? noteForEvent(meet.id) : notesSorted()[0];
-        const pending = pendingDrafts();
-        const latestNote = notesSorted()[0];
-        const triage = (state?.board || []).find((c) => c.id === "triage")?.cards.length || 0;
-        let html = renderKpis();
-
-        html += `<div class="today-grid">`;
-        if (meet) {
-          const d = dateParts(meet.start);
-          const people = meet.attendees || [];
-          const avatars = people
-            .slice(0, 3)
-            .map(
-              (a) =>
-                `<span class="avatar" title="${escapeAttr(a)}">${escapeHtml(initials(a))}</span>`,
-            )
-            .join("");
-          const more =
-            people.length > 3 ? `<span class="avatar more">+${people.length - 3}</span>` : "";
-          html += `<div class="card">
-            <div class="meet-hero">
-              <div class="date-tile"><span>${d.mon}</span><strong>${d.day}</strong><em>${d.weekday}</em></div>
-              <div class="meet-body">
-                <span class="meet-when">${escapeHtml(d.time)}${meet.where ? " · " + escapeHtml(meet.where) : ""}</span>
-                <h2>${escapeHtml(meet.title)}</h2>
-                <div class="meta">
-                  <span class="att-stack">
-                    ${people.length ? `<span class="avatars">${avatars}${more}</span>` : ""}
-                    ${people.length ? `${people.length} attendee${people.length > 1 ? "s" : ""}` : "No attendees"}
-                  </span>
-                  <span>${note ? "Granola note ready" : "No note yet"}</span>
-                </div>
-                <div class="body">${escapeHtml(meet.notes || (note ? note.summary.slice(0, 170) + "…" : "Agenda is clear — ask @calendar for prep."))}</div>
-                <div class="row-actions">
-                  <button class="ghost-btn primary" type="button" data-goto="meetings">Open agenda</button>
-                  <button class="ghost-btn" type="button" data-ask="prep me for ${escapeAttr(meet.title)}">Prep me</button>
-                  ${note ? `<button class="ghost-btn" type="button" data-goto="notes">View note</button>` : ""}
-                </div>
-              </div>
-            </div>
-          </div>`;
-        } else {
-          html += `<div class="card">
-            <p class="card-kicker">Next up</p>
-            <h2>No meetings scheduled</h2>
-            <div class="body">Ask @calendar to book something, or sync Google Calendar from the Calendar agent.</div>
-            <div class="row-actions"><button class="ghost-btn primary" type="button" data-goto="meetings">Open calendar</button></div>
-          </div>`;
-        }
-
-        if (latestNote) {
-          html += `<div class="card">
-            <p class="card-kicker"><span class="dot-live"></span> Granola · latest note</p>
-            <h2>${escapeHtml(latestNote.title)}</h2>
-            <div class="meta">
-              <span>${escapeHtml(timeLabel(latestNote.meetingAt || latestNote.updatedAt))}</span>
-              <span class="pill teal">${escapeHtml(latestNote.source)}</span>
-            </div>
-            <div class="body">${escapeHtml(latestNote.summary.slice(0, 300))}${latestNote.summary.length > 300 ? "…" : ""}</div>
-            <div class="row-actions">
-              <button class="ghost-btn primary" type="button" data-goto="notes">All notes</button>
-              <button class="ghost-btn" type="button" data-ask="action items from ${escapeAttr(latestNote.title)}">Action items</button>
-            </div>
-          </div>`;
-        } else {
-          html += `<div class="card quiet">
-            <p class="card-kicker">Granola</p>
-            <h2>No meeting notes yet</h2>
-            <div class="body">Notes land here after your next call. Set <code>GRANOLA_API_KEY</code> on the cofounder Sprite for live sync.</div>
-            <div class="row-actions"><button class="ghost-btn" type="button" data-goto="notes">Open notes</button></div>
-          </div>`;
-        }
-        html += `</div>`;
-
-        html += `<div class="section-head"><h3>Needs you</h3><span>Approvals stay with you</span><div class="spacer"></div>
-          <button class="ghost-btn" type="button" data-ask-bot="cofounder" data-ask-topic="approvals" data-ask="show drafts">Open approvals</button></div>`;
-        html += pending.length
-          ? `<div class="need-list">${pending.map(needRowHtml).join("")}</div>`
-          : `<div class="empty" style="margin-bottom:22px">Queue clear — nothing waiting on you</div>`;
-
-        html += renderLeadsTable();
-
-        html += `<div class="section-head"><h3>Conversion board</h3><span>Shipping · Linear + PRs${triage ? ` · ${triage} in triage` : ""}</span><div class="spacer"></div>
-          <button class="ghost-btn" type="button" data-goto="board">Open board</button></div>`;
-        html += renderBoardHtml(true);
-        return html;
-      }
-
-      function renderMeetings() {
-        const events = upcomingEvents();
-        if (!selectedMeetingId && events[0]) selectedMeetingId = events[0].id;
-        const selected = events.find((e) => e.id === selectedMeetingId) || events[0];
-        const note = selected ? noteForEvent(selected.id) : null;
-        return `<div class="split">
-          <div class="list">${
-            events.length
-              ? events
-                  .map((e) => {
-                    const d = dateParts(e.start);
-                    const n = noteForEvent(e.id);
-                    return `<button type="button" class="list-row ${e.id === selected?.id ? "active" : ""}" data-meeting="${escapeAttr(e.id)}">
-                      <span class="date-tile"><span>${d.mon}</span><strong>${d.day}</strong></span>
-                      <span class="lr-text">
-                        <strong>${escapeHtml(e.title)}</strong>
-                        <span class="meta">${d.weekday} · ${escapeHtml(d.time)}${e.where ? " · " + escapeHtml(e.where) : ""}</span>
-                      </span>
-                      ${n ? `<span class="chipx green">note</span>` : ""}
-                    </button>`;
-                  })
-                  .join("")
-              : `<div class="empty">No meetings</div>`
-          }</div>
-          <div class="card detail">${
-            selected
-              ? `<p class="card-kicker">Meeting</p>
-                <h2>${escapeHtml(selected.title)}</h2>
-                <div class="meta-row">
-                  <span>${escapeHtml(timeLabel(selected.start))} → ${escapeHtml(timeLabel(selected.end))}</span>
-                  ${selected.where ? `<span>${escapeHtml(selected.where)}</span>` : ""}
-                  <span class="pill ${selected.status === "tentative" ? "orange" : "green"}">${escapeHtml(selected.status)}</span>
-                </div>
-                <div class="body">${escapeHtml((selected.attendees || []).join(", ") || "No attendees listed")}${selected.notes ? "\n\n" + escapeHtml(selected.notes) : ""}</div>
-                ${
-                  note
-                    ? `<hr />
-                      <p class="card-kicker">Granola note</p>
-                      <h2 style="font-size:0.95rem">${escapeHtml(note.title)}</h2>
-                      <div class="body">${escapeHtml(note.summary)}</div>
-                      <div class="row-actions">
-                        <button class="ghost-btn primary" type="button" data-ask="action items from ${escapeAttr(note.title)}">Ask Cofounder</button>
-                        ${note.url ? `<a class="ghost-btn" href="${escapeAttr(note.url)}" target="_blank" rel="noreferrer">Open Granola</a>` : ""}
-                      </div>`
-                    : `<hr /><div class="empty" style="padding:16px 0">No Granola note linked yet</div>`
-                }`
-              : `<div class="empty">Select a meeting</div>`
-          }</div>
-        </div>`;
-      }
-
-      function renderNotes() {
-        const notes = notesSorted();
-        if (!selectedNoteId && notes[0]) selectedNoteId = notes[0].id;
-        const selected = notes.find((n) => n.id === selectedNoteId) || notes[0];
-        return `<div class="split">
-          <div class="list">${
-            notes.length
-              ? notes
-                  .map(
-                    (n) => `<button type="button" class="list-row ${n.id === selected?.id ? "active" : ""}" data-note="${escapeAttr(n.id)}">
-                      <span class="note-tile">${iconHtml("notes")}</span>
-                      <span class="lr-text">
-                        <strong>${escapeHtml(n.title)}</strong>
-                        <span class="meta">${escapeHtml(timeLabel(n.meetingAt || n.updatedAt))}</span>
-                      </span>
-                      <span class="chipx ${n.source === "granola" ? "violet" : "gray"}">${escapeHtml(n.source)}</span>
-                    </button>`,
-                  )
-                  .join("")
-              : `<div class="empty">No notes — set GRANOLA_API_KEY or run seed</div>`
-          }</div>
-          <div class="card detail">${
-            selected
-              ? `<p class="card-kicker">Meeting note</p>
-                <h2>${escapeHtml(selected.title)}</h2>
-                <div class="meta-row">
-                  <span>${escapeHtml(timeLabel(selected.meetingAt || selected.updatedAt))}</span>
-                  <span class="pill teal">${escapeHtml(selected.source)}</span>
-                  ${(selected.attendees || []).length ? `<span>${escapeHtml(selected.attendees.join(", "))}</span>` : ""}
-                </div>
-                <div class="body">${escapeHtml(selected.summary)}</div>
-                <div class="row-actions">
-                  <button class="ghost-btn primary" type="button" data-ask="action items from ${escapeAttr(selected.title)}">Action items</button>
-                  <button class="ghost-btn" type="button" data-ask="draft follow-up email from ${escapeAttr(selected.title)}">Draft follow-up</button>
-                  ${selected.url ? `<a class="ghost-btn" href="${escapeAttr(selected.url)}" target="_blank" rel="noreferrer">Open Granola</a>` : ""}
-                </div>`
-              : `<div class="empty">Select a note</div>`
-          }</div>
-        </div>`;
-      }
-
-      function renderInbox() {
-        const pending = pendingDrafts();
-        const list =
-          folderId === "mail"
-            ? (state?.drafts || []).filter((d) =>
-                /linkedin|email|newsletter|investor|post/i.test(`${d.type || ""} ${d.title || ""}`),
-              )
-            : pending;
-        return list.length
-          ? `<div class="need-list">${list.map(needRowHtml).join("")}</div>`
-          : `<div class="empty">Nothing waiting</div>`;
-      }
-
-      function renderDeals() {
-        const drafts = (state?.drafts || []).filter(
-          (d) => d.type === "investor_update" || /investor/i.test(d.title || ""),
-        );
-        return drafts.length
-          ? `<div class="need-list">${drafts.map(needRowHtml).join("")}</div>`
-          : `<div class="empty">No investor drafts</div>`;
-      }
-
-      function statusPill(status) {
-        const s = String(status || "missing");
-        const cls =
-          s === "live" ? "live" : s === "mock" ? "mock" : s === "n/a" ? "na" : "missing";
-        return `<span class="pill ${cls}">${escapeHtml(s)}</span>`;
-      }
-
-      function renderSettings() {
-        const c = connectors;
-        if (!c) {
-          return `<div class="empty">Loading connectors…</div>`;
-        }
-        const secret = document.getElementById("tick-secret")?.value || "dev-tick-secret";
-        const live = c.liveCount || 0;
-        const rows = (c.bots || [])
-          .map((b) => {
-            const id = b.connectionId
-              ? `<code>${escapeHtml(String(b.connectionId).slice(0, 10))}…</code>`
-              : `<span class="muted">no connection id</span>`;
-            return `<div class="conn-row">
-              <div>
-                <strong>${escapeHtml(b.label)}</strong>
-                <div class="why">${escapeHtml(b.why)}${b.required ? " · required for submit" : ""}</div>
-                <div class="meta">${statusPill(b.status)} <span class="pill">${escapeHtml(b.group || "")}</span> ${id}</div>
-              </div>
-              <a class="ghost-btn" href="${escapeAttr(c.dashboard || "https://fly.io/dashboard")}" target="_blank" rel="noreferrer">Dashboard</a>
-            </div>`;
-          })
-          .join("");
-        const checks = (c.checklist || [])
-          .map(
-            (item) =>
-              `<li class="${item.done ? "done" : ""}"><i>${item.done ? "✓" : ""}</i><span>${escapeHtml(item.label)}</span></li>`,
-          )
-          .join("");
-        return `
-          <p class="settings-note">${escapeHtml(c.note || "Provider keys stay in Fly Connectors — never on the Sprite.")}</p>
-          <div class="settings-grid">
-            <div class="card">
-              <p class="card-kicker">Sprite · cloud agent</p>
-              <h2>${escapeHtml(c.sprite || "cofounder")}</h2>
-              <div class="meta">
-                <span>${c.mock ? statusPill("mock") : statusPill(live ? "live" : "missing")}</span>
-                <span>${live} live · ${c.connectionCount || 0} discovered</span>
-                <span>${c.scannedAt ? "Scanned " + escapeHtml(timeLabel(c.scannedAt)) : "Not scanned"}</span>
-              </div>
-              <div class="body">${
-                c.publicUrl
-                  ? `Public URL: <a href="${escapeAttr(c.publicUrl)}" target="_blank" rel="noreferrer">${escapeHtml(c.publicUrl)}</a>`
-                  : "PUBLIC_URL not set on service."
-              }</div>
-              <div class="row-actions">
-                <button class="ghost-btn primary" type="button" data-rescan>Rescan connectors</button>
-                <a class="ghost-btn" href="${escapeAttr(c.docs || "https://docs.fly.io/sprites/concepts/connectors")}" target="_blank" rel="noreferrer">How connectors work</a>
-                <a class="ghost-btn" href="${escapeAttr(c.hacksgiving || "https://fly.io/hacksgiving/")}" target="_blank" rel="noreferrer">Hacksgiving</a>
-              </div>
-              <div class="field-row">
-                <label for="settings-tick">Tick secret (browser → /tick)</label>
-                <input id="settings-tick" type="password" value="${escapeAttr(secret)}" autocomplete="off" />
-                <span class="hint">Must match <code>TICK_SECRET</code> on the Sprite service. Sprite hint: ${escapeHtml(c.tickSecretHint || "—")}. Never put GitHub/Stripe keys here.</span>
-              </div>
-            </div>
-            <div class="card">
-              <p class="card-kicker">Hacksgiving checklist</p>
-              <h2>Ship-ready?</h2>
-              <ul class="check-list">${checks || "<li>No checklist</li>"}</ul>
-              <div class="row-actions" style="margin-top:14px">
-                <button class="ghost-btn primary" type="button" id="btn-settings-tick">Run tick</button>
-                <a class="ghost-btn" href="${escapeAttr(c.dashboard || "https://fly.io/dashboard")}" target="_blank" rel="noreferrer">Open Fly dashboard</a>
-              </div>
-              <div class="body" style="margin-top:12px">
-                Local exceptions: Granola ${c.granola ? "keyed" : "unset"} · Telegram ${c.telegram ? "on" : "off"}
-              </div>
-            </div>
-          </div>
-          <div class="section-head"><h3>Sprites connectors</h3><span>Org credentials · gateway only</span><div class="spacer"></div>
-            <button class="ghost-btn" type="button" data-rescan>Rescan</button></div>
-          <div class="conn-list">${rows || `<div class="empty">No connector targets</div>`}</div>
-        `;
-      }
-
-      function renderMetrics() {
-        const m = state?.latestMetrics;
-        const issues = state?.issues || [];
-        const prs = state?.prs || [];
-        let html = `<div class="metric-strip">
-          <div class="m"><span>MRR</span><strong>${m ? money(m.mrr) : "—"}</strong></div>
-          <div class="m"><span>ARR</span><strong>${m ? money(m.arr) : "—"}</strong></div>
-          <div class="m"><span>WAU</span><strong>${m ? m.wau : "—"}</strong></div>
-          <div class="m"><span>Downloads</span><strong>${m ? m.downloads24h : "—"}</strong></div>
-        </div>`;
-        if (folderId === "product") {
-          html += `<div class="section-head"><h3>Issues & PRs</h3></div>`;
-          html += `<div class="needs-grid">${[
-            ...issues.slice(0, 4).map(
-              (i) => `<div class="need">
-                <header><strong>${escapeHtml(i.title)}</strong><span class="pill orange">${escapeHtml(i.stateName || "open")}</span></header>
-                <p>${escapeHtml(i.identifier || i.linearId || "")}</p>
-                <div class="actions">
-                  ${i.url ? `<a class="ghost-btn" href="${escapeHtml(i.url)}" target="_blank" rel="noreferrer">Linear</a>` : ""}
-                  <button class="ghost-btn primary" type="button" data-ask="fix ${escapeHtml(i.title)}">Ask fix</button>
-                </div>
-              </div>`,
-            ),
-            ...prs.slice(0, 3).map(
-              (p) => `<div class="need">
-                <header><strong>#${p.number} ${escapeHtml(p.title)}</strong><span class="pill blue">PR</span></header>
-                <p>Merge blocked — your call</p>
-                <div class="actions"><button class="ghost-btn" type="button" data-merge="${p.number}">Try merge</button></div>
-              </div>`,
-            ),
-          ].join("") || `<div class="empty">No product signals</div>`}</div>`;
-        }
-        return html;
-      }
-
-      function renderWorkspace() {
-        const titles = {
-          today: ["Today", "Glance · leads · needs you · shipping board"],
-          board: ["Board", "Shipping · Linear activity · PRs need your merge"],
-          meetings: ["Meetings", "Support · agenda + Granola notes"],
-          notes: ["Notes", "Support · Granola summaries"],
-          settings: ["Settings", "Sprites connectors · tick secret · no keys on the box"],
-          inbox: ["Inbox", "Approvals — nothing sends without you"],
-          mail: ["Mail", "Outreach · Resend drafts"],
-          revenue: ["Revenue", "Finance · Stripe test metrics"],
-          product: ["Product", "Shipping · PostHog + Linear"],
-          deals: ["Deals", "Outreach · investor updates"],
-          leads: ["Leads", "Outreach CRM · LinkedIn contacts"],
-        };
-        const [title, sub] = titles[folderId] || titles.today;
-        document.getElementById("view-title").textContent = title;
-        document.getElementById("view-sub").textContent = sub;
-        const folder = FOLDERS.find((f) => f.id === folderId) || FOLDERS[0];
-        document.getElementById("view-icon").innerHTML = iconHtml(folder.icon);
-
-        const root = document.getElementById("workspace");
-        let html = "";
-        if (folderId === "today" || folderId === "leads") html = renderToday();
-        else if (folderId === "board") html = renderBoardHtml(false);
-        else if (folderId === "meetings") html = renderMeetings();
-        else if (folderId === "notes") html = renderNotes();
-        else if (folderId === "settings") html = renderSettings();
-        else if (folderId === "inbox" || folderId === "mail") html = renderInbox();
-        else if (folderId === "deals") html = renderDeals();
-        else if (folderId === "revenue" || folderId === "product") html = renderMetrics();
-        else html = renderToday();
-
-        root.innerHTML = html;
-        bindWorkspace(root);
-        if (folderId === "settings") bindSettings(root);
-      }
-
-      function bindSettings(root) {
-        root.querySelectorAll("[data-rescan]").forEach((btn) => {
-          btn.onclick = () => refreshConnectors(true);
-        });
-        const tickField = root.querySelector("#settings-tick");
-        if (tickField) {
-          tickField.value = document.getElementById("tick-secret")?.value || "";
-          tickField.oninput = () => {
-            const side = document.getElementById("tick-secret");
-            if (side) side.value = tickField.value;
-          };
-        }
-        root.querySelector("#btn-settings-tick")?.addEventListener("click", () => {
-          const side = document.getElementById("tick-secret");
-          if (side && tickField) side.value = tickField.value;
-          runTick();
-        });
-      }
-
-      function bindWorkspace(root) {
-        bindBoardCards(root);
-        root.querySelectorAll("[data-goto]").forEach((btn) => {
-          btn.onclick = () => openFolder(btn.getAttribute("data-goto"));
-        });
-        root.querySelectorAll("[data-lead-tab]").forEach((btn) => {
-          btn.onclick = () => {
-            leadTab = btn.getAttribute("data-lead-tab") || "all";
-            renderWorkspace();
-          };
-        });
-        root.querySelectorAll("[data-ask]").forEach((btn) => {
-          btn.onclick = async () => {
-            const botId = btn.getAttribute("data-ask-bot") || currentBotId;
-            const topicId = btn.getAttribute("data-ask-topic");
-            await openChat(botId, topicId || undefined);
-            sendChat(btn.getAttribute("data-ask"));
-          };
-        });
-        root.querySelectorAll("[data-approve]").forEach((btn) => {
-          btn.onclick = () => decide(btn.getAttribute("data-approve"), "approved");
-        });
-        root.querySelectorAll("[data-reject]").forEach((btn) => {
-          btn.onclick = () => decide(btn.getAttribute("data-reject"), "rejected");
-        });
-        root.querySelectorAll("[data-merge]").forEach((btn) => {
-          btn.onclick = () => tryMerge(btn.getAttribute("data-merge"));
-        });
-        root.querySelectorAll("[data-meeting]").forEach((btn) => {
-          btn.onclick = () => {
-            selectedMeetingId = btn.getAttribute("data-meeting");
-            renderWorkspace();
-          };
-        });
-        root.querySelectorAll("[data-note]").forEach((btn) => {
-          btn.onclick = () => {
-            selectedNoteId = btn.getAttribute("data-note");
-            renderWorkspace();
-          };
-        });
-      }
-
-      function renderChatChrome() {
-        const bot = currentBot();
-        const topic =
-          (bot.topics || []).find((t) => t.id === currentTopicId) ||
-          (bot.topics || [])[0];
-        const av = document.getElementById("bot-av");
-        av.innerHTML = bot.logo
-          ? `<img src="${escapeHtml(bot.logo)}" alt="" />`
-          : escapeHtml(bot.initials || "CF");
-        document.getElementById("chat-title").textContent = topic
-          ? `${bot.name} / #${topic.label}`
-          : bot.name;
-        document.getElementById("chat-sub").textContent =
-          `${bot.handle || ""} · ${bot.subtitle || bot.role || ""}`.replace(/^ · /, "");
-        const input = document.getElementById("chat-input");
-        if (input) {
-          input.placeholder = `Message ${bot.handle || bot.name}${topic ? "/#" + topic.label : ""}…`;
-        }
-        document.getElementById("topics").innerHTML = (bot.topics || [])
-          .map(
-            (t) =>
-              `<button type="button" class="topic ${t.id === currentTopicId ? "active" : ""}" data-topic="${t.id}">${escapeHtml(t.label)}</button>`,
-          )
-          .join("");
-        document.querySelectorAll("#topics [data-topic]").forEach((btn) => {
-          btn.onclick = () => {
-            if (!isChatOpen()) openChat(currentBotId, btn.getAttribute("data-topic"));
-            else switchBot(currentBotId, btn.getAttribute("data-topic"));
-          };
-        });
-        document.getElementById("hints").innerHTML = (bot.hints || [])
-          .map((h) => `<button type="button" class="hint" data-hint="${escapeHtml(h)}">${escapeHtml(h)}</button>`)
-          .join("");
-        document.querySelectorAll("[data-hint]").forEach((btn) => {
-          btn.onclick = () => sendChat(btn.getAttribute("data-hint"));
-        });
-      }
-
-      function artifactHtml(a) {
-        if (!a) return "";
-        const kind = a.kind || "card";
-        let inner = "";
-        if (a.rows?.length) {
-          inner += `<div class="artifact-metrics">${a.rows
-            .map(
-              (r) =>
-                `<div class="metric-card"><span>${escapeHtml(r.label)}</span><strong class="${toneClass(r.tone)}">${escapeHtml(String(r.value))}</strong></div>`,
-            )
-            .join("")}</div>`;
-        }
-        if (a.body) inner += `<pre class="artifact-sheet">${escapeHtml(a.body)}</pre>`;
-        if (a.steps?.length) {
-          inner += `<ul class="artifact-checks">${a.steps
-            .map(
-              (s) =>
-                `<li class="${s.done ? "done" : ""}"><i></i><span>${escapeHtml(s.text)}</span></li>`,
-            )
-            .join("")}</ul>`;
-        }
-        if (a.funnel?.length) {
-          const max = Math.max(...a.funnel.map((f) => Number(f.value) || 0), 1);
-          inner += `<div class="artifact-funnel">${a.funnel
-            .map(
-              (f) => `<div class="artifact-funnel-step">
-                <label><em>${escapeHtml(f.label)}</em><span>${escapeHtml(String(f.value))}</span></label>
-                <div class="artifact-funnel-bar"><i style="width:${Math.round((Number(f.value) / max) * 100)}%"></i></div>
-              </div>`,
-            )
-            .join("")}</div>`;
-        }
-        if (a.kv?.length) {
-          inner += `<div class="artifact-kv">${a.kv
-            .map(
-              (k) =>
-                `<div class="info-kv-row"><span>${escapeHtml(k.label)}</span><strong class="${toneClass(k.tone)}">${escapeHtml(String(k.value))}</strong></div>`,
-            )
-            .join("")}</div>`;
-        }
-        if (a.events?.length) {
-          inner += `<div class="artifact-cal">${a.events
-            .map(
-              (e) =>
-                `<div class="artifact-cal-row"><time>${escapeHtml(e.when || "")}</time><strong>${escapeHtml(e.title || "")}</strong></div>`,
-            )
-            .join("")}</div>`;
-        }
-        let foot = "";
-        if (a.actions?.length) {
-          foot = `<div class="artifact-foot">${a.actions
-            .map(
-              (act) =>
-                `<button type="button" class="ghost-btn ${act.primary ? "primary" : ""}" data-prompt="${escapeHtml(act.prompt || act.label)}">${escapeHtml(act.label)}</button>`,
-            )
-            .join("")}</div>`;
-        }
-        if (a.url) {
-          foot += `<div class="artifact-foot"><a class="ghost-btn" href="${escapeHtml(a.url)}" target="_blank" rel="noreferrer">Open</a></div>`;
-        }
-        return `<div class="artifact">
-          <p class="artifact-kicker">${escapeHtml(kind)}</p>
-          <h4>${escapeHtml(a.title || "")}</h4>
-          ${a.subtitle ? `<p>${escapeHtml(a.subtitle)}</p>` : ""}
-          ${inner}${foot}
-        </div>`;
-      }
-
-      function addMessage({ name, body, at, color, initials, logo, artifacts, you }) {
-        const feed = document.getElementById("feed");
-        const el = document.createElement("div");
-        el.className = `msg ${you ? "you" : ""}`;
-        el.innerHTML = `
-          <div class="msg-av" style="background:${escapeHtml(color || "#2a2e36")}">${
-            logo ? `<img src="${escapeHtml(logo)}" alt="" />` : escapeHtml(initials || "?")
-          }</div>
-          <div class="bubble">
-            <div class="meta"><strong>${escapeHtml(name)}</strong><time>${escapeHtml(timeLabel(at).split(",").pop()?.trim() || "")}</time></div>
-            <div class="body">${formatBody(body || "")}</div>
-            ${artifacts?.length ? `<div class="artifacts">${artifacts.map(artifactHtml).join("")}</div>` : ""}
-          </div>`;
-        feed.appendChild(el);
-        el.querySelectorAll("[data-prompt]").forEach((btn) => {
-          btn.onclick = () => sendChat(btn.getAttribute("data-prompt"));
-        });
-        feed.scrollTop = feed.scrollHeight;
-      }
-
-      async function refillFeed() {
-        const bot = currentBot();
-        const feed = document.getElementById("feed");
-        feed.innerHTML = "";
-        const data = await (
-          await fetch(`/api/threads/${encodeURIComponent(currentBotId)}?topic=${encodeURIComponent(currentTopicId)}`)
-        ).json();
-        const messages = data.messages || [];
-        if (!messages.length) {
-          addMessage({
-            name: bot.name,
-            body: bot.welcome || "Ask me anything.",
-            color: bot.color,
-            initials: bot.initials,
-            logo: bot.logo,
-          });
-        } else {
-          for (const m of messages) {
-            const msgBot = bots.find((b) => b.id === m.botId) || bot;
-            addMessage({
-              name: m.name,
-              body: m.body,
-              at: m.at,
-              color: m.role === "user" ? "#6aa8ff" : msgBot.color,
-              initials: m.role === "user" ? "YOU" : msgBot.initials,
-              logo: m.role === "user" ? null : msgBot.logo,
-              artifacts: m.artifacts,
-              you: m.role === "user",
-            });
-          }
-        }
-      }
-
-      function openDesk() {
-        return openChat(currentBotId, currentTopicId);
-      }
-      function closeDesk() {
-        closeChat();
-      }
-      function closeChat() {
-        document.getElementById("shell").classList.remove("chat-open");
-        document.querySelectorAll(".mobile-bar button").forEach((b) => b.classList.remove("active"));
-        document.querySelector('.mobile-bar [data-mobile="work"]')?.classList.add("active");
-        renderFolders();
-      }
-      async function openChat(botId, topicId) {
-        document.getElementById("shell").classList.add("chat-open");
-        document.getElementById("shell").classList.remove("show-nav");
-        document.querySelectorAll(".dash-item").forEach((d) => d.classList.remove("active"));
-        document.querySelectorAll(".mobile-bar button").forEach((b) => b.classList.remove("active"));
-        document.querySelector('.mobile-bar [data-mobile="ask"]')?.classList.add("active");
-        await switchBot(botId || currentBotId, topicId);
-        const input = document.getElementById("chat-input");
-        input?.focus();
-      }
-      async function openChatDraft(text, botId, topicId) {
-        await openChat(botId, topicId);
-        const input = document.getElementById("chat-input");
-        input.value = text;
-        input.focus();
-        input.setSelectionRange(text.length, text.length);
-        document.getElementById("run-status").textContent =
-          "Finish the brief — nothing files without you";
-      }
-      function openDeskDraft(text, botId, topicId) {
-        return openChatDraft(text, botId, topicId);
-      }
-
-      async function openFolder(id) {
-        closeChat();
-        folderId = id;
-        const f = currentFolder();
-        renderFolders();
-        renderWorkspace();
-        currentBotId = f.botId;
-        currentTopicId = f.topicId || defaultTopicId(bots.find((b) => b.id === f.botId));
-        renderChatChrome();
-        document.getElementById("shell").classList.remove("show-nav");
-        document.querySelectorAll(".mobile-bar button").forEach((b) => b.classList.remove("active"));
-        document.querySelector('.mobile-bar [data-mobile="work"]')?.classList.add("active");
-      }
-
-      async function switchBot(botId, topicId) {
-        currentBotId = botId;
-        const bot = bots.find((b) => b.id === botId) || currentBot();
-        currentTopicId = topicId || defaultTopicId(bot);
-        renderChatChrome();
-        await refillFeed();
-        renderAlley();
-      }
-
-      async function loadBots() {
-        bots = ((await (await fetch("/api/bots")).json()).bots) || [];
-      }
-
-      async function refreshConnectors(force = false) {
-        const status = document.getElementById("run-status");
-        if (status && force) status.textContent = "Rescanning connectors…";
-        try {
-          const url = force ? "/api/connectors/refresh" : "/api/connectors";
-          const res = await fetch(url, { method: force ? "POST" : "GET" });
-          connectors = await res.json();
-          if (status && force) {
-            status.textContent = connectors.mock
-              ? "Mock mode — fixtures only"
-              : `Rescan ok · ${connectors.liveCount || 0} live · ${connectors.connectionCount || 0} discovered`;
-          }
-        } catch (err) {
-          if (status) status.textContent = String(err);
-        }
-        if (folderId === "settings") renderWorkspace();
-        renderAlley();
-      }
-
-      async function loadState() {
-        state = await (await fetch("/api/state")).json();
-        if (!state.board) {
-          try {
-            const board = await (await fetch("/api/board")).json();
-            state.board = board.columns;
-          } catch (_) {}
-        }
-        renderFolders();
-        renderWorkspace();
-      }
-
-      async function decide(id, action) {
-        await fetch(`/api/drafts/${encodeURIComponent(id)}/decide`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action }),
-        });
-        await loadState();
-        document.getElementById("run-status").textContent = `Draft ${action}`;
-      }
-
-      async function tryMerge(number) {
-        const res = await fetch(`/api/prs/${number}/merge`, { method: "POST" });
-        const data = await res.json().catch(() => ({}));
-        document.getElementById("run-status").textContent =
-          data.error || "Merge blocked — as designed";
-        openChat("github", "merge-guard");
-      }
-
-      async function runTick() {
-        const secret = document.getElementById("tick-secret").value || "dev-tick-secret";
-        document.getElementById("run-status").textContent = "Running tick…";
-        const res = await fetch(`/tick?secret=${encodeURIComponent(secret)}`);
-        const data = await res.json().catch(() => ({}));
-        document.getElementById("run-status").textContent = res.ok
-          ? `Tick ok · issues +${data.issuesCreated || 0} · PRs +${data.prsOpened || 0}`
-          : data.error || "Tick failed";
-        await loadState();
-      }
-
-      async function sendChat(text) {
-        const input = document.getElementById("chat-input");
-        const message = (text ?? input.value).trim();
-        if (!message) return;
-        input.value = "";
-        const bot = currentBot();
-        addMessage({
-          name: "You",
-          body: message,
-          color: "#6aa8ff",
-          initials: "YOU",
-          you: true,
-        });
-        document.getElementById("run-status").textContent = "Thinking…";
-        const secret = document.getElementById("tick-secret").value || "dev-tick-secret";
-        const res = await fetch("/api/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            message,
-            botId: currentBotId,
-            topicId: currentTopicId,
-            tickSecret: secret,
-          }),
-        });
-        const data = await res.json();
-        if (data.state) {
-          state = { ...state, ...data.state, board: state.board };
-          if (data.state.issues || data.state.meetingNotes) {
-            await loadState();
-          } else {
-            renderFolders();
-            renderWorkspace();
-          }
-        }
-        const replyBot = bots.find((b) => b.id === data.botId) || bot;
-        if (data.botId) currentBotId = data.botId;
-        if (data.topicId) currentTopicId = data.topicId;
-        renderChatChrome();
-        addMessage({
-          name: replyBot.name,
-          body: data.reply || data.error || "No reply",
-          color: replyBot.color,
-          initials: replyBot.initials,
-          logo: replyBot.logo,
-          artifacts: data.artifacts,
-        });
-        document.getElementById("run-status").textContent = data.ok === false ? "Error" : "Ready";
-      }
-
-      function setupVoice() {
-        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SR) return;
-        recognition = new SR();
-        recognition.continuous = false;
-        recognition.interimResults = false;
-        recognition.onresult = (ev) => {
-          const text = ev.results[0][0].transcript;
-          document.getElementById("chat-input").value = text;
-          sendChat(text);
-        };
-        recognition.onend = () => {
-          recognizing = false;
-          document.getElementById("mic-btn").classList.remove("listening");
-        };
-      }
-
-      document.getElementById("btn-ask").onclick = () => {
-        openChat("cofounder", "general");
-      };
-      document.getElementById("btn-close-desk").onclick = () => {
-        closeChat();
-        openFolder("today");
-      };
-      document.getElementById("btn-brand").onclick = () => {
-        closeChat();
-        openFolder("today");
-      };
-      document.getElementById("alley-search")?.addEventListener("input", (e) => {
-        alleyQuery = e.target.value || "";
-        renderAlley();
+      document.querySelectorAll("[data-login]").forEach((btn) => {
+        btn.addEventListener("click", openLogin);
       });
-      function currentTheme() {
-        return document.documentElement.getAttribute("data-theme") === "dark"
-          ? "dark"
-          : "light";
-      }
-      function applyTheme(theme) {
-        const next = theme === "dark" ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", next);
-        try {
-          localStorage.setItem("cofounder-theme", next);
-        } catch (_) {}
-        const btn = document.getElementById("btn-theme");
-        if (btn) {
-          btn.title = next === "dark" ? "Switch to light mode" : "Switch to dark mode";
-          btn.setAttribute(
-            "aria-label",
-            next === "dark" ? "Switch to light mode" : "Switch to dark mode",
-          );
-        }
-      }
-      function toggleTheme() {
-        applyTheme(currentTheme() === "dark" ? "light" : "dark");
-      }
-
-      document.getElementById("btn-theme").onclick = toggleTheme;
-      document.getElementById("btn-refresh").onclick = () => loadState();
-      document.getElementById("btn-run-tick").onclick = runTick;
-      document.getElementById("btn-run-tick-chat")?.addEventListener("click", runTick);
-      document.getElementById("btn-tick").onclick = runTick;
-      document.getElementById("chat-send").onclick = () => sendChat();
-      document.getElementById("chat-input").addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && !e.shiftKey) {
-          e.preventDefault();
-          sendChat();
-        }
+      document.getElementById("login-modal").addEventListener("click", (e) => {
+        if (e.target.id === "login-modal") closeLogin();
       });
-      document.getElementById("mic-btn").onclick = () => {
-        if (!recognition) return;
-        if (recognizing) {
-          recognition.stop();
-          return;
-        }
-        recognizing = true;
-        document.getElementById("mic-btn").classList.add("listening");
-        recognition.start();
-      };
-      document.querySelectorAll(".mobile-bar button").forEach((btn) => {
-        btn.onclick = () => {
-          const mode = btn.getAttribute("data-mobile");
-          document.querySelectorAll(".mobile-bar button").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          const shell = document.getElementById("shell");
-          shell.classList.remove("show-nav");
-          if (mode === "nav") shell.classList.add("show-nav");
-          if (mode === "ask") openChat(currentBotId || "cofounder", currentTopicId);
-          if (mode === "work") {
-            closeChat();
-            openFolder(folderId || "today");
-          }
-        };
+      document.getElementById("login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        enterApp(document.getElementById("email").value.trim());
       });
+      document.getElementById("btn-demo").addEventListener("click", () => enterApp("founder@cofounder.demo"));
 
-      setupVoice();
-      applyTheme(currentTheme());
-      (async () => {
-        await loadBots();
-        await refreshConnectors(false);
-        await loadState();
-        renderChatChrome();
-        await refillFeed();
-      })().catch((err) => {
-        document.getElementById("run-status").textContent = String(err);
+      // If already logged in, skip straight to HQ when clicking brand Open HQ? Keep landing visible.
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLogin();
       });
     </script>
   </body>
