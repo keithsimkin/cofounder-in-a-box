@@ -1642,6 +1642,12 @@
         width: 17px; height: 17px; stroke: currentColor; fill: none;
         stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
       }
+      .model-picker { position: relative; }
+      .model-picker > summary {
+        list-style: none;
+        cursor: pointer;
+      }
+      .model-picker > summary::-webkit-details-marker { display: none; }
       .model-chip {
         display: inline-flex;
         align-items: center;
@@ -1656,8 +1662,156 @@
         font-weight: 500;
         white-space: nowrap;
       }
-      .model-chip:hover { background: var(--surface-2); color: var(--fg); }
+      .model-chip:hover,
+      .model-picker[open] > summary .model-chip {
+        background: var(--surface-2);
+        color: var(--fg);
+      }
       .model-chip .spark { width: 13px; height: 13px; flex-shrink: 0; color: var(--brand); }
+      .model-chip .chev {
+        width: 12px; height: 12px; opacity: 0.7;
+        stroke: currentColor; fill: none; stroke-width: 2;
+        stroke-linecap: round; stroke-linejoin: round;
+      }
+      .model-pop {
+        position: absolute;
+        left: 0;
+        bottom: calc(100% + 8px);
+        width: min(280px, 70vw);
+        background: var(--panel);
+        border: 1px solid var(--line-strong);
+        border-radius: 12px;
+        padding: 6px;
+        z-index: 40;
+        display: grid;
+        gap: 2px;
+      }
+      .model-pop button {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        text-align: left;
+        padding: 9px 10px;
+        border-radius: 8px;
+        border: 0;
+        background: transparent;
+        color: var(--fg);
+      }
+      .model-pop button:hover,
+      .model-pop button.on { background: var(--surface-2); }
+      .model-pop button strong {
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      .model-pop button span {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .demo-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        margin-top: 12px;
+      }
+      .demo-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 32px;
+        padding: 0 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--fg);
+        font-size: 12.5px;
+        font-weight: 500;
+      }
+      .demo-chip:hover {
+        border-color: var(--brand-2);
+        background: var(--brand-soft);
+        color: var(--brand);
+      }
+      [data-theme="dark"] .demo-chip:hover { color: var(--brand-2); }
+      .connector-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+        gap: 10px;
+        width: min(720px, 100%);
+        margin: 18px auto 0;
+      }
+      .connector-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        text-align: left;
+        padding: 12px 12px 11px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: transparent;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .connector-card:hover {
+        border-color: var(--line-strong);
+        background: var(--surface-2);
+      }
+      .connector-card img {
+        width: 18px;
+        height: 18px;
+        object-fit: contain;
+      }
+      .connector-card strong {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .connector-card em {
+        display: block;
+        font-style: normal;
+        font-size: 11.5px;
+        color: var(--muted);
+        line-height: 1.35;
+      }
+      .check-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      .check-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 13px;
+        line-height: 1.4;
+        padding: 10px 11px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: transparent;
+      }
+      .check-list i {
+        width: 16px;
+        height: 16px;
+        border-radius: 5px;
+        border: 1.5px solid var(--line-strong);
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .check-list li.done {
+        color: var(--muted);
+      }
+      .check-list li.done i {
+        background: var(--ok);
+        border-color: var(--ok);
+      }
+      .check-list li.done span {
+        text-decoration: line-through;
+        text-decoration-color: rgba(138, 143, 152, 0.5);
+      }
       .buzzer {
         width: 32px;
         height: 32px;
@@ -2076,24 +2230,24 @@
         color: #111;
       }
       .onboard-conn .oc-logo {
-        width: 34px; height: 34px;
-        border-radius: 10px;
-        background: var(--surface);
-        border: 1px solid var(--line);
+        width: 22px; height: 22px;
+        border-radius: 0;
+        background: transparent;
+        border: 0;
         display: grid;
         place-items: center;
-        overflow: hidden;
+        overflow: visible;
         flex-shrink: 0;
       }
       .onboard-conn.on .oc-logo {
-        background: rgba(255, 255, 255, 0.1);
+        background: transparent;
         border-color: transparent;
       }
       [data-theme="dark"] .onboard-conn.on .oc-logo {
-        background: #fff;
-        border-color: rgba(15, 23, 42, 0.08);
+        background: transparent;
+        border-color: transparent;
       }
-      .onboard-conn .oc-logo img { width: 18px; height: 18px; object-fit: contain; }
+      .onboard-conn .oc-logo img { width: 20px; height: 20px; object-fit: contain; }
       .onboard-conn strong {
         display: block;
         font-size: 13px;
@@ -2731,6 +2885,7 @@
         const ONBOARD_KEY = "cofounder-onboarding-v2";
         const LLAMA_KEY = "cofounder-llama-key";
         const PINNED_KEY = "cofounder-pinned-tools";
+        const MODEL_KEY = "cofounder-ai-model";
         const DEMO_LLAMA_KEY = "demo-cofounder-key";
         const ONBOARD_STEPS = 4;
 
@@ -2740,6 +2895,33 @@
           "@stripe show MRR",
           "show leads",
           "run tick",
+        ];
+
+        const AI_PROVIDERS = [
+          { id: "llama-3.1", name: "Llama 3.1", via: "via Llama", default: true },
+          { id: "claude-sonnet", name: "Claude Sonnet", via: "via Llama" },
+          { id: "gpt-4o", name: "GPT-4o", via: "via Llama" },
+          { id: "gemini-1.5", name: "Gemini 1.5 Pro", via: "via Llama" },
+          { id: "deepseek-v3", name: "DeepSeek V3", via: "via Llama" },
+        ];
+
+        const DEMO_CHECKLIST = [
+          { text: "Scan overnight PostHog exceptions", done: true },
+          { text: "Approve LinkedIn outreach drafts", done: true },
+          { text: "Prep CF-107 merge after human review", done: false },
+          { text: "Send investor update once draft approved", done: false },
+          { text: "Pin Calendar + Stripe for tomorrow’s loop", done: false },
+        ];
+
+        const CONNECTOR_CARDS = [
+          { id: "linear", name: "Linear", blurb: "Issues & blockers", logo: "/logos/linear.png", ask: "@linear list open issues" },
+          { id: "github", name: "GitHub", blurb: "PRs · never merges", logo: "/logos/github.png", ask: "@github open PRs" },
+          { id: "stripe", name: "Stripe", blurb: "MRR & churn", logo: "/logos/stripe.png", ask: "@stripe show MRR" },
+          { id: "posthog", name: "PostHog", blurb: "Product health", logo: "/logos/posthog.png", ask: "@posthog exceptions" },
+          { id: "linkedin", name: "LinkedIn", blurb: "Leads & outreach", logo: "/logos/linkedin.svg", ask: "@linkedin show leads" },
+          { id: "calendar", name: "Calendar", blurb: "Meetings & prep", logo: "/logos/calendar.svg", ask: "@calendar what's next" },
+          { id: "slack", name: "Slack", blurb: "Daily briefings", logo: "/logos/slack.svg", ask: "@slack status" },
+          { id: "tiktok", name: "TikTok", blurb: "Growth hooks", logo: "/logos/tiktok.svg", ask: "@tiktok show trends" },
         ];
 
         const ONBOARD_USE_CASES = [
@@ -4058,7 +4240,17 @@
                 <p class="card-sub">Next from calendar</p>
                 ${meetingHtml}
               </div>
-              <div class="ess-card span-2">
+              <div class="ess-card">
+                <h2>Today’s checklist</h2>
+                <p class="card-sub">Demo loop · some already done</p>
+                <ul class="check-list">
+                  ${DEMO_CHECKLIST.map(
+                    (item) =>
+                      `<li class="${item.done ? "done" : ""}"><i></i><span>${escapeHtml(item.text)}</span></li>`,
+                  ).join("")}
+                </ul>
+              </div>
+              <div class="ess-card">
                 <h2>Needs you</h2>
                 <p class="card-sub">Pending drafts · approve-then-send</p>
                 ${todos}
@@ -4158,16 +4350,27 @@
           </div>`;
         }
 
+        function loadAiModel() {
+          try {
+            const id = localStorage.getItem(MODEL_KEY);
+            if (id && AI_PROVIDERS.some((p) => p.id === id)) return id;
+          } catch (_) {}
+          return AI_PROVIDERS.find((p) => p.default)?.id || AI_PROVIDERS[0].id;
+        }
+        function saveAiModel(id) {
+          try {
+            localStorage.setItem(MODEL_KEY, id);
+          } catch (_) {}
+        }
+        function aiModelMeta(id) {
+          return AI_PROVIDERS.find((p) => p.id === id) || AI_PROVIDERS[0];
+        }
+
         function renderChat() {
           const s = activeSession();
           const msgs = s?.messages || [];
           const empty = !msgs.length;
-
-          const tagLogos = CONNECTOR_STRIP.map((id) => {
-            const bot = botById(id);
-            const handle = bot.id === "twitter" ? "@x" : "@" + bot.id;
-            return `<button type="button" data-insert="${escapeAttr(handle)}" title="${escapeAttr(handle)}">${logoHtml(bot)}</button>`;
-          }).join("");
+          const model = aiModelMeta(loadAiModel());
 
           const suggest = `<div class="suggest-row">
               <button type="button" class="suggest-card" data-chip="status">
@@ -4185,11 +4388,30 @@
                 <strong>Stripe MRR</strong>
                 <p>Pull a revenue snapshot from Stripe.</p>
               </button>
+              <button type="button" class="suggest-card" data-chip="@linkedin show leads">
+                <div class="si">${iconSvg("users")}</div>
+                <strong>LinkedIn leads</strong>
+                <p>See the outreach pipeline and draft next touches.</p>
+              </button>
             </div>`;
 
-          const connRow = `<div class="conn-strip-row">
-              <span class="hint-text">Tag a connector</span>
-              <div class="tag-logos">${tagLogos}</div>
+          const connectorCards = `<div class="connector-cards">
+              ${CONNECTOR_CARDS.map(
+                (c) => `<button type="button" class="connector-card" data-chip="${escapeAttr(c.ask)}">
+                  <img src="${escapeAttr(c.logo)}" alt="" />
+                  <div>
+                    <strong>${escapeHtml(c.name)}</strong>
+                    <em>${escapeHtml(c.blurb)}</em>
+                  </div>
+                </button>`,
+              ).join("")}
+            </div>`;
+
+          const demoChips = `<div class="demo-chips">
+              ${DEMO_QUESTIONS.map(
+                (q) =>
+                  `<button type="button" class="demo-chip" data-chip="${escapeAttr(q)}">${escapeHtml(q)}</button>`,
+              ).join("")}
             </div>`;
 
           const feedHtml = empty
@@ -4198,9 +4420,16 @@
                 <h2>Ask Cofounder anything</h2>
                 <p class="sub">Your company in one thread — revenue, issues, leads and what needs you today.</p>
                 ${suggest}
-                ${connRow}
+                ${connectorCards}
               </div>`
             : `<div class="feed-inner">${msgs.map(messageHtml).join("")}</div>`;
+
+          const modelPop = AI_PROVIDERS.map(
+            (p) => `<button type="button" class="${p.id === model.id ? "on" : ""}" data-model="${escapeAttr(p.id)}">
+                <strong>${escapeHtml(p.name)}</strong>
+                <span>${escapeHtml(p.via)}</span>
+              </button>`,
+          ).join("");
 
           return `<div class="chat-pane">
             <div class="feed" id="feed">${feedHtml}</div>
@@ -4208,7 +4437,7 @@
               <div class="composer-inner">
                 <div class="composer">
                   <div class="mention-menu" id="mention-menu"></div>
-                  <textarea id="composer-input" placeholder="Ask AI anything" rows="1"></textarea>
+                  <textarea id="composer-input" placeholder="Ask AI anything — or @ a connector" rows="1"></textarea>
                   <div class="composer-bar">
                     <div class="composer-left">
                       <details class="plus-menu">
@@ -4235,10 +4464,16 @@
                           </button>
                         </div>
                       </details>
-                      <span class="model-chip" title="Model">
-                        <svg class="spark" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l1.2 4.8L18 8l-4.8 1.2L12 14l-1.2-4.8L6 8l4.8-1.2L12 2zm6 10l.7 2.8L22 16l-3.3.7L18 20l-.7-3.3L14 16l3.3-.7L18 12zM6 14l.6 2.4L9 17l-2.4.6L6 20l-.6-2.4L3 17l2.4-.6L6 14z"/></svg>
-                        Cofounder · Llama
-                      </span>
+                      <details class="model-picker" id="model-picker">
+                        <summary>
+                          <span class="model-chip" title="Pick AI provider via Llama">
+                            <svg class="spark" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l1.2 4.8L18 8l-4.8 1.2L12 14l-1.2-4.8L6 8l4.8-1.2L12 2zm6 10l.7 2.8L22 16l-3.3.7L18 20l-.7-3.3L14 16l3.3-.7L18 12zM6 14l.6 2.4L9 17l-2.4.6L6 20l-.6-2.4L3 17l2.4-.6L6 14z"/></svg>
+                            ${escapeHtml(model.name)}
+                            <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                          </span>
+                        </summary>
+                        <div class="model-pop">${modelPop}</div>
+                      </details>
                     </div>
                     <div class="composer-right">
                       <button class="buzzer" type="button" id="btn-buzzer" title="Voice (demo)" aria-label="Voice">
@@ -4250,6 +4485,8 @@
                     </div>
                   </div>
                 </div>
+                ${empty ? "" : demoChips}
+                ${empty ? "" : connectorCards}
                 <p class="status-line" id="run-status"></p>
               </div>
             </div>
@@ -4637,6 +4874,34 @@
           root.querySelector("#btn-buzzer")?.addEventListener("click", () => {
             input?.focus();
           });
+          root.querySelectorAll("[data-model]").forEach((btn) => {
+            btn.onclick = () => {
+              const id = btn.getAttribute("data-model");
+              saveAiModel(id);
+              const meta = aiModelMeta(id);
+              const chip = root.querySelector(".model-chip");
+              if (chip) {
+                chip.innerHTML = `<svg class="spark" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l1.2 4.8L18 8l-4.8 1.2L12 14l-1.2-4.8L6 8l4.8-1.2L12 2zm6 10l.7 2.8L22 16l-3.3.7L18 20l-.7-3.3L14 16l3.3-.7L18 12zM6 14l.6 2.4L9 17l-2.4.6L6 20l-.6-2.4L3 17l2.4-.6L6 14z"/></svg>${escapeHtml(meta.name)}<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>`;
+              }
+              root.querySelectorAll("[data-model]").forEach((b) => {
+                b.classList.toggle("on", b.getAttribute("data-model") === id);
+              });
+              root.querySelector("#model-picker")?.removeAttribute("open");
+              const st = root.querySelector("#run-status");
+              if (st) st.textContent = `Model · ${meta.name} (${meta.via})`;
+            };
+          });
+          root.querySelector("#model-picker")?.addEventListener("toggle", () => {
+            const picker = root.querySelector("#model-picker");
+            if (!picker?.open) return;
+            const onDoc = (e) => {
+              if (!picker.contains(e.target)) {
+                picker.removeAttribute("open");
+                document.removeEventListener("pointerdown", onDoc, true);
+              }
+            };
+            setTimeout(() => document.addEventListener("pointerdown", onDoc, true), 0);
+          });
 
           sendBtn?.addEventListener("click", () => sendChat());
           input?.addEventListener("keydown", (e) => {
@@ -4879,6 +5144,7 @@
             body: JSON.stringify({
               message,
               botId,
+              model: loadAiModel(),
               topicId: "general",
               history,
               tickSecret: secret,
