@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Cofounder</title>
+    <link rel="icon" href="/logos/cofounder-mark.svg" type="image/svg+xml" />
     <script>
       (function () {
         try {
@@ -33,10 +34,10 @@
         --line-strong: rgba(255, 255, 255, 0.14);
         --surface: #111113;
         --surface-2: #18181b;
-        --brand: #7c3aed;
-        --brand-2: #8b5cf6;
-        --brand-soft: rgba(139, 92, 246, 0.12);
-        --accent: #3b82f6;
+        --brand: #2563eb;
+        --brand-2: #3b82f6;
+        --brand-soft: rgba(37, 99, 235, 0.14);
+        --accent: #2563eb;
         --danger: #ef4444;
         --ok: #22c55e;
         --warn: #f59e0b;
@@ -59,7 +60,7 @@
         --line-strong: rgba(15, 23, 42, 0.12);
         --surface: #ffffff;
         --surface-2: #f3f4f6;
-        --brand-soft: rgba(124, 58, 237, 0.1);
+        --brand-soft: rgba(37, 99, 235, 0.1);
         --shadow: none;
         --shadow-sm: none;
       }
@@ -118,14 +119,15 @@
         width: 32px;
         height: 32px;
         border-radius: 9px;
-        background: linear-gradient(145deg, var(--brand), var(--brand-2));
-        color: #fff;
-        display: grid;
-        place-items: center;
-        font-weight: 700;
-        font-size: 12px;
-        letter-spacing: -0.02em;
+        overflow: hidden;
         flex-shrink: 0;
+        background: transparent;
+      }
+      .brand-mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
       }
       .brand strong {
         font-size: 15.5px;
@@ -406,6 +408,27 @@
         padding-top: 10px;
         border-top: 1px solid var(--line);
       }
+      .built-on-fly {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 8px 2px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .built-on-fly a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--fg);
+        opacity: 0.85;
+      }
+      .built-on-fly a:hover { opacity: 1; }
+      .built-on-fly img.fly { height: 12px; width: auto; }
+      .built-on-fly img.sprites { height: 12px; width: auto; }
+      .built-on-fly .fly-on-light { display: none; }
+      [data-theme="light"] .built-on-fly .fly-on-dark { display: none; }
+      [data-theme="light"] .built-on-fly .fly-on-light { display: inline-block; }
       .aside-foot-row {
         display: flex;
         align-items: center;
@@ -1173,14 +1196,15 @@
         width: 56px;
         height: 56px;
         border-radius: 16px;
-        background: linear-gradient(145deg, var(--brand), var(--brand-2));
-        color: #fff;
-        display: grid;
-        place-items: center;
-        font-weight: 700;
-        font-size: 18px;
+        overflow: hidden;
         margin-bottom: 6px;
-        box-shadow: none;
+        background: transparent;
+      }
+      .empty-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
       }
       .empty-state h2 {
         margin: 0;
@@ -1653,8 +1677,8 @@
         inset: 0;
         z-index: 200;
         background:
-          radial-gradient(ellipse 80% 60% at 10% 0%, rgba(124, 58, 237, 0.18), transparent 55%),
-          radial-gradient(ellipse 70% 50% at 100% 100%, rgba(59, 130, 246, 0.14), transparent 50%),
+          radial-gradient(ellipse 80% 60% at 10% 0%, rgba(37, 99, 235, 0.2), transparent 55%),
+          radial-gradient(ellipse 70% 50% at 100% 100%, rgba(96, 165, 250, 0.14), transparent 50%),
           var(--canvas);
         align-items: center;
         justify-content: center;
@@ -1743,7 +1767,7 @@
         padding: 12px 14px;
         border-radius: 14px;
         background: var(--brand-soft);
-        border: 1px solid rgba(124, 58, 237, 0.18);
+        border: 1px solid rgba(37, 99, 235, 0.2);
         margin-bottom: 14px;
         font-size: 12.5px;
         line-height: 1.45;
@@ -2004,9 +2028,9 @@
       .onboard-aside {
         position: relative;
         background:
-          radial-gradient(circle at 30% 20%, rgba(139, 92, 246, 0.35), transparent 45%),
-          radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.28), transparent 40%),
-          linear-gradient(160deg, #1e1b4b 0%, #0f172a 55%, #111113 100%);
+          radial-gradient(circle at 30% 20%, rgba(37, 99, 235, 0.45), transparent 45%),
+          radial-gradient(circle at 80% 80%, rgba(96, 165, 250, 0.28), transparent 40%),
+          linear-gradient(160deg, #1e3a8a 0%, #0f172a 55%, #111113 100%);
         color: #fff;
         padding: 28px 26px;
         display: flex;
@@ -2412,7 +2436,7 @@
 
       <aside class="aside" id="aside">
         <div class="brand">
-          <div class="brand-mark">Cf</div>
+          <div class="brand-mark"><img src="/logos/cofounder-mark.svg" alt="" /></div>
           <strong>Cofounder</strong>
           <button type="button" class="collapse-btn" id="btn-collapse" aria-label="Close sidebar">
             <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
@@ -2466,6 +2490,16 @@
             <button type="button" class="icon-btn" id="btn-theme" title="Toggle theme" aria-label="Toggle theme">
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
             </button>
+          </div>
+          <div class="built-on-fly">
+            <span>Built on</span>
+            <a href="https://fly.io" target="_blank" rel="noreferrer" title="Fly.io">
+              <img class="fly fly-on-dark" src="/logos/flyio-landscape-inverted.svg" alt="Fly.io" />
+              <img class="fly fly-on-light" src="/logos/flyio-landscape.svg" alt="Fly.io" />
+            </a>
+            <a href="https://sprites.dev" target="_blank" rel="noreferrer" title="Sprites">
+              <img class="sprites" src="/logos/sprites-logo.svg" alt="Sprites" />
+            </a>
           </div>
         </div>
       </aside>
@@ -2602,7 +2636,7 @@
         }
 
         const FALLBACK_BOTS = [
-          { id: "cofounder", name: "Cofounder", handle: "@cofounder", initials: "CF", color: "#7c3aed", logo: "/logos/cofounder.svg", subtitle: "Orchestrator" },
+          { id: "cofounder", name: "Cofounder", handle: "@cofounder", initials: "CF", color: "#2563eb", logo: "/logos/cofounder.svg", subtitle: "Orchestrator" },
           { id: "linear", name: "Linear", handle: "@linear", initials: "LN", color: "#5E6AD2", logo: "/logos/linear.png", subtitle: "Issues" },
           { id: "github", name: "GitHub", handle: "@github", initials: "GH", color: "#24292F", logo: "/logos/github.png", subtitle: "Code · never merges" },
           { id: "stripe", name: "Stripe", handle: "@stripe", initials: "ST", color: "#635BFF", logo: "/logos/stripe.png", subtitle: "MRR · ARR" },
@@ -3082,7 +3116,7 @@
           wrap.className = "msg activity-msg";
           wrap.id = "activity-live";
           wrap.innerHTML = `
-            <div class="msg-av" style="background:${escapeAttr(botById(botId).color || "#7c3aed")}">${logoHtml(botById(botId))}</div>
+            <div class="msg-av" style="background:${escapeAttr(botById(botId).color || "#2563eb")}">${logoHtml(botById(botId))}</div>
             <div class="bubble" style="background:transparent;border:none;padding:4px 0">
               <div class="activity-stack" id="activity-stack">
                 <div class="thought-wrap" id="activity-thought" style="display:none">
@@ -3138,7 +3172,7 @@
           wrap.className = "msg";
           wrap.id = "streaming-assistant";
           wrap.innerHTML = `
-            <div class="msg-av" style="background:${escapeAttr(bot.color || "#7c3aed")}">${logoHtml(bot)}</div>
+            <div class="msg-av" style="background:${escapeAttr(bot.color || "#2563eb")}">${logoHtml(bot)}</div>
             <div class="bubble">
               <div class="meta"><strong>${escapeHtml(bot.name)}</strong><time>now</time></div>
               <div class="body streaming" id="stream-body"></div>
@@ -3530,7 +3564,7 @@
                   const id = i.identifier || i.linearId || "issue";
                   const st = i.stateName || i.state || "open";
                   return `<div class="tv-row">
-                    <div class="tile" style="width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:700;flex-shrink:0;background:var(--brand-soft);color:var(--brand)">CF</div>
+                    <div class="tile" style="width:34px;height:34px;border-radius:9px;overflow:hidden;flex-shrink:0;background:transparent"><img src="/logos/cofounder-mark.svg" alt="" style="width:100%;height:100%;object-fit:cover" /></div>
                     <div class="row-txt">
                       <strong>${escapeHtml(id)} · ${escapeHtml(i.title)}</strong>
                       <div class="meta-line" style="margin-top:4px"><span class="status-pill issue">${escapeHtml(st)}</span></div>
@@ -3886,7 +3920,7 @@
           let feedHtml;
           if (empty) {
             feedHtml = `<div class="empty-state">
-              <div class="empty-logo">Cf</div>
+              <div class="empty-logo"><img src="/logos/cofounder-mark.svg" alt="" /></div>
               <h2>Let’s run the company</h2>
               <p class="sub">One stream. Tag connectors with @ or ask Cofounder to pull them up.</p>
             </div>`;
@@ -4085,15 +4119,20 @@
 
           return `<div class="settings">
             <div class="card">
-              <p class="card-kicker">Sprite · tick</p>
+              <p class="card-kicker">Built on Fly.io Sprites · tick</p>
               <h2>${escapeHtml(c?.sprite || "cofounder")}</h2>
               <div class="body">${
                 c
                   ? c.mock
-                    ? "Mock mode — fixtures only."
-                    : `${live} live · ${c.connectionCount || 0} discovered`
+                    ? "Mock mode — fixtures only. Running on a Fly.io Sprite."
+                    : `${live} live · ${c.connectionCount || 0} discovered · Fly.io Sprites`
                   : "Loading connectors…"
-              }</div>
+              }
+              <div style="margin-top:10px;display:flex;align-items:center;gap:10px">
+                <a href="https://fly.io" target="_blank" rel="noreferrer"><img src="/logos/flyio-landscape-inverted.svg" alt="Fly.io" style="height:16px;width:auto" /></a>
+                <a href="https://sprites.dev" target="_blank" rel="noreferrer"><img src="/logos/sprites-logo.svg" alt="Sprites" style="height:16px;width:auto" /></a>
+              </div>
+              </div>
               <div class="field-row">
                 <label for="settings-tick">Tick secret</label>
                 <input id="settings-tick" type="password" value="${escapeAttr(secret)}" autocomplete="off" />
