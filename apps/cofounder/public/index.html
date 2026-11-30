@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cofounder — Your whole team on a Sprite</title>
+    <title>Cofounder — Your founder HQ on a Sprite</title>
     <link rel="icon" href="/logos/cofounder-mark.svg" type="image/svg+xml" />
     <meta
       name="description"
-      content="Personal founder agent on Fly.io Sprites. Metrics, issues, PRs, outreach — connectors in the cloud, nothing ships without you."
+      content="Your AI cofounder on Fly.io Sprites. File reports, manage calendar, draft investor updates, run ads, and ship — with real connectors and a human in the loop."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,22 +17,20 @@
     />
     <style>
       :root {
-        --bg: #000000;
+        --bg: #050505;
         --fg: #ededed;
         --muted: #8a8f98;
         --line: rgba(255, 255, 255, 0.1);
         --surface: #0a0a0a;
-        --elevated: #121214;
         --brand: #2563eb;
         --brand-2: #3b82f6;
-        --ink: #ffffff;
         --font: "Instrument Sans", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
       }
       * { box-sizing: border-box; }
-      html { background: #000; color-scheme: dark; scroll-behavior: smooth; }
+      html { background: var(--bg); color-scheme: dark; scroll-behavior: smooth; }
       body {
         margin: 0; min-height: 100%;
-        background: #000; color: var(--fg);
+        background: var(--bg); color: var(--fg);
         font-family: var(--font);
         -webkit-font-smoothing: antialiased;
       }
@@ -41,7 +39,20 @@
       img { display: block; max-width: 100%; }
       .wrap { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
 
-      /* Nav — Intray-style pill */
+      @keyframes soft-pulse {
+        0%, 100% { opacity: 0.55; }
+        50% { opacity: 1; }
+      }
+      @keyframes logo-drift {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hero::before { animation: none !important; }
+        .logo-track { animation: none !important; }
+      }
+
+      /* Nav */
       .nav-shell { position: sticky; top: 0; z-index: 50; padding: 1rem 1rem 0; }
       .nav {
         width: min(64rem, 100%); margin: 0 auto;
@@ -63,7 +74,7 @@
       .nav-links a {
         padding: 0.45rem 0.85rem; border-radius: 999px;
       }
-      .nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(255,255,255,0.06); }
+      .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.06); }
       .nav-cta { display: flex; align-items: center; gap: 0.5rem; }
       .btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
@@ -80,31 +91,31 @@
       /* Hero */
       .hero {
         position: relative; overflow: hidden;
-        padding: 2rem 0 0; text-align: center;
+        padding: 2.5rem 0 0; text-align: center;
       }
       .hero::before {
-        content: ""; position: absolute; inset: -20% 10% auto; height: 55%;
-        background: radial-gradient(ellipse at center, rgba(37,99,235,0.22), transparent 65%);
-        pointer-events: none;
+        content: ""; position: absolute; inset: -30% -10% auto;
+        height: 70%;
+        background:
+          radial-gradient(ellipse 55% 50% at 50% 20%, rgba(37,99,235,0.28), transparent 70%),
+          radial-gradient(ellipse 40% 35% at 80% 10%, rgba(59,130,246,0.12), transparent 60%),
+          radial-gradient(ellipse 35% 30% at 15% 30%, rgba(15,23,42,0.9), transparent 55%);
+        pointer-events: none; animation: soft-pulse 8s ease-in-out infinite;
       }
-      .eyebrow {
-        display: inline-flex; align-items: center; gap: 0.45rem;
-        margin: 0 0 1.1rem; padding: 0.35rem 0.75rem; border-radius: 999px;
-        border: 1px solid var(--line); background: rgba(255,255,255,0.03);
-        font-size: 0.75rem; font-weight: 650; color: rgba(255,255,255,0.7);
-      }
-      .eyebrow i {
-        width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--brand-2);
-        box-shadow: 0 0 0 3px rgba(37,99,235,0.22);
+      .hero .wrap { position: relative; }
+      .hero-brand {
+        margin: 0 auto; max-width: 12ch;
+        font-size: clamp(3.2rem, 9vw, 5.6rem); line-height: 0.95;
+        letter-spacing: -0.055em; font-weight: 700; color: #fff;
       }
       .hero h1 {
-        margin: 0 auto; max-width: 16ch;
-        font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.02;
-        letter-spacing: -0.045em; font-weight: 700; color: #fff;
+        margin: 1rem auto 0; max-width: 18ch;
+        font-size: clamp(1.35rem, 3.2vw, 1.85rem); line-height: 1.2;
+        letter-spacing: -0.03em; font-weight: 600; color: rgba(255,255,255,0.92);
       }
       .hero .lede {
-        margin: 1.15rem auto 0; max-width: 42rem;
-        font-size: clamp(1rem, 2vw, 1.15rem); line-height: 1.55; color: var(--muted);
+        margin: 1rem auto 0; max-width: 38rem;
+        font-size: clamp(1rem, 2vw, 1.12rem); line-height: 1.55; color: var(--muted);
       }
       .hero-cta {
         margin-top: 1.75rem; display: flex; flex-wrap: wrap;
@@ -112,23 +123,8 @@
       }
       .hero-cta .btn { padding: 0.75rem 1.35rem; font-size: 0.95rem; }
 
-      .rail {
-        margin: 1.75rem auto 0; width: min(48rem, 100%);
-        display: flex; align-items: center; gap: 0.85rem; justify-content: center;
-      }
-      .rail .line {
-        flex: 1; height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2));
-      }
-      .rail .line.rev { background: linear-gradient(270deg, transparent, rgba(255,255,255,0.2)); }
-      .rail .hub {
-        width: 3rem; height: 3rem; border-radius: 0.85rem; flex: none;
-        overflow: hidden;
-        box-shadow: 0 0 0 1px rgba(255,255,255,0.1), 0 18px 44px -16px rgba(37,99,235,0.55);
-      }
-      .rail .hub img { width: 100%; height: 100%; object-fit: cover; display: block; }
       .built-on {
-        margin: 1.35rem auto 0;
+        margin: 1.5rem auto 0;
         display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem;
         padding: 0.55rem 0.95rem; border-radius: 999px;
         border: 1px solid var(--line); background: rgba(255,255,255,0.03);
@@ -138,16 +134,10 @@
       .built-on img.fly { height: 1.05rem; width: auto; }
       .built-on img.sprites { height: 1rem; width: auto; }
       .built-on .sep { opacity: 0.35; }
-      .tiles { display: flex; gap: 0.4rem; align-items: center; }
-      .tile {
-        width: 2rem; height: 2rem; border-radius: 0;
-        border: 0; background: transparent;
-        display: grid; place-items: center; overflow: visible;
-      }
-      .tile img { width: 1.35rem; height: 1.35rem; object-fit: contain; }
-      .tile span { font-size: 0.55rem; font-weight: 800; color: #fff; }
 
-      .frame-wrap { margin: 2.25rem auto 0; width: min(64rem, 100%); padding: 0 1rem; }
+      .frame-wrap {
+        margin: 2.5rem auto 0; width: min(64rem, 100%); padding: 0 1rem;
+      }
       .frame {
         overflow: hidden; border-radius: 1rem 1rem 0 0;
         border: 1px solid var(--line); border-bottom: 0;
@@ -197,49 +187,138 @@
       .fake-table .tr:first-child { border-top: 0; color: #666; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.04em; background: #0a0a0a; }
       .pill {
         display: inline-flex; padding: 0.15rem 0.45rem; border-radius: 999px;
-        font-size: 0.58rem; font-weight: 700; background: rgba(20,184,166,0.15); color: #5eead4;
+        font-size: 0.58rem; font-weight: 700; background: rgba(37,99,235,0.18); color: #93c5fd;
       }
 
       /* Sections */
-      section.block { padding: 4.5rem 0; border-top: 1px solid var(--line); }
+      section.block { padding: 4.75rem 0; border-top: 1px solid var(--line); position: relative; }
       .block h2 {
-        margin: 0; font-size: clamp(1.7rem, 3.5vw, 2.6rem);
-        letter-spacing: -0.035em; line-height: 1.1; color: #fff; text-align: center;
+        margin: 0; font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+        letter-spacing: -0.035em; line-height: 1.12; color: #fff;
       }
       .block .sub {
-        margin: 0.85rem auto 0; max-width: 36rem; text-align: center;
-        color: var(--muted); line-height: 1.55; font-size: 1rem;
+        margin: 0.9rem 0 0; max-width: 36rem;
+        color: var(--muted); line-height: 1.55; font-size: 1.02rem;
       }
-      .cards {
+      .block.center { text-align: center; }
+      .block.center .sub { margin-left: auto; margin-right: auto; }
+
+      /* Founder jobs — no cards */
+      .jobs {
+        margin-top: 2.5rem;
+        display: grid; gap: 0;
+        border-top: 1px solid var(--line);
+      }
+      .job {
+        display: grid; grid-template-columns: 11rem 1fr;
+        gap: 1.5rem; align-items: baseline;
+        padding: 1.35rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+      @media (max-width: 640px) {
+        .job { grid-template-columns: 1fr; gap: 0.35rem; padding: 1.15rem 0; }
+      }
+      .job h3 {
+        margin: 0; font-size: 1rem; font-weight: 650;
+        letter-spacing: -0.02em; color: #fff;
+      }
+      .job p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+
+      /* Connector logo marquee */
+      .logo-band {
         margin-top: 2.25rem;
-        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+        overflow: hidden;
+        mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
       }
-      @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
-      .card {
-        border: 1px solid var(--line); border-radius: 1rem; background: var(--surface);
-        padding: 1.25rem 1.3rem; text-align: left;
+      .logo-track {
+        display: flex; width: max-content;
+        gap: 0; animation: logo-drift 36s linear infinite;
       }
-      .card h3 { margin: 0; font-size: 1.05rem; letter-spacing: -0.02em; color: #fff; }
-      .card p { margin: 0.55rem 0 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+      .logo-track:hover { animation-play-state: paused; }
+      .logo-item {
+        display: flex; align-items: center; gap: 0.65rem;
+        padding: 1.35rem 1.75rem;
+        white-space: nowrap;
+        color: rgba(255,255,255,0.72);
+        font-size: 0.85rem; font-weight: 600;
+      }
+      .logo-item img {
+        width: 1.55rem; height: 1.55rem; object-fit: contain;
+        filter: grayscale(0.15) brightness(1.05);
+      }
+      .logo-item img.on-dark { filter: invert(1) brightness(1.05); }
+      .logo-item img.wide { width: auto; height: 1.15rem; filter: none; }
+      .logo-note {
+        margin: 1.15rem auto 0; max-width: 34rem;
+        text-align: center; font-size: 0.88rem; color: var(--muted); line-height: 1.5;
+      }
 
-      .quotes {
-        margin-top: 2rem;
-        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem;
+      /* Agents / Sprites */
+      .agents {
+        margin-top: 2.5rem;
+        display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.5rem; align-items: center;
       }
-      @media (max-width: 860px) { .quotes { grid-template-columns: 1fr; } }
-      .quote {
-        border: 1px solid var(--line); border-radius: 1rem; background: #0a0a0a;
-        padding: 1.2rem 1.25rem;
+      @media (max-width: 860px) { .agents { grid-template-columns: 1fr; gap: 1.75rem; } }
+      .agents-copy h2 { text-align: left; }
+      .agents-copy .sub { text-align: left; }
+      .sprint-list {
+        margin: 1.5rem 0 0; padding: 0; list-style: none;
+        display: grid; gap: 0.85rem;
       }
-      .quote p { margin: 0; color: #d6d6d6; font-size: 0.92rem; line-height: 1.5; }
-      .quote .who { margin-top: 1rem; font-size: 0.78rem; color: var(--muted); }
-      .quote .who strong { display: block; color: #fff; font-weight: 650; }
+      .sprint-list li {
+        display: grid; grid-template-columns: auto 1fr; gap: 0.85rem; align-items: start;
+      }
+      .sprint-list .n {
+        width: 1.6rem; height: 1.6rem; border-radius: 0.45rem;
+        display: grid; place-items: center;
+        font-size: 0.7rem; font-weight: 700; color: #fff;
+        background: rgba(37,99,235,0.35); border: 1px solid rgba(59,130,246,0.35);
+      }
+      .sprint-list strong { display: block; color: #fff; font-size: 0.95rem; font-weight: 650; letter-spacing: -0.01em; }
+      .sprint-list span { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
 
+      .sprite-panel {
+        position: relative;
+        padding: 1.5rem 1.4rem 1.35rem;
+        border-radius: 1.1rem;
+        border: 1px solid var(--line);
+        background:
+          radial-gradient(ellipse at top right, rgba(37,99,235,0.18), transparent 55%),
+          #0a0a0a;
+      }
+      .sprite-panel .label {
+        font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase;
+        color: #7a8494; font-weight: 700; margin: 0 0 1rem;
+      }
+      .sprite-row {
+        display: flex; align-items: center; gap: 0.75rem;
+        padding: 0.75rem 0; border-top: 1px solid var(--line);
+      }
+      .sprite-row:first-of-type { border-top: 0; padding-top: 0; }
+      .sprite-row img { width: 1.4rem; height: 1.4rem; object-fit: contain; flex-shrink: 0; }
+      .sprite-row .meta { flex: 1; min-width: 0; }
+      .sprite-row .meta strong { display: block; font-size: 0.9rem; color: #fff; font-weight: 650; }
+      .sprite-row .meta em { display: block; font-style: normal; font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+      .status {
+        font-size: 0.68rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 999px;
+        background: rgba(20,184,166,0.15); color: #5eead4;
+      }
+      .status.idle { background: rgba(255,255,255,0.06); color: #9ca3af; }
+      .sprite-foot {
+        margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--line);
+        display: flex; align-items: center; gap: 0.55rem;
+        font-size: 0.78rem; color: var(--muted);
+      }
+      .sprite-foot img { height: 0.95rem; width: auto; }
+
+      /* CTA */
       .cta-band {
-        margin: 1rem auto 0; width: min(52rem, 100%);
-        border: 1px solid var(--line); border-radius: 1.25rem;
-        background: radial-gradient(ellipse at top, rgba(20,184,166,0.12), transparent 55%), #0a0a0a;
-        padding: 2.5rem 1.5rem; text-align: center;
+        margin: 0 auto; width: min(52rem, 100%);
+        padding: 2.75rem 1.25rem; text-align: center;
       }
       .cta-band h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.03em; color: #fff; }
       .cta-band p { margin: 0.75rem auto 0; max-width: 30rem; color: var(--muted); }
@@ -287,10 +366,9 @@
           <span>Cofounder</span>
         </a>
         <nav class="nav-links" aria-label="Primary">
-          <a href="#product">Product</a>
+          <a href="#hq">Your HQ</a>
           <a href="#connectors">Connectors</a>
-          <a href="#security">Security</a>
-          <a href="#proof">Proof</a>
+          <a href="#agents">Agents</a>
         </nav>
         <div class="nav-cta">
           <button class="btn btn-ghost" type="button" data-login>Log in</button>
@@ -302,19 +380,18 @@
     <main>
       <section class="hero">
         <div class="wrap">
-          <p class="eyebrow"><i></i> Built on Fly.io Sprites · Hacksgiving 2026</p>
-          <h1>Your whole team, on one Sprite</h1>
+          <p class="hero-brand">Cofounder</p>
+          <h1>The teammate that runs the company with you.</h1>
           <p class="lede">
-            Cofounder watches product metrics, files issues, opens fix PRs, drafts outreach,
-            and briefs you daily — through Sprites connectors. Keys stay in the org. Nothing
-            ships without you.
+            File reports, clear your calendar, draft investor updates, launch ads, and keep shipping —
+            one founder HQ wired to the tools you already use. You approve; it never sends or merges alone.
           </p>
           <div class="hero-cta">
-            <button class="btn btn-primary" type="button" data-login>Log in to HQ</button>
-            <a class="btn btn-ghost" href="#product">See how it works</a>
+            <button class="btn btn-primary" type="button" data-login>Open your HQ</button>
+            <a class="btn btn-ghost" href="#agents">See how agents run</a>
           </div>
           <div class="built-on">
-            <span>Built on</span>
+            <span>Runs on</span>
             <a href="https://fly.io" target="_blank" rel="noreferrer" title="Fly.io">
               <img class="fly" src="/logos/flyio-landscape-inverted.svg" alt="Fly.io" />
             </a>
@@ -324,50 +401,36 @@
               <span>Sprites</span>
             </a>
           </div>
-
-          <div class="rail" aria-hidden="true">
-            <div class="tiles">
-              <span class="tile" title="Stripe"><img src="/logos/stripe.png" alt="" /></span>
-              <span class="tile" title="PostHog"><img src="/logos/posthog.png" alt="" /></span>
-              <span class="tile" title="Linear"><img src="/logos/linear.png" alt="" /></span>
-            </div>
-            <span class="line"></span>
-            <span class="hub"><img src="/logos/cofounder-mark.svg" alt="" /></span>
-            <span class="line rev"></span>
-            <div class="tiles">
-              <span class="tile" title="GitHub"><img src="/logos/github.png" alt="" /></span>
-              <span class="tile" title="Slack"><img src="/logos/slack.svg" alt="" /></span>
-              <span class="tile" title="LinkedIn"><img src="/logos/linkedin.svg" alt="" /></span>
-            </div>
-          </div>
         </div>
 
         <div class="frame-wrap">
           <div class="frame">
-            <div class="frame-bar"><i></i><i></i><i></i><em>cofounder · personal HQ</em></div>
+            <div class="frame-bar"><i></i><i></i><i></i><em>cofounder · founder HQ</em></div>
             <div class="frame-body">
               <aside class="frame-side">
-                <div class="g">Core</div>
+                <div class="g">Today</div>
                 <div class="row on">Dashboard <span class="dot"></span></div>
-                <div class="row">Chat</div>
-                <div class="g">Shipping</div>
+                <div class="row">Calendar</div>
+                <div class="row">Investors</div>
+                <div class="g">Growth</div>
+                <div class="row">Ads</div>
+                <div class="row">Reports</div>
+                <div class="g">Ship</div>
                 <div class="row">Linear</div>
-                <div class="row">GitHub</div>
-                <div class="g">Outreach</div>
-                <div class="row">LinkedIn</div>
+                <div class="row">Cursor</div>
               </aside>
               <div class="frame-main">
                 <div class="kpis">
-                  <div class="kpi"><span>New leads</span><strong>42</strong></div>
                   <div class="kpi"><span>MRR</span><strong>$4.2k</strong></div>
-                  <div class="kpi"><span>Open issues</span><strong>7</strong></div>
                   <div class="kpi"><span>Needs you</span><strong>3</strong></div>
+                  <div class="kpi"><span>Next meeting</span><strong>14:30</strong></div>
+                  <div class="kpi"><span>Open issues</span><strong>7</strong></div>
                 </div>
                 <div class="fake-table">
-                  <div class="tr"><span>Customer</span><span>Company</span><span>Status</span><span>Source</span></div>
-                  <div class="tr"><span>Emma Johansson</span><span>Nordic Soft</span><span><span class="pill">HOT</span></span><span>LinkedIn</span></div>
-                  <div class="tr"><span>Ethan Wilson</span><span>Travel Ventures</span><span><span class="pill">OPEN</span></span><span>Website</span></div>
-                  <div class="tr"><span>Ava Chen</span><span>Lattice Labs</span><span><span class="pill">NEW</span></span><span>X</span></div>
+                  <div class="tr"><span>Waiting on you</span><span>Channel</span><span>Status</span><span>When</span></div>
+                  <div class="tr"><span>Investor update draft</span><span>Investors</span><span><span class="pill">REVIEW</span></span><span>Today</span></div>
+                  <div class="tr"><span>Fix PR · checkout crash</span><span>GitHub</span><span><span class="pill">APPROVE</span></span><span>1h ago</span></div>
+                  <div class="tr"><span>LinkedIn outreach · 4 leads</span><span>Ads</span><span><span class="pill">DRAFT</span></span><span>Morning</span></div>
                 </div>
               </div>
             </div>
@@ -375,100 +438,166 @@
         </div>
       </section>
 
-      <section class="block" id="product">
+      <section class="block" id="hq">
         <div class="wrap">
-          <h2>Run the company from Dashboard + Chat</h2>
+          <h2>Everything a founder needs to stay up and running</h2>
           <p class="sub">
-            One dashboard for todos and needs-you, one chat stream for everything else —
-            tag connectors with @ or ask Cofounder to pull them up.
+            Not another project board. A cofounder desk — reports, calendar, fundraising, growth, and shipping in one place.
           </p>
-          <div class="cards">
-            <article class="card">
-              <h3>Shipping</h3>
-              <p>PostHog signals → Linear issues → GitHub fix PRs. The agent never merges without you.</p>
-            </article>
-            <article class="card">
-              <h3>Outreach</h3>
-              <p>LinkedIn leads and drafts, Resend outbound, investor updates — approve, then send.</p>
-            </article>
-            <article class="card">
-              <h3>Daily loop</h3>
-              <p>External cron wakes the Sprite. Tick pulls metrics, drafts briefings, and queues approvals.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="block" id="connectors">
-        <div class="wrap">
-          <h2>Sprites connectors. Zero keys on the box.</h2>
-          <p class="sub">
-            Credentials live in your Fly org. The Sprite calls the gateway; the gateway attaches
-            the secret. Settings rescans live status — it does not paste provider tokens onto disk.
-          </p>
-          <div class="cards">
-            <article class="card">
-              <h3>GitHub · Linear · Stripe</h3>
-              <p>First-party and community connectors for code, issues, and test-mode revenue.</p>
-            </article>
-            <article class="card">
-              <h3>PostHog · Slack · Resend</h3>
-              <p>Product health, briefing delivery, and approve-then-send mail through the gateway.</p>
-            </article>
-            <article class="card">
-              <h3>Ollama / OpenRouter</h3>
-              <p>Planner models via Sprites — bring managed or BYOK without env sprawl.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="block" id="security">
-        <div class="wrap">
-          <h2>Built for the Sprite model</h2>
-          <p class="sub">Hardware-isolated microVM. Sleeps when idle. Wakes on tick or chat.</p>
-          <div class="cards">
-            <article class="card">
-              <h3>Deny-by-default access</h3>
-              <p>Grant the <code>cofounder</code> Sprite per connector. No policy, no calls.</p>
-            </article>
-            <article class="card">
-              <h3>Human in the loop</h3>
-              <p>Approvals for posts, mail, and merges. The agent suggests; you decide.</p>
-            </article>
-            <article class="card">
-              <h3>Demo login</h3>
-              <p>This HQ uses a client-side demo session — no real auth backend for the hackathon UI.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="block" id="proof">
-        <div class="wrap">
-          <h2>What founders want from a cofounder</h2>
-          <div class="quotes">
-            <blockquote class="quote">
-              <p>“I need MRR, exceptions, and a fix PR before breakfast — without babysitting five tabs.”</p>
-              <div class="who"><strong>Maya R.</strong> Solo founder</div>
-            </blockquote>
-            <blockquote class="quote">
-              <p>“Connectors on the Sprite means I stop pasting keys into every agent sandbox.”</p>
-              <div class="who"><strong>Jon K.</strong> Staff engineer</div>
-            </blockquote>
-            <blockquote class="quote">
-              <p>“Outreach drafts are fine. Auto-posting to LinkedIn is not. Cofounder gets that.”</p>
-              <div class="who"><strong>Ava M.</strong> Indie hacker</div>
-            </blockquote>
-          </div>
-
-          <div class="cta-band" style="margin-top: 2.5rem">
-            <h2>Open the founder HQ</h2>
-            <p>Demo login drops you into Dashboard + Chat — Settings and live connector rescan.</p>
-            <div class="hero-cta">
-              <button class="btn btn-primary" type="button" data-login>Log in</button>
-              <a class="btn btn-ghost" href="https://fly.io/hacksgiving/" target="_blank" rel="noreferrer">Hacksgiving</a>
+          <div class="jobs">
+            <div class="job">
+              <h3>Reports &amp; metrics</h3>
+              <p>Pull MRR, product health, and exceptions into a briefing you can actually act on — before the day starts.</p>
             </div>
+            <div class="job">
+              <h3>Calendar &amp; meetings</h3>
+              <p>See what’s next, prep agendas, and keep notes attached so every call has context.</p>
+            </div>
+            <div class="job">
+              <h3>Investor updates</h3>
+              <p>Draft the weekly note from live numbers. You review the ask, then send — never auto-posts.</p>
+            </div>
+            <div class="job">
+              <h3>Ads &amp; outreach</h3>
+              <p>Lead lists, LinkedIn drafts, and growth experiments queue for approval instead of leaking into the wild.</p>
+            </div>
+            <div class="job">
+              <h3>Shipping</h3>
+              <p>Turn product signals into Linear issues and Cursor-ready fix PRs. The agent never merges without you.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block center" id="connectors">
+        <div class="wrap">
+          <h2>Wired to the stack that runs a company</h2>
+          <p class="sub">
+            Real connectors — Cursor, GitHub, Linear, Stripe, and the rest — so Cofounder works where your work already lives.
+          </p>
+        </div>
+        <div class="logo-band" aria-label="Connector logos">
+          <div class="logo-track">
+            <!-- set A -->
+            <div class="logo-item"><img src="/logos/cursor.png" alt="" /><span>Cursor</span></div>
+            <div class="logo-item"><img src="/logos/github.png" alt="" /><span>GitHub</span></div>
+            <div class="logo-item"><img src="/logos/linear.png" alt="" /><span>Linear</span></div>
+            <div class="logo-item"><img src="/logos/stripe.png" alt="" /><span>Stripe</span></div>
+            <div class="logo-item"><img src="/logos/posthog.png" alt="" /><span>PostHog</span></div>
+            <div class="logo-item"><img src="/logos/slack-official.svg" alt="" /><span>Slack</span></div>
+            <div class="logo-item"><img src="/logos/calendar.svg" alt="" /><span>Calendar</span></div>
+            <div class="logo-item"><img src="/logos/linkedin.svg" alt="" /><span>LinkedIn</span></div>
+            <div class="logo-item"><img class="on-dark" src="/logos/resend.svg" alt="" /><span>Resend</span></div>
+            <div class="logo-item"><img src="/logos/x.svg" alt="" /><span>X</span></div>
+            <div class="logo-item"><img src="/logos/tiktok.svg" alt="" /><span>TikTok</span></div>
+            <div class="logo-item"><img class="wide" src="/logos/flyio-landscape-inverted.svg" alt="" /><span>Fly.io</span></div>
+            <div class="logo-item"><img src="/logos/sprites-logo.svg" alt="" /><span>Sprites</span></div>
+            <!-- set B (duplicate for seamless loop) -->
+            <div class="logo-item"><img src="/logos/cursor.png" alt="" /><span>Cursor</span></div>
+            <div class="logo-item"><img src="/logos/github.png" alt="" /><span>GitHub</span></div>
+            <div class="logo-item"><img src="/logos/linear.png" alt="" /><span>Linear</span></div>
+            <div class="logo-item"><img src="/logos/stripe.png" alt="" /><span>Stripe</span></div>
+            <div class="logo-item"><img src="/logos/posthog.png" alt="" /><span>PostHog</span></div>
+            <div class="logo-item"><img src="/logos/slack-official.svg" alt="" /><span>Slack</span></div>
+            <div class="logo-item"><img src="/logos/calendar.svg" alt="" /><span>Calendar</span></div>
+            <div class="logo-item"><img src="/logos/linkedin.svg" alt="" /><span>LinkedIn</span></div>
+            <div class="logo-item"><img class="on-dark" src="/logos/resend.svg" alt="" /><span>Resend</span></div>
+            <div class="logo-item"><img src="/logos/x.svg" alt="" /><span>X</span></div>
+            <div class="logo-item"><img src="/logos/tiktok.svg" alt="" /><span>TikTok</span></div>
+            <div class="logo-item"><img class="wide" src="/logos/flyio-landscape-inverted.svg" alt="" /><span>Fly.io</span></div>
+            <div class="logo-item"><img src="/logos/sprites-logo.svg" alt="" /><span>Sprites</span></div>
+          </div>
+        </div>
+        <p class="logo-note wrap">
+          Credentials stay in your Fly org. The Sprite talks to the gateway — nothing pastes provider keys onto the box.
+        </p>
+      </section>
+
+      <section class="block" id="agents">
+        <div class="wrap">
+          <div class="agents">
+            <div class="agents-copy">
+              <h2>Agents with their own compute — on Fly.io Sprites</h2>
+              <p class="sub">
+                Each cofounder runs as an isolated microVM. It sleeps when idle, then wakes for a sprint of work:
+                pull metrics, file issues, draft outreach, queue approvals. Individual computing, not a shared chat bot.
+              </p>
+              <ol class="sprint-list">
+                <li>
+                  <span class="n">1</span>
+                  <div>
+                    <strong>Wake on a tick</strong>
+                    <span>Cron or chat boots your Sprite. The agent runs a focused sprint against live connectors.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="n">2</span>
+                  <div>
+                    <strong>Do the founder work</strong>
+                    <span>Reports, calendar prep, investor drafts, ads, and Cursor handoffs — then stop and ask you.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="n">3</span>
+                  <div>
+                    <strong>Sleep until next sprint</strong>
+                    <span>Hardware-isolated compute idles down. You stay in control; the machine doesn’t burn overnight.</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <aside class="sprite-panel" aria-label="Sprite agent status">
+              <p class="label">Your Sprite · live agents</p>
+              <div class="sprite-row">
+                <img src="/logos/cofounder-mark.svg" alt="" />
+                <div class="meta">
+                  <strong>@cofounder</strong>
+                  <em>Orchestrator · briefing &amp; routing</em>
+                </div>
+                <span class="status">Sprint</span>
+              </div>
+              <div class="sprite-row">
+                <img src="/logos/cursor.png" alt="" />
+                <div class="meta">
+                  <strong>@cursor</strong>
+                  <em>Coding handoffs on the Sprite</em>
+                </div>
+                <span class="status">Ready</span>
+              </div>
+              <div class="sprite-row">
+                <img src="/logos/calendar.svg" alt="" />
+                <div class="meta">
+                  <strong>@calendar</strong>
+                  <em>Agenda · prep · conflicts</em>
+                </div>
+                <span class="status idle">Idle</span>
+              </div>
+              <div class="sprite-row">
+                <img src="/logos/stripe.png" alt="" />
+                <div class="meta">
+                  <strong>@stripe</strong>
+                  <em>MRR · ARR · exceptions</em>
+                </div>
+                <span class="status idle">Idle</span>
+              </div>
+              <div class="sprite-foot">
+                Powered by
+                <img src="/logos/flyio-landscape-inverted.svg" alt="Fly.io" />
+                Sprites
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" style="padding-top: 2rem; padding-bottom: 3.5rem">
+        <div class="cta-band">
+          <h2>Stop building alone</h2>
+          <p>Open the founder HQ — dashboard, chat, connectors, and approvals in one place.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" type="button" data-login>Log in</button>
+            <a class="btn btn-ghost" href="https://fly.io/sprites/" target="_blank" rel="noreferrer">About Sprites</a>
           </div>
         </div>
       </section>
@@ -481,7 +610,7 @@
           <a href="https://fly.io" target="_blank" rel="noreferrer" style="display:inline-flex;align-items:center">
             <img src="/logos/flyio-landscape-inverted.svg" alt="Fly.io" style="height:0.95rem;width:auto" />
           </a>
-          Sprites · Hacksgiving 2026
+          Sprites
         </span>
         <span>
           <a href="https://github.com/keithsimkin/cofounder-in-a-box" target="_blank" rel="noreferrer">GitHub</a>
@@ -543,7 +672,6 @@
       });
       document.getElementById("btn-demo").addEventListener("click", () => enterApp("founder@cofounder.demo"));
 
-      // If already logged in, skip straight to HQ when clicking brand Open HQ? Keep landing visible.
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") closeLogin();
       });

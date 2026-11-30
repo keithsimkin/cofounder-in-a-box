@@ -24,6 +24,8 @@ export type Artifact = {
     tone?: "ok" | "warn" | "bad" | "muted";
     href?: string;
     hint?: string;
+    actionLabel?: string;
+    actionPrompt?: string;
   }>;
   /** Funnel steps */
   steps?: Array<{ label: string; value: number; pct?: number }>;
@@ -122,10 +124,14 @@ export function issueListArtifact(
       hint: [i.stateName, i.prUrl ? "PR linked" : null].filter(Boolean).join(" · ") || undefined,
       href: i.url,
       tone: i.prUrl ? "ok" : "muted",
+      actionLabel: i.prUrl ? "Open PR" : "Fix this",
+      actionPrompt: i.prUrl
+        ? `@github status on ${i.linearId}`
+        : `@github open fix for ${i.linearId}`,
     })),
     actions: [
       { label: "What's blocking?", prompt: "@linear what is blocking ship?", primary: true },
-      { label: "List PRs", prompt: "@github open PRs" },
+      { label: "Fix top issue", prompt: "@github open fix for top issue" },
     ],
   };
 }
@@ -146,11 +152,20 @@ export function prListArtifact(
     rows: prs.map((p) => ({
       label: `#${p.number}`,
       value: p.title,
-      hint: [p.status, p.linearId].filter(Boolean).join(" · ") || undefined,
+      hint: [String(p.status).replaceAll("_", " "), p.linearId]
+        .filter(Boolean)
+        .join(" · ") || undefined,
       href: p.url,
       tone: p.status === "checks_green" ? "ok" : "warn",
+      actionLabel: "Status",
+      actionPrompt: `@github status on PR #${p.number}`,
     })),
     actions: [
+      {
+        label: "Open fix for top issue",
+        prompt: "@github open fix for top issue",
+        primary: true,
+      },
       { label: "Try merge (blocked)", prompt: "try merge" },
       { label: "Linear issues", prompt: "@linear list open issues" },
     ],

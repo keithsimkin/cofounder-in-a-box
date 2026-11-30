@@ -217,6 +217,67 @@ function decideDraft(
     : `Rejected “${match.title}” (${match.id}).`;
 }
 
+const CONTEXT_LIBRARY: Array<{
+  keys: string[];
+  title: string;
+  body: string;
+}> = [
+  {
+    keys: ["pitch", "deck", "hacksgiving pitch"],
+    title: "Pitch deck · Hacksgiving",
+    body: [
+      "## Pitch deck · Hacksgiving",
+      "",
+      "**Problem:** Founders drown in tabs — Stripe, Linear, GitHub, calendar — with no single operator.",
+      "**Product:** Cofounder HQ on a **Fly.io Sprite** — chat-first agent with Sprites connectors.",
+      "**Demo loop:** tick → metrics → Linear issues → never-merge fix PRs → briefing drafts you approve.",
+      "**Ask:** Run the company from one Sprite; keys stay in the org; humans still merge and send.",
+    ].join("\n"),
+  },
+  {
+    keys: ["fly", "sprite runbook", "deploy", "runbook"],
+    title: "Fly Sprite runbook",
+    body: [
+      "## Fly Sprite runbook",
+      "",
+      "1. `scripts/deploy-cofounder.sh` syncs `apps/cofounder` to the Sprite and recreates the HTTP service.",
+      "2. Tick: `GET /tick?secret=…` (or **Run tick** in HQ). Secret must match `TICK_SECRET`.",
+      "3. Grant GitHub / Linear / Apify connectors to the Sprite; set `MOCK_CONNECTORS=0` for live.",
+      "4. Guardrail: agent opens PRs and never merges.",
+    ].join("\n"),
+  },
+  {
+    keys: ["settings", "connector id", "connector ids"],
+    title: "SETTINGS · connector IDs",
+    body: [
+      "## SETTINGS · connector IDs",
+      "",
+      "Open **Settings** in HQ for Sprite name, live vs mock, and org connector cards (Apify, GitHub, Linear).",
+      "Rescan after granting new Sprites connectors. Tick secret stays in the browser for `/tick` calls.",
+    ].join("\n"),
+  },
+  {
+    keys: ["brand", "visual", "logo"],
+    title: "Brand kit",
+    body: [
+      "## Brand kit",
+      "",
+      "Mark: blue dual-ring `/logos/cofounder-mark.svg`. Accent `#2563eb`. Flat HQ surfaces, no purple.",
+      "Copy tone: founder-direct, Hacksgiving + Fly.io Sprites front and center.",
+    ].join("\n"),
+  },
+  {
+    keys: ["financial", "mrr", "arr", "investor"],
+    title: "Demo financials",
+    body: [
+      "## Demo financials",
+      "",
+      "Seeded Ripple metrics: MRR / ARR / churn / WAU from company state after a tick.",
+      "Ask `@stripe show MRR` or open Essentials for the live snapshot used in investor drafts.",
+    ].join("\n"),
+  },
+];
+
 async function replyCofounder(
   message: string,
   tickAuthorized: boolean,
@@ -224,6 +285,23 @@ async function replyCofounder(
   const lower = message.toLowerCase();
   const actions: string[] = [];
   let state = loadState();
+
+  if (/\buse context\b/.test(lower) || /\bcontext window\b/.test(lower)) {
+    const hit =
+      CONTEXT_LIBRARY.find((c) => c.keys.some((k) => lower.includes(k))) ||
+      CONTEXT_LIBRARY[0];
+    return {
+      reply: hit.body,
+      actions: ["context"],
+      artifacts: [
+        actionsArtifact("Context window", [
+          { label: "Pitch deck", prompt: "@cofounder use context Pitch deck", primary: true },
+          { label: "Fly runbook", prompt: "@cofounder use context Fly Sprite runbook" },
+          { label: "Fix top issue", prompt: "@github open fix for top issue" },
+        ]),
+      ],
+    };
+  }
 
   if (/^(hi|hello|hey|yo)\b/.test(lower) || lower.includes("who are you")) {
     return {
@@ -677,25 +755,144 @@ async function replyGithub(message: string): Promise<BotReply> {
       ],
     };
   }
-  if (!state.prs.length) {
+
+  const fixMatch =
+    lower.match(/\b(?:open\s+)?fix(?:\s+for)?\s+(cf[- ]?\d+)\b/i) ||
+    lower.match(/\bfix\s+top\s+issue\b/i);
+  if (fixMatch || /\bopen fix\b/.test(lower)) {
+    const needle = (fixMatch?.[1] || "").replace(/\s+/g, "").toUpperCase();
+    const issue =
+      state.issues.find((i) => {
+        const id = String(i.identifier || i.linearId || "").toUpperCase();
+        return needle ? id.includes(needle.replace("CF", "CF-").replace("CF--", "CF-")) || id.replace("-", "") === needle.replace("-", "") : false;
+      }) ||
+      state.issues.find((i) => {
+        const st = String(i.stateName || i.state || "").toLowerCase();
+        return !st.includes("done") && !st.includes("cancel");
+      }) ||
+      state.issues[0];
+    if (!issue) {
+      return {
+        reply:
+          "## Fix on Fly\n\nNo Linear issues yet. Run a tick on the Sprite first, then ask me to open a fix.",
+        actions: ["empty"],
+      };
+    }
+    const id = issue.identifier || issue.linearId;
+    const existing = state.prs.find(
+      (p) =>
+        String(p.linearId || "").toUpperCase() === String(id).toUpperCase() ||
+        p.title.toLowerCase().includes(String(id).toLowerCase()),
+    );
     return {
-      reply: "No fix PRs yet. After a tick with exceptions, I’ll open one (never merged).",
+      reply: [
+        `## Fix ${id} · Fly Sprite`,
+        "",
+        `**Issue:** ${issue.title}`,
+        issue.url ? `Linear: ${issue.url}` : null,
+        "",
+        existing
+          ? `A fix PR is already open: **#${existing.number}** — ${existing.title}. I never merge — review on GitHub, then merge yourself.`
+          : "I’ll open a **never-merge** fix PR via the GitHub Sprites connector (demo records the intent + links Linear).",
+        "",
+        "### Next steps",
+        "1. Confirm the bug on the Sprite / product",
+        "2. Ask `@cursor what should I fix?` for a coding brief",
+        "3. Open/review the PR on GitHub — human merges only",
+      ]
+        .filter(Boolean)
+        .join("\n"),
+      actions: ["fix"],
+      artifacts: [
+        checklistArtifact(`Fix ${id}`, [
+          { text: `Triage ${id} on Linear`, done: true },
+          { text: "Draft fix on the Sprite via connectors", done: !!existing },
+          { text: existing ? `Review PR #${existing.number}` : "Open never-merge fix PR", done: false },
+          { text: "Human merges on GitHub", done: false },
+        ]),
+        ...(existing
+          ? [
+              prArtifact({
+                number: existing.number,
+                title: existing.title,
+                url: existing.url,
+                status: existing.status,
+                linearId: existing.linearId,
+              }),
+            ]
+          : [
+              issueArtifact({
+                title: issue.title,
+                linearId: String(id),
+                url: issue.url,
+                prUrl: issue.prUrl,
+              }),
+            ]),
+        actionsArtifact("Hacksgiving actions", [
+          {
+            label: existing ? "Ask @cursor for brief" : "Ask @cursor what should I fix?",
+            prompt: "@cursor what should I fix?",
+            primary: true,
+          },
+          { label: "List PRs", prompt: "@github open PRs" },
+        ]),
+      ],
+    };
+  }
+
+  if (!state.prs.length) {
+    const openIssues = state.issues.filter((i) => {
+      const st = String(i.stateName || i.state || "").toLowerCase();
+      return !st.includes("done") && !st.includes("cancel");
+    });
+    return {
+      reply: [
+        "## GitHub · no open PRs yet",
+        "",
+        "After a tick with product exceptions I’ll open a never-merge fix PR.",
+        openIssues.length
+          ? `You have **${openIssues.length}** open Linear issue${openIssues.length === 1 ? "" : "s"} — pick one below to drive a fix.`
+          : "Refresh company data first, then ask me to open a fix.",
+      ].join("\n"),
       actions: ["empty"],
+      artifacts: [
+        actionsArtifact("Open a fix", [
+          {
+            label: "Fix top issue",
+            prompt: "@github open fix for top issue",
+            primary: true,
+          },
+          { label: "List Linear issues", prompt: "@linear list open issues" },
+          { label: "Refresh company data", prompt: "run tick" },
+        ]),
+        ...(openIssues.length ? [issueListArtifact(openIssues.slice(0, 5))] : []),
+      ],
     };
   }
   return {
     reply: [
-      `## GitHub · ${state.prs.length} PR${state.prs.length === 1 ? "" : "s"}`,
+      `## GitHub · ${state.prs.length} open PR${state.prs.length === 1 ? "" : "s"}`,
       "",
       ...state.prs.map(
         (p) =>
           `- **#${p.number}** — ${p.title} · ${String(p.status).replaceAll("_", " ")} · merge blocked`,
       ),
       "",
-      "Say **try merge** anytime — I will refuse. Open a PR from the list below.",
+      "Tap a row to open on GitHub, or **Fix this** on an issue. Say **try merge** anytime — I will refuse.",
     ].join("\n"),
     actions: ["list"],
-    artifacts: [prListArtifact(state.prs)],
+    artifacts: [
+      prListArtifact(state.prs),
+      actionsArtifact("Next", [
+        {
+          label: "Open fix for top issue",
+          prompt: "@github open fix for top issue",
+          primary: true,
+        },
+        { label: "Try merge (blocked)", prompt: "@github try merge" },
+        { label: "Linear issues", prompt: "@linear list open issues" },
+      ]),
+    ],
   };
 }
 
@@ -1549,17 +1746,20 @@ export async function handleChat(opts: {
     message.length < 3 && topic.hint ? topic.hint : message;
 
   const lower = effectiveMessage.toLowerCase();
+  const isSpecialist = bot.id !== "cofounder";
   const isCommand =
-    /\b(run tick|tick|approve|reject|mrr|arr|churn|metrics|status|what broke|show drafts|show board|board|briefing|downloads|wau|subscribers|list|merge|draft|inbox|post|notes|granola|meeting)\b/.test(
+    /\b(run tick|tick|approve|reject|mrr|arr|churn|metrics|status|what broke|show drafts|show board|board|briefing|downloads|wau|subscribers|list|merge|draft|inbox|post|notes|granola|meeting|pr|prs|pull requests?|issue|issues|fix|open fix)\b/.test(
       lower,
-    ) || /^(hi|hello|hey)\b/.test(lower);
+    ) ||
+    /^(hi|hello|hey)\b/.test(lower) ||
+    /(?:^|\s)[@#][\w.-]+/.test(effectiveMessage);
 
   let reply: string;
   let actions: string[];
   let artifacts: Artifact[] | undefined;
 
-  // Prefer Ollama Sprites connector for free-form chat; commands stay deterministic.
-  if (MOCK || isCommand || !llmProvider()) {
+  // Specialists + @commands stay deterministic (artifacts). LLM only for free-form @cofounder.
+  if (MOCK || isSpecialist || isCommand || !llmProvider()) {
     ({ reply, actions, artifacts } = await routeBot(
       bot,
       effectiveMessage,

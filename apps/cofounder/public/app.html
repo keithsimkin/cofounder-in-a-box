@@ -378,11 +378,19 @@
         color: var(--muted);
         padding: 6px 10px 5px;
       }
+      .hist-row {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        border-radius: 8px;
+      }
+      .hist-row:hover { background: var(--surface-2); }
+      .hist-row.active { background: var(--surface-2); }
       .hist-item {
-        display: block;
-        width: 100%;
+        flex: 1;
+        min-width: 0;
         text-align: left;
-        padding: 7px 10px;
+        padding: 7px 8px 7px 10px;
         border-radius: 8px;
         font-size: 12.5px;
         color: var(--muted);
@@ -390,17 +398,102 @@
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      .hist-item:hover { background: var(--surface-2); color: var(--fg); }
-      .hist-item.active {
-        background: var(--surface-2);
+      .hist-row:hover .hist-item,
+      .hist-row.active .hist-item {
         color: var(--fg);
-        font-weight: 500;
+      }
+      .hist-row.active .hist-item { font-weight: 500; }
+      .hist-actions {
+        display: none;
+        align-items: center;
+        gap: 1px;
+        padding-right: 4px;
+        flex-shrink: 0;
+      }
+      .hist-row:hover .hist-actions,
+      .hist-row.active .hist-actions { display: inline-flex; }
+      .hist-actions button {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        color: var(--muted);
+        display: grid;
+        place-items: center;
+      }
+      .hist-actions button:hover { background: var(--surface); color: var(--fg); }
+      .hist-actions button.danger:hover { color: var(--danger); }
+      .hist-actions svg {
+        width: 13px; height: 13px; stroke: currentColor; fill: none;
+        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
       }
       .hist-empty {
         padding: 8px 10px;
         font-size: 12.5px;
         color: var(--muted);
       }
+      .ctx-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 10px;
+        margin-top: 4px;
+      }
+      .ctx-file {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        text-align: left;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: transparent;
+      }
+      .ctx-file:hover { border-color: var(--line-strong); background: var(--surface-2); }
+      .ctx-file .kind {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .ctx-file strong {
+        font-size: 14px;
+        font-weight: 650;
+        letter-spacing: -0.015em;
+      }
+      .ctx-file p {
+        font-size: 12.5px;
+        color: var(--muted);
+        line-height: 1.4;
+        margin: 0;
+      }
+      .ctx-file .ctx-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 4px;
+      }
+      .kb-modes {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .kb-mode {
+        height: 32px;
+        padding: 0 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: transparent;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .kb-mode.active {
+        background: var(--brand-soft);
+        border-color: transparent;
+        color: var(--brand);
+      }
+      [data-theme="dark"] .kb-mode.active { color: var(--brand-2); }
 
       .aside-footer {
         display: flex;
@@ -1713,7 +1806,7 @@
         flex-wrap: wrap;
         gap: 8px;
         justify-content: center;
-        margin-top: 12px;
+        margin: 0 0 10px;
       }
       .demo-chip {
         display: inline-flex;
@@ -1740,6 +1833,37 @@
         gap: 10px;
         width: min(720px, 100%);
         margin: 18px auto 0;
+      }
+      .connector-dots {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .connector-dot {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        display: grid;
+        place-items: center;
+        padding: 0;
+        flex-shrink: 0;
+        transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+      }
+      .connector-dot:hover {
+        border-color: var(--line-strong);
+        background: var(--surface-2);
+        transform: translateY(-1px);
+      }
+      .connector-dot img {
+        width: 16px;
+        height: 16px;
+        object-fit: contain;
+        display: block;
       }
       .connector-card {
         display: flex;
@@ -2890,12 +3014,13 @@
         const ONBOARD_STEPS = 4;
 
         const DEMO_QUESTIONS = [
-          "status",
-          "@linear list open issues",
-          "@stripe show MRR",
-          "show leads",
-          "run tick",
+          { label: "Company status", prompt: "status" },
+          { label: "Fix top issue", prompt: "@github open fix for top issue" },
+          { label: "Open issues", prompt: "@linear list open issues" },
+          { label: "Stripe MRR", prompt: "@stripe show MRR" },
+          { label: "Hot leads", prompt: "show leads" },
         ];
+        const DEFAULT_DEMO_PROMPT = DEMO_QUESTIONS[0].prompt;
 
         const AI_PROVIDERS = [
           { id: "llama-3.1", name: "Llama 3.1", via: "via Llama", default: true },
@@ -2919,7 +3044,7 @@
           { id: "stripe", name: "Stripe", blurb: "MRR & churn", logo: "/logos/stripe.png", ask: "@stripe show MRR" },
           { id: "posthog", name: "PostHog", blurb: "Product health", logo: "/logos/posthog.png", ask: "@posthog exceptions" },
           { id: "linkedin", name: "LinkedIn", blurb: "Leads & outreach", logo: "/logos/linkedin.svg", ask: "@linkedin show leads" },
-          { id: "calendar", name: "Calendar", blurb: "Meetings & prep", logo: "/logos/calendar.svg", ask: "@calendar what's next" },
+          { id: "calendar", name: "Calendar", blurb: "Meetings & prep", logo: "/logos/google-calendar.png", ask: "@calendar what's next" },
           { id: "slack", name: "Slack", blurb: "Daily briefings", logo: "/logos/slack.svg", ask: "@slack status" },
           { id: "tiktok", name: "TikTok", blurb: "Growth hooks", logo: "/logos/tiktok.svg", ask: "@tiktok show trends" },
         ];
@@ -2944,7 +3069,7 @@
           {
             id: "ops",
             title: "Run the company day",
-            desc: "Calendar prep, Slack briefings, and the daily tick.",
+            desc: "Calendar prep, Slack briefings, and a daily company sync.",
             icon: "ops",
             connectors: ["calendar", "slack"],
             prompt: "status",
@@ -2965,7 +3090,7 @@
           { id: "posthog", name: "PostHog", blurb: "Product", logo: "/logos/posthog.png" },
           { id: "stripe", name: "Stripe", blurb: "MRR · ARR", logo: "/logos/stripe.png" },
           { id: "linkedin", name: "LinkedIn", blurb: "Leads · Apify", logo: "/logos/linkedin.svg" },
-          { id: "calendar", name: "Calendar", blurb: "Meetings", logo: "/logos/calendar.svg" },
+          { id: "calendar", name: "Calendar", blurb: "Meetings", logo: "/logos/google-calendar.png" },
           { id: "slack", name: "Slack", blurb: "Briefings", logo: "/logos/slack.svg" },
           { id: "tiktok", name: "TikTok", blurb: "Growth", logo: "/logos/tiktok.svg" },
         ];
@@ -2999,7 +3124,7 @@
           { id: "linkedin", name: "LinkedIn", handle: "@linkedin", initials: "LI", color: "#0A66C2", logo: "/logos/linkedin.svg", subtitle: "Leads · Apify" },
           { id: "email", name: "Resend", handle: "@email", initials: "RE", color: "#111", logo: "/logos/email.png", subtitle: "Approve then send" },
           { id: "slack", name: "Slack", handle: "@slack", initials: "SL", color: "#E01E5A", logo: "/logos/slack.svg", subtitle: "Briefings" },
-          { id: "calendar", name: "Calendar", handle: "@calendar", initials: "CA", color: "#EF4444", logo: "/logos/calendar.svg", subtitle: "Agenda" },
+          { id: "calendar", name: "Calendar", handle: "@calendar", initials: "CA", color: "#EF4444", logo: "/logos/google-calendar.png", subtitle: "Agenda" },
           { id: "notes", name: "Notes", handle: "@notes", initials: "GN", color: "#0D9488", logo: "/logos/cofounder.svg", subtitle: "Granola" },
           { id: "cursor", name: "Cursor", handle: "@cursor", initials: "CU", color: "#000", logo: "/logos/cursor.png", subtitle: "Coding" },
           { id: "tiktok", name: "TikTok", handle: "@tiktok", initials: "TT", color: "#111", logo: "/logos/tiktok.svg", subtitle: "Trends" },
@@ -3035,7 +3160,7 @@
         };
 
         const TOOL_CATALOG = [
-          { id: "calendar", name: "Calendar", subtitle: "Meetings", logo: "/logos/calendar.svg", view: "calendar" },
+          { id: "calendar", name: "Calendar", subtitle: "Meetings", logo: "/logos/google-calendar.png", view: "calendar" },
           { id: "linkedin", name: "LinkedIn leads", subtitle: "Outreach CRM", logo: "/logos/linkedin.svg", view: "leads" },
           { id: "linear", name: "Linear", subtitle: "Issues", logo: "/logos/linear.png", view: "issues" },
           { id: "stripe", name: "Stripe", subtitle: "Revenue", logo: "/logos/stripe.png", view: "revenue" },
@@ -3087,9 +3212,9 @@
           {
             id: "running-a-tick",
             cat: "Ops",
-            title: "Running a tick",
-            blurb: "The daily loop that refreshes issues, metrics, and briefings.",
-            body: `<p>A <strong>tick</strong> is the company heartbeat. Hit <em>Run tick</em> in chat or Settings (needs the tick secret).</p>
+            title: "Refresh company data",
+            blurb: "The daily sync that refreshes issues, metrics, and briefings.",
+            body: `<p><strong>Refresh company data</strong> (the daily sync on your Sprite) pulls the latest metrics, Linear issues, and briefing drafts. Open the <em>+</em> menu in chat or Settings.</p>
               <h3>What it does</h3>
               <ul>
                 <li>Pulls fresh metrics &amp; Linear state</li>
@@ -3138,10 +3263,27 @@
               <ul>
                 <li><code>@github status</code></li>
                 <li><code>@github open PRs</code></li>
-                <li><code>@github summarize CI</code></li>
+                <li><code>@github open fix for CF-107</code></li>
               </ul>
-              <p>Merge from GitHub yourself after review.</p>`,
-            asks: ["@github status", "@github open PRs"],
+              <p>Use <strong>Fix this</strong> on issue rows or chat artifacts. Merge from GitHub yourself after review.</p>`,
+            asks: ["@github open fix for top issue", "@github status", "@github open PRs"],
+          },
+          {
+            id: "context-window",
+            cat: "Product",
+            title: "Context window files",
+            blurb: "Pitch deck and runbooks the chat can pull into a turn.",
+            body: `<p>Knowledge Base → <strong>Context window</strong> holds founder files: pitch deck, Fly Sprite runbook, brand kit, demo financials.</p>
+              <h3>How to use</h3>
+              <ul>
+                <li>Open Context window and click <em>Use in chat</em></li>
+                <li>Or ask <code>@cofounder use context Pitch deck</code></li>
+              </ul>
+              <p>Built for Hacksgiving judges and for keeping Sprite-side ops docs next to the chat.</p>`,
+            asks: [
+              "@cofounder use context Pitch deck — summarize the Hacksgiving pitch for judges",
+              "@cofounder use context Fly Sprite runbook — how do I deploy and run a tick?",
+            ],
           },
           {
             id: "apify-leads",
@@ -3165,7 +3307,7 @@
             body: `<p>Each morning (or after a tick), Cofounder can assemble a briefing from Stripe, PostHog, Linear, and calendar.</p>
               <h3>Loop</h3>
               <ol>
-                <li>Run tick</li>
+                <li>Refresh company data (+ menu)</li>
                 <li>Ask <code>status</code> or use the Daily status template</li>
                 <li>Push a Slack summary with <code>@slack briefing</code></li>
               </ol>
@@ -3218,6 +3360,53 @@
         let kbCat = "All";
         let kbQuery = "";
         let kbActive = KB_ARTICLES[0]?.id || null;
+        let kbMode = "guides"; // guides | context
+        let histShowArchived = false;
+
+        const CONTEXT_FILES = [
+          {
+            id: "pitch-deck",
+            kind: "Deck",
+            title: "Pitch deck · Hacksgiving",
+            blurb: "One-pager: Cofounder on Fly.io Sprites — problem, demo loop, ask.",
+            ask: "@cofounder use context Pitch deck — summarize the Hacksgiving pitch for judges",
+          },
+          {
+            id: "fly-runbook",
+            kind: "Ops",
+            title: "Fly Sprite runbook",
+            blurb: "Deploy, tick secret, connectors grant, never-merge rules.",
+            ask: "@cofounder use context Fly Sprite runbook — how do I deploy and run a tick?",
+          },
+          {
+            id: "settings-notes",
+            kind: "Doc",
+            title: "SETTINGS · connector IDs",
+            blurb: "GitHub / Linear / Apify connection notes for the demo Sprite.",
+            ask: "@cofounder use context SETTINGS connector IDs — list what is granted",
+          },
+          {
+            id: "brand-kit",
+            kind: "Brand",
+            title: "Brand kit",
+            blurb: "Logo mark, blue palette, and copy tone for HQ surfaces.",
+            ask: "@cofounder use context Brand kit — describe our visual system",
+          },
+          {
+            id: "financials",
+            kind: "Finance",
+            title: "Demo financials",
+            blurb: "Seeded MRR / ARR / churn snapshot for investor drafts.",
+            ask: "@cofounder use context Demo financials — draft three bullets for an investor update",
+          },
+          {
+            id: "fix-playbook",
+            kind: "Shipping",
+            title: "Issue → fix PR playbook",
+            blurb: "From Linear CF-* to a never-merge GitHub PR on the Sprite.",
+            ask: "@github open fix for top issue",
+          },
+        ];
         let calMonth = new Date();
         calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth(), 1);
         let calSelected = null;
@@ -3469,7 +3658,7 @@
                 done: !!raw.done,
                 llamaKey: raw.llamaKey || DEMO_LLAMA_KEY,
                 useCase: raw.useCase || "",
-                prompt: raw.prompt || DEMO_QUESTIONS[0],
+                prompt: raw.prompt || DEFAULT_DEMO_PROMPT,
                 connectors: raw.connectors && typeof raw.connectors === "object" ? raw.connectors : {},
               };
             }
@@ -3478,7 +3667,7 @@
             done: false,
             llamaKey: DEMO_LLAMA_KEY,
             useCase: "",
-            prompt: DEMO_QUESTIONS[0],
+            prompt: DEFAULT_DEMO_PROMPT,
             connectors: {},
           };
         }
@@ -3724,14 +3913,58 @@
         }
 
         /* —— History —— */
+        function histRowHtml(s) {
+          const archived = !!s.archived;
+          return `<div class="hist-row ${s.id === activeId ? "active" : ""}">
+            <button type="button" class="hist-item" data-session="${escapeAttr(s.id)}">${escapeHtml(s.title || "Chat")}</button>
+            <span class="hist-actions">
+              <button type="button" title="${archived ? "Unarchive" : "Archive"}" data-archive="${escapeAttr(s.id)}" aria-label="${archived ? "Unarchive" : "Archive"}">
+                <svg viewBox="0 0 24 24"><path d="M3 7h18M5 7l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"/></svg>
+              </button>
+              <button type="button" class="danger" title="Delete" data-delete="${escapeAttr(s.id)}" aria-label="Delete chat">
+                <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+              </button>
+            </span>
+          </div>`;
+        }
+
+        function archiveChat(id) {
+          const s = sessions.find((x) => x.id === id);
+          if (!s) return;
+          s.archived = !s.archived;
+          if (s.archived && activeId === id) {
+            const next = sessions.find((x) => !x.archived);
+            activeId = next?.id || null;
+          }
+          saveSessions();
+          renderHistory();
+          if (view === "chat") setView("chat");
+        }
+
+        function deleteChat(id) {
+          const s = sessions.find((x) => x.id === id);
+          if (!s) return;
+          if (!confirm(`Delete “${s.title || "Chat"}”? This can’t be undone.`)) return;
+          sessions = sessions.filter((x) => x.id !== id);
+          if (activeId === id) {
+            activeId = sessions.find((x) => !x.archived)?.id || sessions[0]?.id || null;
+          }
+          saveSessions();
+          renderHistory();
+          if (!activeId) newChat();
+          else if (view === "chat") setView("chat");
+        }
+
         function renderHistory() {
           const root = document.getElementById("history");
+          const live = sessions.filter((s) => !s.archived);
+          const archived = sessions.filter((s) => s.archived);
           if (!sessions.length) {
             root.innerHTML = `<div class="hist-empty">No chats yet — start one</div>`;
             return;
           }
           const groups = { Today: [], Yesterday: [], Earlier: [] };
-          sessions.forEach((s) => {
+          live.forEach((s) => {
             const g = dayBucket(s.createdAt || s.messages?.[0]?.at);
             (groups[g] || groups.Earlier).push(s);
           });
@@ -3740,12 +3973,18 @@
             const items = groups[label];
             if (!items.length) continue;
             html += `<div class="hist-group"><div class="hist-label">${label}</div>`;
-            html += items
-              .map(
-                (s) =>
-                  `<button type="button" class="hist-item ${s.id === activeId ? "active" : ""}" data-session="${escapeAttr(s.id)}">${escapeHtml(s.title || "Chat")}</button>`,
-              )
-              .join("");
+            html += items.map(histRowHtml).join("");
+            html += `</div>`;
+          }
+          if (!live.length) {
+            html += `<div class="hist-empty">No active chats</div>`;
+          }
+          if (archived.length) {
+            html += `<div class="hist-group">
+              <button type="button" class="hist-label" id="btn-toggle-archived" style="cursor:pointer;border:0;background:transparent;width:100%;text-align:left">
+                Archived (${archived.length}) ${histShowArchived ? "▾" : "▸"}
+              </button>`;
+            if (histShowArchived) html += archived.map(histRowHtml).join("");
             html += `</div>`;
           }
           root.innerHTML = html;
@@ -3756,6 +3995,22 @@
               setView("chat");
               closeNav();
             };
+          });
+          root.querySelectorAll("[data-archive]").forEach((btn) => {
+            btn.onclick = (e) => {
+              e.stopPropagation();
+              archiveChat(btn.getAttribute("data-archive"));
+            };
+          });
+          root.querySelectorAll("[data-delete]").forEach((btn) => {
+            btn.onclick = (e) => {
+              e.stopPropagation();
+              deleteChat(btn.getAttribute("data-delete"));
+            };
+          });
+          root.querySelector("#btn-toggle-archived")?.addEventListener("click", () => {
+            histShowArchived = !histShowArchived;
+            renderHistory();
           });
         }
 
@@ -3913,10 +4168,12 @@
                 .join("")}</div>`
             : `<div class="empty">No upcoming meetings</div>`;
 
+          const calBrand = `<div class="tv-brand"><img src="/logos/google-calendar.png" alt="" /><div><h1>Google Calendar</h1><p class="tv-sub">Meetings from your Sprite calendar</p></div></div>`;
+
           if (!events.length) {
             return `<div class="tool-view">
-              <div class="tv-head"><div><h1>Calendar</h1><p class="tv-sub">Meetings from your Sprite calendar</p></div></div>
-              <div class="empty">No calendar data yet — connect Calendar or run a tick</div>
+              <div class="tv-head">${calBrand}</div>
+              <div class="empty">No calendar data yet — connect Google Calendar or refresh company data</div>
               <div class="ask-row" style="margin-top:14px">
                 <button class="chip outline-brand" type="button" data-ask="@calendar what's next">Ask @calendar</button>
               </div>
@@ -3924,7 +4181,7 @@
           }
 
           return `<div class="tool-view">
-            <div class="tv-head"><div><h1>Calendar</h1><p class="tv-sub">Month view · click a day for detail</p></div></div>
+            <div class="tv-head">${calBrand.replace("Meetings from your Sprite calendar", "Month view · click a day for detail")}</div>
             <div class="cal-layout">
               <div class="tool-panel">
                 <div class="cal-nav">
@@ -3998,7 +4255,8 @@
                       <div class="meta-line" style="margin-top:4px"><span class="status-pill issue">${escapeHtml(st)}</span></div>
                     </div>
                     <div class="actions">
-                      <button class="ghost primary" type="button" data-ask="@linear status on ${escapeAttr(id)}">Ask @linear</button>
+                      <button class="ghost primary" type="button" data-ask="@github open fix for ${escapeAttr(id)}">Fix this</button>
+                      <button class="ghost" type="button" data-ask="@linear status on ${escapeAttr(id)}">Ask @linear</button>
                     </div>
                   </div>`;
                 })
@@ -4006,8 +4264,8 @@
             : `<div class="empty">No open issues</div>`;
           return `<div class="tool-view">
             <div class="tv-head">
-              <div><h1>Linear</h1><p class="tv-sub">${issues.length} open issue${issues.length === 1 ? "" : "s"}</p></div>
-              <button class="chip outline-brand" type="button" data-ask="@linear list open issues">Ask @linear</button>
+              <div><h1>Linear</h1><p class="tv-sub">${issues.length} open issue${issues.length === 1 ? "" : "s"} · Fix opens a never-merge PR on Fly</p></div>
+              <button class="chip outline-brand" type="button" data-ask="@github open fix for top issue">Fix top issue</button>
             </div>
             <div class="tool-panel">
               <h2>Open issues</h2>
@@ -4224,7 +4482,8 @@
                     <p>${escapeHtml(i.stateName || i.state || "open")}</p>
                   </div>
                   <div class="actions">
-                    <button class="ghost primary" type="button" data-ask="@linear status on ${escapeAttr(id)}">Ask @linear</button>
+                    <button class="ghost primary" type="button" data-ask="@github open fix for ${escapeAttr(id)}">Fix this</button>
+                    <button class="ghost" type="button" data-ask="@linear status on ${escapeAttr(id)}">Ask</button>
                   </div>
                 </div>`;
                 })
@@ -4279,6 +4538,47 @@
         }
 
         function renderKnowledge() {
+          const modes = `<div class="kb-modes">
+            <button type="button" class="kb-mode ${kbMode === "guides" ? "active" : ""}" data-kb-mode="guides">Guides</button>
+            <button type="button" class="kb-mode ${kbMode === "context" ? "active" : ""}" data-kb-mode="context">Context window</button>
+          </div>`;
+
+          if (kbMode === "context") {
+            const q = kbQuery.trim().toLowerCase();
+            const files = CONTEXT_FILES.filter((f) => {
+              if (!q) return true;
+              return (
+                f.title.toLowerCase().includes(q) ||
+                f.blurb.toLowerCase().includes(q) ||
+                f.kind.toLowerCase().includes(q)
+              );
+            });
+            const grid = files.length
+              ? `<div class="ctx-grid">${files
+                  .map(
+                    (f) => `<div class="ctx-file">
+                    <span class="kind">${escapeHtml(f.kind)}</span>
+                    <strong>${escapeHtml(f.title)}</strong>
+                    <p>${escapeHtml(f.blurb)}</p>
+                    <div class="ctx-actions">
+                      <button type="button" class="chip outline-brand" data-ask="${escapeAttr(f.ask)}">Use in chat</button>
+                    </div>
+                  </div>`,
+                  )
+                  .join("")}</div>`
+              : `<div class="empty">No context files match</div>`;
+
+            return `<div class="knowledge">
+              <div class="kb-head">
+                <h1>Knowledge Base</h1>
+                <input class="kb-search" id="kb-search" type="search" placeholder="Search context files…" value="${escapeAttr(kbQuery)}" />
+              </div>
+              ${modes}
+              <p class="tv-sub" style="margin:0 0 12px">Pitch deck, runbooks, and files the chat can reference — keep them here, pull them into a turn with one click.</p>
+              ${grid}
+            </div>`;
+          }
+
           const cats = ["All", "Product", "Connectors", "Shipping", "Outreach", "Ops"];
           const items = filteredKb();
           if (kbActive && !items.find((a) => a.id === kbActive)) {
@@ -4319,6 +4619,7 @@
               <h1>Knowledge Base</h1>
               <input class="kb-search" id="kb-search" type="search" placeholder="Search articles…" value="${escapeAttr(kbQuery)}" />
             </div>
+            ${modes}
             <div class="kb-cats">
               ${cats
                 .map(
@@ -4378,10 +4679,10 @@
                 <strong>Company status</strong>
                 <p>MRR, issues, and what needs you right now.</p>
               </button>
-              <button type="button" class="suggest-card" data-chip="@linear list open issues">
+              <button type="button" class="suggest-card" data-chip="@github open fix for top issue">
                 <div class="si">${iconSvg("ship")}</div>
-                <strong>Open issues</strong>
-                <p>List Linear issues that are still open.</p>
+                <strong>Fix top issue</strong>
+                <p>Open a never-merge PR on the Fly Sprite for the top Linear issue.</p>
               </button>
               <button type="button" class="suggest-card" data-chip="@stripe show MRR">
                 <div class="si">${iconSvg("pulse")}</div>
@@ -4407,10 +4708,18 @@
               ).join("")}
             </div>`;
 
-          const demoChips = `<div class="demo-chips">
+          const connectorDots = `<div class="connector-dots" aria-label="Connectors">
+              ${CONNECTOR_CARDS.map(
+                (c) => `<button type="button" class="connector-dot" data-chip="${escapeAttr(c.ask)}" title="${escapeAttr(c.name)} · ${escapeAttr(c.blurb)}" aria-label="${escapeAttr(c.name)}">
+                  <img src="${escapeAttr(c.logo)}" alt="" />
+                </button>`,
+              ).join("")}
+            </div>`;
+
+          const activeSuggestions = `<div class="demo-chips" aria-label="Suggestions">
               ${DEMO_QUESTIONS.map(
                 (q) =>
-                  `<button type="button" class="demo-chip" data-chip="${escapeAttr(q)}">${escapeHtml(q)}</button>`,
+                  `<button type="button" class="demo-chip" data-chip="${escapeAttr(q.prompt)}">${escapeHtml(q.label)}</button>`,
               ).join("")}
             </div>`;
 
@@ -4418,7 +4727,7 @@
             ? `<div class="empty-state">
                 <div class="empty-logo"><img src="/logos/cofounder-mark.svg" alt="" /></div>
                 <h2>Ask Cofounder anything</h2>
-                <p class="sub">Your company in one thread — revenue, issues, leads and what needs you today.</p>
+                <p class="sub">Your company in one thread — revenue, issues, leads, and what needs you today.</p>
                 ${suggest}
                 ${connectorCards}
               </div>`
@@ -4435,6 +4744,7 @@
             <div class="feed" id="feed">${feedHtml}</div>
             <div class="composer-wrap">
               <div class="composer-inner">
+                ${empty ? "" : activeSuggestions}
                 <div class="composer">
                   <div class="mention-menu" id="mention-menu"></div>
                   <textarea id="composer-input" placeholder="Ask AI anything — or @ a connector" rows="1"></textarea>
@@ -4445,9 +4755,9 @@
                           <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
                         </summary>
                         <div class="plus-pop">
-                          <button type="button" id="btn-tick">
+                          <button type="button" id="btn-tick" title="Pulls metrics, Linear, and briefing drafts from your Sprite">
                             <svg viewBox="0 0 24 24"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></svg>
-                            Run daily tick
+                            Refresh company data
                           </button>
                           <button type="button" data-insert="@cofounder deeper research on company status">
                             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -4485,8 +4795,7 @@
                     </div>
                   </div>
                 </div>
-                ${empty ? "" : demoChips}
-                ${empty ? "" : connectorCards}
+                ${empty ? "" : connectorDots}
                 <p class="status-line" id="run-status"></p>
               </div>
             </div>
@@ -4522,18 +4831,22 @@
           const labels = { table: "Results", metrics: "Snapshot", checklist: "Checklist", card: "Note", sheet: "Draft" };
           const badge = labels[kind] || String(kind).replace(/[_-]+/g, " ");
           let inner = "";
-          if (a.rows?.length) {
-            if (a.kind === "table" || a.rows.some((r) => r.href || r.hint)) {
+              if (a.rows?.length) {
+            if (a.kind === "table" || a.rows.some((r) => r.href || r.hint || r.actionLabel)) {
               inner += `<div class="artifact-table">${a.rows
                 .map((r) => {
-                  const inner = `<span class="id">${escapeHtml(r.label)}</span>
+                  const main = `<span class="id">${escapeHtml(r.label)}</span>
                     <div class="tr-main">
                       <strong>${escapeHtml(String(r.value))}</strong>
                       ${r.hint ? `<em>${escapeHtml(r.hint)}</em>` : ""}
                     </div>`;
-                  return r.href
-                    ? `<a class="tr" href="${escapeAttr(r.href)}" target="_blank" rel="noreferrer">${inner}</a>`
-                    : `<div class="tr">${inner}</div>`;
+                  const fixBtn = r.actionLabel
+                    ? `<span class="tr-actions"><button type="button" class="ghost primary" data-prompt="${escapeAttr(r.actionPrompt || r.actionLabel)}">${escapeHtml(r.actionLabel)}</button></span>`
+                    : "";
+                  if (r.href && !r.actionLabel) {
+                    return `<a class="tr" href="${escapeAttr(r.href)}" target="_blank" rel="noreferrer">${main}</a>`;
+                  }
+                  return `<div class="tr">${main}${fixBtn}</div>`;
                 })
                 .join("")}</div>`;
             } else {
@@ -4621,7 +4934,7 @@
 
           return `<div class="settings">
             <div class="card">
-              <p class="card-kicker">Built on Fly.io Sprites · tick</p>
+              <p class="card-kicker">Hacksgiving · Fly.io Sprites · tick</p>
               <h2>${escapeHtml(c?.sprite || "cofounder")}</h2>
               <div class="body">${
                 c
@@ -4647,7 +4960,7 @@
               </div>
               <div class="row-actions">
                 <button class="ghost primary" type="button" data-rescan>Rescan connectors</button>
-                <button class="ghost" type="button" id="btn-settings-tick">Run tick</button>
+                <button class="ghost" type="button" id="btn-settings-tick" title="Pull metrics, issues, and briefing drafts">Refresh company data</button>
               </div>
             </div>
 
@@ -4783,6 +5096,12 @@
           root.querySelector("#kb-search")?.addEventListener("input", (e) => {
             kbQuery = e.target.value || "";
             renderView();
+          });
+          root.querySelectorAll("[data-kb-mode]").forEach((btn) => {
+            btn.onclick = () => {
+              kbMode = btn.getAttribute("data-kb-mode") || "guides";
+              renderView();
+            };
           });
           root.querySelectorAll("[data-kb-cat]").forEach((btn) => {
             btn.onclick = () => {
@@ -5343,11 +5662,11 @@
         function finishOnboarding(opts = {}) {
           if (!onboardDraft.llamaKey) persistDemoKey(DEMO_LLAMA_KEY);
           else persistDemoKey(onboardDraft.llamaKey);
-          if (!onboardDraft.prompt) onboardDraft.prompt = DEMO_QUESTIONS[0];
+          if (!onboardDraft.prompt) onboardDraft.prompt = DEFAULT_DEMO_PROMPT;
           onboardDraft.done = true;
           saveOnboarding(onboardDraft);
           hideOnboarding();
-          const prefill = opts.prefill || onboardDraft.prompt || DEMO_QUESTIONS[0];
+          const prefill = opts.prefill || onboardDraft.prompt || DEFAULT_DEMO_PROMPT;
           setView("chat", { prefill, fromOnboard: true });
         }
 
@@ -5567,7 +5886,7 @@
             { label: "Stripe MRR", prompt: "@stripe show MRR" },
             { label: "LinkedIn leads", prompt: "show leads" },
           ];
-          const activePrompt = onboardDraft.prompt || DEMO_QUESTIONS[0];
+          const activePrompt = onboardDraft.prompt || DEFAULT_DEMO_PROMPT;
           card.innerHTML = onboardChrome(
             4,
             `
@@ -5592,14 +5911,14 @@
           );
           card.querySelectorAll("[data-prompt]").forEach((btn) => {
             btn.onclick = () => {
-              onboardDraft.prompt = btn.getAttribute("data-prompt") || DEMO_QUESTIONS[0];
+              onboardDraft.prompt = btn.getAttribute("data-prompt") || DEFAULT_DEMO_PROMPT;
               saveOnboarding(onboardDraft);
               renderOnboarding();
             };
           });
           bindOnboardNav(card, {
             backTo: 3,
-            skip: () => finishOnboarding({ prefill: DEMO_QUESTIONS[0] }),
+            skip: () => finishOnboarding({ prefill: DEFAULT_DEMO_PROMPT }),
             enter: () => finishOnboarding(),
           });
         }
@@ -5611,7 +5930,7 @@
               done: false,
               llamaKey: DEMO_LLAMA_KEY,
               useCase: "",
-              prompt: DEMO_QUESTIONS[0],
+              prompt: DEFAULT_DEMO_PROMPT,
               connectors: {},
             };
             saveOnboarding(onboardDraft);
@@ -5632,7 +5951,7 @@
           if (!wantDemo) return opts;
           const s = activeSession();
           if (s?.messages?.length) return opts;
-          return { ...opts, prefill: opts.prefill || DEMO_QUESTIONS[0] };
+          return { ...opts, prefill: opts.prefill || DEFAULT_DEMO_PROMPT };
         }
 
         renderUser();
@@ -5650,7 +5969,7 @@
         } else {
           const params = new URLSearchParams(location.search);
           const opts = maybePrefillDemo({
-            prefill: params.get("demo") === "1" ? DEMO_QUESTIONS[0] : undefined,
+            prefill: params.get("demo") === "1" ? DEFAULT_DEMO_PROMPT : undefined,
           });
           setView("chat", opts);
         }
