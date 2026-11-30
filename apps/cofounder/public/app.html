@@ -1245,73 +1245,158 @@
         font-weight: 600;
       }
       [data-theme="dark"] .bubble .mention { color: var(--brand-2); }
-      .artifacts { display: grid; gap: 10px; margin-top: 10px; }
+      .artifacts { display: grid; gap: 12px; margin-top: 12px; }
       .artifact {
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 12px 14px;
+        border-radius: 18px;
+        padding: 16px 16px 14px;
+        overflow: hidden;
       }
-      .artifact-kicker {
+      [data-theme="light"] .artifact {
+        background: #f7f7f8;
+        border-color: rgba(15, 23, 42, 0.06);
+      }
+      .artifact-head { margin-bottom: 14px; }
+      .artifact-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
         font-size: 10.5px;
         font-weight: 700;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.05em;
         text-transform: uppercase;
-        color: var(--muted);
-        margin-bottom: 4px;
+        color: var(--brand);
+        background: var(--brand-soft);
+        border-radius: var(--radius-pill);
+        padding: 4px 10px;
+        margin-bottom: 8px;
       }
-      .artifact h4 { margin: 0 0 6px; font-size: 14px; font-weight: 650; }
-      .artifact p { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+      [data-theme="dark"] .artifact-badge { color: var(--brand-2); }
+      .artifact h4 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.35;
+      }
+      .artifact .artifact-sub {
+        margin: 6px 0 0;
+        font-size: 12.5px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
       .artifact-metrics {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 8px;
       }
+      @media (max-width: 560px) {
+        .artifact-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
       .metric-card {
-        background: var(--surface-2);
-        border-radius: 8px;
-        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: 74px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px;
+      }
+      [data-theme="light"] .metric-card {
+        background: #ffffff;
+        border-color: rgba(15, 23, 42, 0.06);
       }
       .metric-card span {
         display: block;
         font-size: 11px;
+        font-weight: 600;
         color: var(--muted);
-        margin-bottom: 4px;
+        letter-spacing: 0.02em;
       }
-      .metric-card strong { font-size: 15px; }
-      .metric-card strong.ok { color: var(--ok); }
-      .metric-card strong.warn { color: var(--warn); }
-      .metric-card strong.bad { color: var(--danger); }
+      .metric-card strong {
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+      .metric-card.ok {
+        background: rgba(34, 197, 94, 0.08);
+        border-color: rgba(34, 197, 94, 0.18);
+      }
+      .metric-card.ok strong { color: var(--ok); }
+      .metric-card.warn {
+        background: rgba(245, 158, 11, 0.08);
+        border-color: rgba(245, 158, 11, 0.18);
+      }
+      .metric-card.warn strong { color: var(--warn); }
+      .metric-card.bad {
+        background: rgba(239, 68, 68, 0.08);
+        border-color: rgba(239, 68, 68, 0.2);
+      }
+      .metric-card.bad strong { color: var(--danger); }
+      [data-theme="light"] .metric-card.ok { background: rgba(34, 197, 94, 0.1); }
+      [data-theme="light"] .metric-card.warn { background: rgba(245, 158, 11, 0.1); }
+      [data-theme="light"] .metric-card.bad { background: rgba(239, 68, 68, 0.1); }
       .artifact-sheet {
         margin: 0;
         white-space: pre-wrap;
         font-size: 12.5px;
         line-height: 1.5;
-        background: var(--surface-2);
-        padding: 10px;
-        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--line);
+        padding: 12px;
+        border-radius: 14px;
         overflow: auto;
       }
-      .artifact-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+      [data-theme="light"] .artifact-sheet { background: #ffffff; }
+      .artifact-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
       .artifact-checks li {
         display: flex;
-        gap: 8px;
+        gap: 10px;
         align-items: flex-start;
         font-size: 13px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--line);
       }
+      [data-theme="light"] .artifact-checks li { background: #ffffff; }
       .artifact-checks i {
-        width: 14px;
-        height: 14px;
-        border-radius: 4px;
+        width: 16px;
+        height: 16px;
+        border-radius: 5px;
         border: 1.5px solid var(--line-strong);
         flex-shrink: 0;
-        margin-top: 2px;
+        margin-top: 1px;
       }
       .artifact-checks li.done i {
         background: var(--ok);
         border-color: var(--ok);
       }
-      .artifact-foot { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      .artifact-foot {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+      .artifact-foot .ghost {
+        height: 34px;
+        padding: 0 14px;
+        border-radius: var(--radius-pill);
+        background: transparent;
+        font-weight: 600;
+      }
+      .artifact-foot .ghost.primary {
+        background: var(--brand-soft);
+        color: var(--brand);
+        border-color: transparent;
+      }
+      [data-theme="dark"] .artifact-foot .ghost.primary { color: var(--brand-2); }
 
       .composer-wrap {
         flex-shrink: 0;
@@ -3540,13 +3625,14 @@
         function artifactHtml(a) {
           if (!a) return "";
           const kind = a.kind || "card";
+          const badge = String(kind).replace(/[_-]+/g, " ");
           let inner = "";
           if (a.rows?.length) {
             inner += `<div class="artifact-metrics">${a.rows
-              .map(
-                (r) =>
-                  `<div class="metric-card"><span>${escapeHtml(r.label)}</span><strong class="${toneClass(r.tone)}">${escapeHtml(String(r.value))}</strong></div>`,
-              )
+              .map((r) => {
+                const tone = toneClass(r.tone);
+                return `<div class="metric-card ${tone}"><span>${escapeHtml(r.label)}</span><strong>${escapeHtml(String(r.value))}</strong></div>`;
+              })
               .join("")}</div>`;
           }
           if (a.body) inner += `<pre class="artifact-sheet">${escapeHtml(a.body)}</pre>`;
@@ -3566,22 +3652,26 @@
               )
               .join("")}</ul>`;
           }
-          let foot = "";
+          const actions = [];
           if (a.actions?.length) {
-            foot = `<div class="artifact-foot">${a.actions
-              .map(
-                (act) =>
-                  `<button type="button" class="ghost ${act.primary ? "primary" : ""}" data-prompt="${escapeAttr(act.prompt || act.label)}">${escapeHtml(act.label)}</button>`,
-              )
-              .join("")}</div>`;
+            for (const act of a.actions) {
+              actions.push(
+                `<button type="button" class="ghost ${act.primary ? "primary" : ""}" data-prompt="${escapeAttr(act.prompt || act.label)}">${escapeHtml(act.label)}</button>`,
+              );
+            }
           }
           if (a.url) {
-            foot += `<div class="artifact-foot"><a class="ghost" href="${escapeAttr(a.url)}" target="_blank" rel="noreferrer">Open</a></div>`;
+            actions.push(
+              `<a class="ghost primary" href="${escapeAttr(a.url)}" target="_blank" rel="noreferrer">Open</a>`,
+            );
           }
+          const foot = actions.length ? `<div class="artifact-foot">${actions.join("")}</div>` : "";
           return `<div class="artifact">
-            <p class="artifact-kicker">${escapeHtml(kind)}</p>
-            <h4>${escapeHtml(a.title || "")}</h4>
-            ${a.subtitle ? `<p>${escapeHtml(a.subtitle)}</p>` : ""}
+            <div class="artifact-head">
+              <span class="artifact-badge">${escapeHtml(badge)}</span>
+              ${a.title ? `<h4>${escapeHtml(a.title)}</h4>` : ""}
+              ${a.subtitle ? `<p class="artifact-sub">${escapeHtml(a.subtitle)}</p>` : ""}
+            </div>
             ${inner}${foot}
           </div>`;
         }
