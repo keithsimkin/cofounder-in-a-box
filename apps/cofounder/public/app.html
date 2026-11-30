@@ -211,9 +211,9 @@
       .nav-tools {
         display: grid;
         gap: 1px;
-        margin: 0 0 10px;
+        margin: 0 0 4px;
       }
-      .nav-tools button {
+      .nav-tools .pinned-row {
         display: flex;
         align-items: center;
         gap: 10px;
@@ -224,8 +224,14 @@
         font-weight: 500;
         font-size: 13px;
         text-align: left;
+        position: relative;
       }
-      .nav-tools button:hover { background: var(--surface-2); color: var(--fg); }
+      .nav-tools .pinned-row:hover { background: var(--surface-2); color: var(--fg); }
+      .nav-tools .pinned-row.active {
+        background: var(--brand-soft);
+        color: var(--brand);
+      }
+      [data-theme="dark"] .nav-tools .pinned-row.active { color: var(--brand-2); }
       .nav-tools .tool-ico {
         width: 22px;
         height: 22px;
@@ -238,11 +244,6 @@
         flex-shrink: 0;
       }
       .nav-tools .tool-ico img { width: 14px; height: 14px; object-fit: contain; }
-      .nav-tools .tool-ico span {
-        font-size: 8px;
-        font-weight: 800;
-        letter-spacing: 0.02em;
-      }
       .nav-tools .tool-meta { min-width: 0; flex: 1; }
       .nav-tools .tool-meta strong {
         display: block;
@@ -259,6 +260,103 @@
         overflow: hidden;
         text-overflow: ellipsis;
       }
+      .nav-tools .unpin-btn {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        display: none;
+        place-items: center;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1;
+        flex-shrink: 0;
+      }
+      .nav-tools .pinned-row:hover .unpin-btn { display: grid; }
+      .nav-tools .unpin-btn:hover { background: var(--surface); color: var(--danger); }
+
+      .pin-wrap {
+        position: relative;
+        margin: 0 0 10px;
+        padding: 0 4px;
+      }
+      .btn-pin-tool {
+        width: 100%;
+        padding: 7px 10px;
+        border-radius: 10px;
+        border: 1px dashed var(--line-strong);
+        color: var(--muted);
+        font-size: 12.5px;
+        font-weight: 550;
+        text-align: left;
+      }
+      .btn-pin-tool:hover {
+        color: var(--brand);
+        border-color: var(--brand-2);
+        background: var(--brand-soft);
+      }
+      [data-theme="dark"] .btn-pin-tool:hover { color: var(--brand-2); }
+      .pin-popover {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(100% + 6px);
+        z-index: 60;
+        background: var(--panel);
+        border: 1px solid var(--line-strong);
+        border-radius: 12px;
+        padding: 8px;
+        max-height: 280px;
+        overflow: auto;
+        scrollbar-width: thin;
+      }
+      .pin-popover[hidden] { display: none; }
+      .pin-popover .pin-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 8px;
+        border-radius: 8px;
+      }
+      .pin-popover .pin-item:hover { background: var(--surface-2); }
+      .pin-popover .pin-item .tool-ico {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .pin-popover .pin-item .tool-ico img { width: 14px; height: 14px; object-fit: contain; }
+      .pin-popover .pin-item .tool-meta { flex: 1; min-width: 0; }
+      .pin-popover .pin-item .tool-meta strong {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .pin-popover .pin-item .tool-meta em {
+        display: block;
+        font-style: normal;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .pin-popover .pin-action {
+        flex-shrink: 0;
+        height: 26px;
+        padding: 0 10px;
+        border-radius: 7px;
+        border: 1px solid var(--line-strong);
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--fg);
+        background: var(--surface-2);
+      }
+      .pin-popover .pin-action:hover { border-color: var(--brand-2); color: var(--brand); }
+      .pin-popover .pin-action.unpin { color: var(--muted); }
+      .pin-popover .pin-action.unpin:hover { color: var(--danger); border-color: var(--danger); }
 
       .history-wrap {
         flex: 1;
@@ -658,6 +756,202 @@
         text-overflow: ellipsis;
       }
       .actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+
+      /* —— Tool views —— */
+      .tool-view {
+        width: min(960px, 100%);
+        margin: 0 auto;
+        padding: 28px 24px 56px;
+      }
+      .tool-view .tv-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .tool-view .tv-head h1 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        flex: 1;
+      }
+      .tool-view .tv-sub {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 4px 0 0;
+      }
+      .tool-panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        padding: 18px;
+        margin-bottom: 14px;
+      }
+      .tool-panel h2 {
+        margin: 0 0 4px;
+        font-size: 14.5px;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+      }
+      .tool-panel .card-sub {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+
+      .cal-nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .cal-nav strong {
+        flex: 1;
+        font-size: 16px;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+      }
+      .cal-nav .cal-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: 1px solid var(--line-strong);
+        background: var(--surface-2);
+        display: grid;
+        place-items: center;
+        color: var(--fg);
+        font-size: 16px;
+      }
+      .cal-nav .cal-btn:hover { border-color: var(--brand-2); color: var(--brand); }
+      .cal-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+      }
+      .cal-dow {
+        text-align: center;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding: 6px 0;
+      }
+      .cal-day {
+        aspect-ratio: 1;
+        min-height: 44px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        background: var(--surface-2);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        font-size: 13px;
+        font-weight: 550;
+        color: var(--fg);
+        position: relative;
+      }
+      .cal-day.muted { opacity: 0.35; pointer-events: none; }
+      .cal-day:not(.muted):hover { border-color: var(--brand-2); }
+      .cal-day.selected {
+        border-color: var(--brand);
+        background: var(--brand-soft);
+        color: var(--brand);
+      }
+      [data-theme="dark"] .cal-day.selected { color: var(--brand-2); }
+      .cal-day .dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--brand);
+      }
+      [data-theme="dark"] .cal-day .dot { background: var(--brand-2); }
+      .cal-day.today:not(.selected) { font-weight: 700; }
+      .cal-layout {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 14px;
+      }
+      @media (max-width: 820px) {
+        .cal-layout { grid-template-columns: 1fr; }
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        height: 22px;
+        padding: 0 8px;
+        border-radius: var(--radius-pill);
+        font-size: 11px;
+        font-weight: 650;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+      .status-pill.hot { background: rgba(239, 68, 68, 0.12); color: var(--danger); }
+      .status-pill.open { background: rgba(59, 130, 246, 0.12); color: var(--accent); }
+      .status-pill.new { background: rgba(34, 197, 94, 0.12); color: var(--ok); }
+      .status-pill.issue { background: var(--brand-soft); color: var(--brand); }
+      [data-theme="dark"] .status-pill.issue { color: var(--brand-2); }
+      .status-pill.pr { background: rgba(34, 197, 94, 0.12); color: var(--ok); }
+      .status-pill.warn { background: rgba(245, 158, 11, 0.14); color: var(--warn); }
+
+      .lead-list, .tv-list { display: grid; gap: 8px; }
+      .lead-row, .tv-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px;
+        background: var(--surface-2);
+        border-radius: 10px;
+      }
+      .lead-row .lead-score {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: var(--brand-soft);
+        color: var(--brand);
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      [data-theme="dark"] .lead-row .lead-score { color: var(--brand-2); }
+      .lead-row .meta-line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        margin-top: 4px;
+      }
+      .lead-row .meta-line span {
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+      .tv-metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .tv-metrics div {
+        background: var(--surface-2);
+        border-radius: 10px;
+        padding: 12px;
+      }
+      .tv-metrics em {
+        display: block;
+        font-style: normal;
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .tv-metrics strong { font-size: 18px; letter-spacing: -0.02em; }
 
       /* —— Knowledge —— */
       .knowledge {
@@ -1740,41 +2034,12 @@
           </button>
         </nav>
 
-        <div class="nav-section-label">Tools</div>
-        <nav class="nav-tools" id="nav-tools">
-          <button type="button" data-tool="linear" data-ask="@linear list open issues">
-            <span class="tool-ico"><img src="/logos/linear.png" alt="" /></span>
-            <span class="tool-meta"><strong>Linear</strong><em>Issues · board</em></span>
-          </button>
-          <button type="button" data-tool="posthog" data-ask="@posthog show exceptions and funnel">
-            <span class="tool-ico"><img src="/logos/posthog.png" alt="" /></span>
-            <span class="tool-meta"><strong>PostHog</strong><em>Product health</em></span>
-          </button>
-          <button type="button" data-tool="github" data-ask="@github list open PRs">
-            <span class="tool-ico"><img src="/logos/github.png" alt="" /></span>
-            <span class="tool-meta"><strong>GitHub</strong><em>PRs · never merges</em></span>
-          </button>
-          <button type="button" data-tool="stripe" data-ask="@stripe show MRR">
-            <span class="tool-ico"><img src="/logos/stripe.png" alt="" /></span>
-            <span class="tool-meta"><strong>Stripe</strong><em>MRR · revenue</em></span>
-          </button>
-          <button type="button" data-tool="tiktok" data-ask="@tiktok show trends and angles">
-            <span class="tool-ico"><img src="/logos/tiktok.svg" alt="" /></span>
-            <span class="tool-meta"><strong>TikTok</strong><em>Ads · content</em></span>
-          </button>
-          <button type="button" data-tool="calendar" data-ask="@calendar what's next">
-            <span class="tool-ico"><img src="/logos/calendar.svg" alt="" /></span>
-            <span class="tool-meta"><strong>Calendar</strong><em>Meetings</em></span>
-          </button>
-          <button type="button" data-tool="linkedin" data-ask="@linkedin show leads">
-            <span class="tool-ico"><img src="/logos/linkedin.svg" alt="" /></span>
-            <span class="tool-meta"><strong>LinkedIn</strong><em>Leads · Apify</em></span>
-          </button>
-          <button type="button" data-tool="slack" data-ask="@slack status">
-            <span class="tool-ico"><img src="/logos/slack.svg" alt="" /></span>
-            <span class="tool-meta"><strong>Slack</strong><em>Briefings</em></span>
-          </button>
-        </nav>
+        <div class="nav-section-label">Pinned</div>
+        <nav class="nav-tools" id="nav-tools"></nav>
+        <div class="pin-wrap" id="pin-wrap">
+          <button type="button" class="btn-pin-tool" id="btn-pin-tool">+ Pin a tool</button>
+          <div class="pin-popover" id="pin-popover" hidden></div>
+        </div>
 
         <div class="history-wrap" id="history"></div>
 
@@ -1853,6 +2118,7 @@
         const TICK_KEY = "cofounder-tick-secret";
         const ONBOARD_KEY = "cofounder-onboarding-v1";
         const LLAMA_KEY = "cofounder-llama-key";
+        const PINNED_KEY = "cofounder-pinned-tools";
 
         const DEMO_QUESTIONS = [
           "status",
@@ -1928,6 +2194,26 @@
             topHook: "MRR update: still climbing. Here’s what moved this week.",
           },
         };
+
+        const TOOL_CATALOG = [
+          { id: "calendar", name: "Calendar", subtitle: "Meetings", logo: "/logos/calendar.svg", view: "calendar" },
+          { id: "linkedin", name: "LinkedIn leads", subtitle: "Outreach CRM", logo: "/logos/linkedin.svg", view: "leads" },
+          { id: "linear", name: "Linear", subtitle: "Issues", logo: "/logos/linear.png", view: "issues" },
+          { id: "stripe", name: "Stripe", subtitle: "Revenue", logo: "/logos/stripe.png", view: "revenue" },
+          { id: "posthog", name: "PostHog", subtitle: "Product", logo: "/logos/posthog.png", view: "product" },
+          { id: "github", name: "GitHub", subtitle: "PRs", logo: "/logos/github.png", view: "prs" },
+          { id: "tiktok", name: "TikTok", subtitle: "Growth", logo: "/logos/tiktok.svg", view: "growth" },
+          { id: "slack", name: "Slack", subtitle: "Briefings", logo: "/logos/slack.svg", ask: "@slack status" },
+        ];
+
+        const DEMO_LEADS = [
+          { name: "Maya Chen", company: "Acme Design", email: "maya@acme.co", status: "hot", source: "LinkedIn", score: 92 },
+          { name: "Jordan Blake", company: "Northwind Labs", email: "jordan@northwind.io", status: "open", source: "Website", score: 78 },
+          { name: "Sam Okonkwo", company: "Parcel AI", email: "sam@parcel.ai", status: "new", source: "X", score: 71 },
+          { name: "Riley Park", company: "Stackform", email: "riley@stackform.com", status: "open", source: "LinkedIn", score: 65 },
+          { name: "Alex Rivera", company: "Orbit Ops", email: "alex@orbitops.dev", status: "hot", source: "LinkedIn", score: 88 },
+          { name: "Casey Nguyen", company: "Brightpath", email: "casey@brightpath.co", status: "new", source: "Website", score: 58 },
+        ];
 
         const KB_ARTICLES = [
           {
@@ -2093,9 +2379,113 @@
         let kbCat = "All";
         let kbQuery = "";
         let kbActive = KB_ARTICLES[0]?.id || null;
+        let calMonth = new Date();
+        calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth(), 1);
+        let calSelected = null;
+        let pinPopoverOpen = false;
 
         const tickInput = document.getElementById("tick-secret");
         tickInput.value = localStorage.getItem(TICK_KEY) || "dev-tick-secret";
+
+        function toolById(id) {
+          return TOOL_CATALOG.find((t) => t.id === id) || null;
+        }
+        function loadPinned() {
+          try {
+            const raw = JSON.parse(localStorage.getItem(PINNED_KEY) || "null");
+            if (Array.isArray(raw) && raw.every((x) => typeof x === "string")) {
+              return raw.filter((id) => toolById(id));
+            }
+          } catch (_) {}
+          return ["calendar", "linkedin"];
+        }
+        function savePinned(ids) {
+          localStorage.setItem(PINNED_KEY, JSON.stringify(ids));
+        }
+        function togglePin(id) {
+          if (!toolById(id)) return;
+          const pinned = loadPinned();
+          const next = pinned.includes(id) ? pinned.filter((x) => x !== id) : [...pinned, id];
+          savePinned(next);
+          renderPinnedTools();
+          if (pinPopoverOpen) renderPinPopover();
+        }
+        function openTool(id) {
+          const tool = toolById(id);
+          if (!tool) return;
+          closePinPopover();
+          closeNav();
+          if (tool.view) {
+            setView(tool.view);
+            return;
+          }
+          if (tool.ask) askInChat(tool.ask);
+        }
+        function renderPinnedTools() {
+          const root = document.getElementById("nav-tools");
+          if (!root) return;
+          const pinned = loadPinned();
+          if (!pinned.length) {
+            root.innerHTML = `<div class="hist-empty" style="padding:6px 10px">No pins yet</div>`;
+            return;
+          }
+          root.innerHTML = pinned
+            .map((id) => {
+              const t = toolById(id);
+              if (!t) return "";
+              const active = t.view && t.view === view ? "active" : "";
+              return `<button type="button" class="pinned-row ${active}" data-open-tool="${escapeAttr(t.id)}">
+                <span class="tool-ico"><img src="${escapeAttr(t.logo)}" alt="" /></span>
+                <span class="tool-meta"><strong>${escapeHtml(t.name)}</strong><em>${escapeHtml(t.subtitle)}</em></span>
+                <span class="unpin-btn" data-unpin="${escapeAttr(t.id)}" title="Unpin" aria-label="Unpin">×</span>
+              </button>`;
+            })
+            .join("");
+          root.querySelectorAll("[data-open-tool]").forEach((btn) => {
+            btn.onclick = (e) => {
+              if (e.target.closest("[data-unpin]")) return;
+              openTool(btn.getAttribute("data-open-tool"));
+            };
+          });
+          root.querySelectorAll("[data-unpin]").forEach((btn) => {
+            btn.onclick = (e) => {
+              e.stopPropagation();
+              togglePin(btn.getAttribute("data-unpin"));
+            };
+          });
+        }
+        function renderPinPopover() {
+          const pop = document.getElementById("pin-popover");
+          if (!pop) return;
+          const pinned = new Set(loadPinned());
+          pop.innerHTML = TOOL_CATALOG.map((t) => {
+            const isPinned = pinned.has(t.id);
+            return `<div class="pin-item">
+              <span class="tool-ico"><img src="${escapeAttr(t.logo)}" alt="" /></span>
+              <span class="tool-meta"><strong>${escapeHtml(t.name)}</strong><em>${escapeHtml(t.subtitle)}</em></span>
+              <button type="button" class="pin-action ${isPinned ? "unpin" : ""}" data-toggle-pin="${escapeAttr(t.id)}">${isPinned ? "Unpin" : "Pin"}</button>
+            </div>`;
+          }).join("");
+          pop.querySelectorAll("[data-toggle-pin]").forEach((btn) => {
+            btn.onclick = () => togglePin(btn.getAttribute("data-toggle-pin"));
+          });
+        }
+        function closePinPopover() {
+          pinPopoverOpen = false;
+          const pop = document.getElementById("pin-popover");
+          if (pop) pop.hidden = true;
+        }
+        function togglePinPopover() {
+          pinPopoverOpen = !pinPopoverOpen;
+          const pop = document.getElementById("pin-popover");
+          if (!pop) return;
+          if (pinPopoverOpen) {
+            renderPinPopover();
+            pop.hidden = false;
+          } else {
+            pop.hidden = true;
+          }
+        }
 
         function escapeHtml(s) {
           return String(s ?? "")
@@ -2473,12 +2863,20 @@
             templates: ["Templates", "Start from a prompt"],
             chat: ["Cofounder Core", "v1"],
             settings: ["Settings", "Connectors · Neon · tick"],
+            calendar: ["Calendar", "Meetings & prep"],
+            leads: ["LinkedIn leads", "Outreach CRM"],
+            issues: ["Linear", "Open issues"],
+            revenue: ["Stripe", "Revenue snapshot"],
+            product: ["PostHog", "Product health"],
+            prs: ["GitHub", "Open PRs · never merges"],
+            growth: ["TikTok", "Growth & ads"],
           };
           const [t, sub] = titles[view] || titles.chat;
           document.getElementById("view-title").textContent = t;
           document.getElementById("view-sub").textContent = sub;
           renderView(opts);
           renderHistory();
+          renderPinnedTools();
         }
 
         function renderView(opts = {}) {
@@ -2487,8 +2885,339 @@
           else if (view === "knowledge") root.innerHTML = renderKnowledge();
           else if (view === "templates") root.innerHTML = renderTemplates();
           else if (view === "settings") root.innerHTML = renderSettings();
+          else if (view === "calendar") root.innerHTML = renderCalendar();
+          else if (view === "leads") root.innerHTML = renderLeads();
+          else if (view === "issues") root.innerHTML = renderIssues();
+          else if (view === "revenue") root.innerHTML = renderRevenue();
+          else if (view === "product") root.innerHTML = renderProduct();
+          else if (view === "prs") root.innerHTML = renderPrs();
+          else if (view === "growth") root.innerHTML = renderGrowth();
           else root.innerHTML = renderChat();
           bindView(root, opts);
+        }
+
+        function sameDay(a, b) {
+          return (
+            a.getFullYear() === b.getFullYear() &&
+            a.getMonth() === b.getMonth() &&
+            a.getDate() === b.getDate()
+          );
+        }
+        function dayKey(d) {
+          return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+        }
+        function calendarEvents() {
+          return (state?.calendar || []).filter((e) => e.status !== "canceled");
+        }
+        function eventsOnDay(day) {
+          return calendarEvents().filter((e) => sameDay(new Date(e.start), day));
+        }
+
+        function renderCalendar() {
+          const events = calendarEvents();
+          const year = calMonth.getFullYear();
+          const month = calMonth.getMonth();
+          const monthLabel = calMonth.toLocaleDateString([], { month: "long", year: "numeric" });
+          const firstDow = new Date(year, month, 1).getDay();
+          const daysInMonth = new Date(year, month + 1, 0).getDate();
+          const today = new Date();
+          if (!calSelected) calSelected = dayKey(today);
+
+          const dows = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+            .map((d) => `<div class="cal-dow">${d}</div>`)
+            .join("");
+          const cells = [];
+          for (let i = 0; i < firstDow; i++) cells.push(`<div class="cal-day muted"></div>`);
+          for (let day = 1; day <= daysInMonth; day++) {
+            const d = new Date(year, month, day);
+            const key = dayKey(d);
+            const has = eventsOnDay(d).length > 0;
+            const cls = [
+              "cal-day",
+              sameDay(d, today) ? "today" : "",
+              calSelected === key ? "selected" : "",
+            ]
+              .filter(Boolean)
+              .join(" ");
+            cells.push(
+              `<button type="button" class="${cls}" data-cal-day="${escapeAttr(key)}">${day}${has ? '<span class="dot"></span>' : ""}</button>`,
+            );
+          }
+
+          const selectedDate = (() => {
+            const parts = (calSelected || "").split("-").map(Number);
+            if (parts.length === 3) return new Date(parts[0], parts[1], parts[2]);
+            return today;
+          })();
+          const dayEvents = eventsOnDay(selectedDate);
+          const detail = dayEvents.length
+            ? `<div class="meeting-list">${dayEvents
+                .map((meeting) => {
+                  const d = new Date(meeting.start);
+                  return `<div class="meeting-row">
+                    <div class="when">
+                      <em>${escapeHtml(d.toLocaleDateString([], { month: "short" }).toUpperCase())}</em>
+                      <strong>${d.getDate()}</strong>
+                    </div>
+                    <div class="row-txt">
+                      <strong>${escapeHtml(meeting.title)}</strong>
+                      <p>${escapeHtml(d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }))}${meeting.where ? " · " + escapeHtml(meeting.where) : ""}</p>
+                    </div>
+                    <div class="actions">
+                      <button class="ghost" type="button" data-ask="@calendar prep ${escapeAttr(meeting.title)}">Ask in chat</button>
+                    </div>
+                  </div>`;
+                })
+                .join("")}</div>`
+            : `<div class="empty">No meetings on this day</div>`;
+
+          const upcoming = upcomingMeetings(6);
+          const upcomingHtml = upcoming.length
+            ? `<div class="meeting-list">${upcoming
+                .map((meeting) => {
+                  const d = new Date(meeting.start);
+                  return `<div class="meeting-row">
+                    <div class="when">
+                      <em>${escapeHtml(d.toLocaleDateString([], { month: "short" }).toUpperCase())}</em>
+                      <strong>${d.getDate()}</strong>
+                    </div>
+                    <div class="row-txt">
+                      <strong>${escapeHtml(meeting.title)}</strong>
+                      <p>${escapeHtml(d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }))}${meeting.where ? " · " + escapeHtml(meeting.where) : ""}</p>
+                    </div>
+                    <div class="actions">
+                      <button class="ghost primary" type="button" data-ask="@calendar prep ${escapeAttr(meeting.title)}">Ask in chat</button>
+                    </div>
+                  </div>`;
+                })
+                .join("")}</div>`
+            : `<div class="empty">No upcoming meetings</div>`;
+
+          if (!events.length) {
+            return `<div class="tool-view">
+              <div class="tv-head"><div><h1>Calendar</h1><p class="tv-sub">Meetings from your Sprite calendar</p></div></div>
+              <div class="empty">No calendar data yet — connect Calendar or run a tick</div>
+              <div class="ask-row" style="margin-top:14px">
+                <button class="chip outline-brand" type="button" data-ask="@calendar what's next">Ask @calendar</button>
+              </div>
+            </div>`;
+          }
+
+          return `<div class="tool-view">
+            <div class="tv-head"><div><h1>Calendar</h1><p class="tv-sub">Month view · click a day for detail</p></div></div>
+            <div class="cal-layout">
+              <div class="tool-panel">
+                <div class="cal-nav">
+                  <button type="button" class="cal-btn" data-cal-nav="-1" aria-label="Previous month">‹</button>
+                  <strong>${escapeHtml(monthLabel)}</strong>
+                  <button type="button" class="cal-btn" data-cal-nav="1" aria-label="Next month">›</button>
+                </div>
+                <div class="cal-grid">${dows}${cells.join("")}</div>
+              </div>
+              <div class="tool-panel">
+                <h2>${escapeHtml(selectedDate.toLocaleDateString([], { weekday: "long", month: "short", day: "numeric" }))}</h2>
+                <p class="card-sub">${dayEvents.length} meeting${dayEvents.length === 1 ? "" : "s"}</p>
+                ${detail}
+              </div>
+            </div>
+            <div class="tool-panel">
+              <h2>Upcoming</h2>
+              <p class="card-sub">Prep from chat</p>
+              ${upcomingHtml}
+            </div>
+          </div>`;
+        }
+
+        function renderLeads() {
+          const rows = DEMO_LEADS.map((lead) => {
+            const ask = `@linkedin outreach to ${lead.name} at ${lead.company}`;
+            const draft = `@linkedin draft outreach to ${lead.name}`;
+            return `<div class="lead-row">
+              <div class="lead-score">${lead.score}</div>
+              <div class="row-txt">
+                <strong>${escapeHtml(lead.name)} · ${escapeHtml(lead.company)}</strong>
+                <div class="meta-line">
+                  <span class="status-pill ${escapeAttr(lead.status)}">${escapeHtml(lead.status)}</span>
+                  <span>${escapeHtml(lead.source)}</span>
+                  <span>${escapeHtml(lead.email)}</span>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="ghost" type="button" data-ask="${escapeAttr(ask)}">Ask</button>
+                <button class="ghost primary" type="button" data-ask="${escapeAttr(draft)}">Draft outreach</button>
+              </div>
+            </div>`;
+          }).join("");
+          return `<div class="tool-view">
+            <div class="tv-head">
+              <div><h1>LinkedIn leads</h1><p class="tv-sub">Demo CRM · Apify enrich</p></div>
+              <button class="chip outline-brand" type="button" data-ask="@linkedin show leads">Ask @linkedin</button>
+            </div>
+            <div class="tool-panel">
+              <h2>Pipeline</h2>
+              <p class="card-sub">${DEMO_LEADS.length} leads · score + status</p>
+              <div class="lead-list">${rows}</div>
+            </div>
+          </div>`;
+        }
+
+        function renderIssues() {
+          if (!state) {
+            return `<div class="tool-view"><div class="empty">Loading issues…</div></div>`;
+          }
+          const issues = openIssues();
+          const rows = issues.length
+            ? `<div class="tv-list">${issues
+                .map((i) => {
+                  const id = i.identifier || i.linearId || "issue";
+                  const st = i.stateName || i.state || "open";
+                  return `<div class="tv-row">
+                    <div class="tile" style="width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:700;flex-shrink:0;background:var(--brand-soft);color:var(--brand)">CF</div>
+                    <div class="row-txt">
+                      <strong>${escapeHtml(id)} · ${escapeHtml(i.title)}</strong>
+                      <div class="meta-line" style="margin-top:4px"><span class="status-pill issue">${escapeHtml(st)}</span></div>
+                    </div>
+                    <div class="actions">
+                      <button class="ghost primary" type="button" data-ask="@linear status on ${escapeAttr(id)}">Ask @linear</button>
+                    </div>
+                  </div>`;
+                })
+                .join("")}</div>`
+            : `<div class="empty">No open issues</div>`;
+          return `<div class="tool-view">
+            <div class="tv-head">
+              <div><h1>Linear</h1><p class="tv-sub">${issues.length} open issue${issues.length === 1 ? "" : "s"}</p></div>
+              <button class="chip outline-brand" type="button" data-ask="@linear list open issues">Ask @linear</button>
+            </div>
+            <div class="tool-panel">
+              <h2>Open issues</h2>
+              <p class="card-sub">CF-* from company state</p>
+              ${rows}
+            </div>
+          </div>`;
+        }
+
+        function renderRevenue() {
+          const m = state?.latestMetrics;
+          const prev = state?.previousMetrics;
+          return `<div class="tool-view">
+            <div class="tv-head">
+              <div><h1>Stripe</h1><p class="tv-sub">Revenue snapshot</p></div>
+              <button class="chip outline-brand" type="button" data-ask="@stripe show MRR">Ask @stripe</button>
+            </div>
+            <div class="tool-panel">
+              <h2>Metrics</h2>
+              <p class="card-sub">From latest company state</p>
+              <div class="tv-metrics">
+                <div><em>MRR</em><strong>${m ? money(m.mrr) : "—"}</strong>${m && prev ? deltaHtml(m.mrr, prev.mrr) : ""}</div>
+                <div><em>ARR</em><strong>${m ? money(m.arr) : "—"}</strong>${m && prev ? deltaHtml(m.arr, prev.arr) : ""}</div>
+                <div><em>Active</em><strong>${m ? num(m.subscribersActive) : "—"}</strong></div>
+                <div><em>Trialing</em><strong>${m ? num(m.subscribersTrialing) : "—"}</strong></div>
+                <div><em>Logo churn</em><strong>${m ? (m.churnLogo * 100).toFixed(1) + "%" : "—"}</strong></div>
+              </div>
+              <div class="ask-row">
+                <button class="chip" type="button" data-ask="@stripe churn breakdown">Ask churn</button>
+                <button class="chip" type="button" data-ask="@stripe trial conversion">Ask trials</button>
+              </div>
+            </div>
+          </div>`;
+        }
+
+        function renderProduct() {
+          const m = state?.latestMetrics;
+          const prev = state?.previousMetrics;
+          const funnel = m?.funnel;
+          return `<div class="tool-view">
+            <div class="tv-head">
+              <div><h1>PostHog</h1><p class="tv-sub">Product health</p></div>
+              <button class="chip outline-brand" type="button" data-ask="@posthog show exceptions and funnel">Ask @posthog</button>
+            </div>
+            <div class="tool-panel">
+              <h2>Usage</h2>
+              <p class="card-sub">WAU · exceptions · rage clicks</p>
+              <div class="tv-metrics">
+                <div><em>WAU</em><strong>${m ? num(m.wau) : "—"}</strong>${m && prev ? deltaHtml(m.wau, prev.wau) : ""}</div>
+                <div><em>DAU</em><strong>${m ? num(m.dau) : "—"}</strong></div>
+                <div><em>Downloads 24h</em><strong>${m ? num(m.downloads24h) : "—"}</strong>${m && prev ? deltaHtml(m.downloads24h, prev.downloads24h) : ""}</div>
+                <div><em>Exceptions</em><strong>${m ? num(m.exceptionsNew) : "—"}</strong></div>
+                <div><em>Rage clicks</em><strong>${m ? num(m.rageClicks) : "—"}</strong></div>
+              </div>
+            </div>
+            <div class="tool-panel">
+              <h2>Checkout funnel</h2>
+              <p class="card-sub">Landing → paid</p>
+              <div class="tv-metrics">
+                <div><em>Landing</em><strong>${funnel ? num(funnel.landing) : "—"}</strong></div>
+                <div><em>Checkout started</em><strong>${funnel ? num(funnel.checkoutStarted) : "—"}</strong></div>
+                <div><em>Paid</em><strong>${funnel ? num(funnel.checkoutCompleted) : "—"}</strong></div>
+              </div>
+              <div class="ask-row">
+                <button class="chip" type="button" data-ask="@posthog funnel drop-off">Ask funnel</button>
+              </div>
+            </div>
+          </div>`;
+        }
+
+        function renderPrs() {
+          const prs = (state?.prs || []).filter((p) => p.status !== "closed");
+          const rows = prs.length
+            ? `<div class="tv-list">${prs
+                .map((p) => {
+                  const st = p.status || "open";
+                  const pill = st === "checks_green" ? "pr" : "warn";
+                  return `<div class="tv-row">
+                    <div class="tile" style="width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:700;flex-shrink:0;background:var(--surface);border:1px solid var(--line);color:var(--fg)">#${escapeHtml(String(p.number))}</div>
+                    <div class="row-txt">
+                      <strong>${escapeHtml(p.title)}</strong>
+                      <div class="meta-line" style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                        <span class="status-pill ${pill}">${escapeHtml(st.replace(/_/g, " "))}</span>
+                        ${p.linearId ? `<span style="font-size:11.5px;color:var(--muted)">${escapeHtml(p.linearId)}</span>` : ""}
+                        ${p.mergeBlocked ? `<span style="font-size:11.5px;color:var(--muted)">merge blocked</span>` : ""}
+                      </div>
+                    </div>
+                    <div class="actions">
+                      <button class="ghost primary" type="button" data-ask="@github status on PR #${escapeAttr(String(p.number))}">Ask @github</button>
+                    </div>
+                  </div>`;
+                })
+                .join("")}</div>`
+            : `<div class="empty">No open PRs</div>`;
+          return `<div class="tool-view">
+            <div class="tv-head">
+              <div><h1>GitHub</h1><p class="tv-sub">${prs.length} open PR${prs.length === 1 ? "" : "s"} · never merges</p></div>
+              <button class="chip outline-brand" type="button" data-ask="@github list open PRs">Ask @github</button>
+            </div>
+            <div class="tool-panel">
+              <h2>Pull requests</h2>
+              <p class="card-sub">Agent opens PRs; you merge</p>
+              ${rows}
+            </div>
+          </div>`;
+        }
+
+        function renderGrowth() {
+          const g = DEMO_GROWTH;
+          return `<div class="tool-view">
+            <div class="tv-head">
+              <div><h1>TikTok</h1><p class="tv-sub">Growth &amp; ads (demo)</p></div>
+              <button class="chip outline-brand" type="button" data-ask="@tiktok show trends and angles">Ask @tiktok</button>
+            </div>
+            <div class="tool-panel">
+              <h2>Performance</h2>
+              <p class="card-sub">Seeded DEMO_GROWTH</p>
+              <div class="tv-metrics">
+                <div><em>TikTok impressions</em><strong>${num(g.tiktok.impressions)}</strong></div>
+                <div><em>TikTok CTR</em><strong>${g.tiktok.ctr}%</strong></div>
+                <div><em>X impressions</em><strong>${num(g.x.impressions)}</strong></div>
+                <div><em>X CTR</em><strong>${g.x.ctr}%</strong></div>
+              </div>
+              <div class="hook-line"><span>Top hook</span>${escapeHtml(g.tiktok.topHook)}</div>
+              <div class="ask-row">
+                <button class="chip outline-brand" type="button" data-ask="@tiktok top hooks">Ask @tiktok</button>
+                <button class="chip" type="button" data-ask="@x impressions this week">Ask @x</button>
+              </div>
+            </div>
+          </div>`;
         }
 
         function renderEssentials() {
@@ -3000,7 +3729,33 @@
           else if (view === "knowledge") bindKnowledge(root);
           else if (view === "templates") bindTemplates(root);
           else if (view === "settings") bindSettings(root);
-          else bindChat(root, opts);
+          else if (view === "calendar") bindCalendar(root);
+          else if (["leads", "issues", "revenue", "product", "prs", "growth"].includes(view)) {
+            bindToolAsks(root);
+          } else bindChat(root, opts);
+        }
+
+        function bindToolAsks(root) {
+          root.querySelectorAll("[data-ask]").forEach((btn) => {
+            btn.onclick = () => askInChat(btn.getAttribute("data-ask"));
+          });
+        }
+
+        function bindCalendar(root) {
+          root.querySelectorAll("[data-cal-nav]").forEach((btn) => {
+            btn.onclick = () => {
+              const delta = Number(btn.getAttribute("data-cal-nav") || 0);
+              calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + delta, 1);
+              renderView();
+            };
+          });
+          root.querySelectorAll("[data-cal-day]").forEach((btn) => {
+            btn.onclick = () => {
+              calSelected = btn.getAttribute("data-cal-day");
+              renderView();
+            };
+          });
+          bindToolAsks(root);
         }
 
         function bindEssentials(root) {
@@ -3450,7 +4205,8 @@
           } catch (err) {
             console.error(err);
           }
-          if (view === "essentials") renderView();
+          const toolViews = ["essentials", "calendar", "leads", "issues", "revenue", "product", "prs", "growth"];
+          if (toolViews.includes(view)) renderView();
         }
 
         async function refreshConnectors(force = false) {
@@ -3478,8 +4234,13 @@
           setView("templates");
           closeNav();
         };
-        document.querySelectorAll("#nav-tools [data-ask]").forEach((btn) => {
-          btn.onclick = () => askInChat(btn.getAttribute("data-ask"));
+        document.getElementById("btn-pin-tool").onclick = (e) => {
+          e.stopPropagation();
+          togglePinPopover();
+        };
+        document.addEventListener("click", (e) => {
+          const wrap = document.getElementById("pin-wrap");
+          if (pinPopoverOpen && wrap && !wrap.contains(e.target)) closePinPopover();
         });
         document.getElementById("btn-settings").onclick = () => {
           setView("settings");
@@ -3649,6 +4410,7 @@
 
         renderUser();
         renderHistory();
+        renderPinnedTools();
         if (!activeId && sessions.length) {
           activeId = sessions[0].id;
           saveSessions();
