@@ -1240,35 +1240,139 @@
       }
       .msg-av img { width: 18px; height: 18px; object-fit: contain; }
       .bubble {
-        max-width: min(560px, 85%);
+        max-width: min(640px, 92%);
         background: var(--surface-2);
         border: 1px solid var(--line);
-        border-radius: 14px;
+        border-radius: 18px;
         padding: 12px 14px;
       }
+      .msg:not(.you) .bubble {
+        background: transparent;
+        border-color: transparent;
+        padding: 2px 0 4px;
+        max-width: min(720px, 94%);
+      }
       .msg.you .bubble {
-        background: var(--brand-soft);
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 10px 14px;
+      }
+      [data-theme="light"] .msg.you .bubble {
+        background: #eef2f7;
         border-color: transparent;
       }
       .bubble .meta {
         display: flex;
         align-items: baseline;
         gap: 8px;
-        margin-bottom: 4px;
+        margin-bottom: 6px;
       }
+      .msg:not(.you) .bubble .meta { margin-bottom: 10px; }
       .bubble .meta strong { font-size: 12.5px; font-weight: 650; }
       .bubble .meta time { font-size: 11px; color: var(--muted); }
       .bubble .body {
-        font-size: 14px;
-        line-height: 1.55;
-        white-space: pre-wrap;
+        font-size: 14.5px;
+        line-height: 1.6;
         word-break: break-word;
+      }
+      .bubble .body.md {
+        white-space: normal;
+      }
+      .bubble .body.md > *:first-child { margin-top: 0; }
+      .bubble .body.md > *:last-child { margin-bottom: 0; }
+      .bubble .body.md h2 {
+        margin: 0 0 10px;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.25;
+      }
+      .bubble .body.md h3 {
+        margin: 16px 0 8px;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .bubble .body.md p {
+        margin: 0 0 10px;
+        color: var(--fg);
+      }
+      .bubble .body.md ul,
+      .bubble .body.md ol {
+        margin: 0 0 12px;
+        padding-left: 1.15rem;
+        display: grid;
+        gap: 8px;
+      }
+      .bubble .body.md li {
+        padding-left: 2px;
+        line-height: 1.55;
+      }
+      .bubble .body.md li::marker { color: var(--muted); }
+      .bubble .body.md strong { font-weight: 700; }
+      .bubble .body.md a {
+        color: var(--brand);
+        font-weight: 600;
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+      }
+      .bubble .body.md a:hover { border-bottom-color: currentColor; }
+      [data-theme="dark"] .bubble .body.md a { color: var(--brand-2); }
+      .bubble .body.md code {
+        font-size: 0.86em;
+        padding: 1px 6px;
+        border-radius: 6px;
+        background: var(--surface-2);
       }
       .bubble .mention {
         color: var(--brand);
         font-weight: 600;
       }
       [data-theme="dark"] .bubble .mention { color: var(--brand-2); }
+      .artifact-table {
+        display: grid;
+        gap: 8px;
+      }
+      .artifact-table .tr {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.03);
+      }
+      [data-theme="light"] .artifact-table .tr {
+        background: #fff;
+        border-color: rgba(15, 23, 42, 0.06);
+      }
+      .artifact-table .id {
+        flex-shrink: 0;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        padding: 4px 8px;
+        border-radius: 8px;
+        background: var(--brand-soft);
+        color: var(--brand);
+      }
+      [data-theme="dark"] .artifact-table .id { color: var(--brand-2); }
+      .artifact-table .tr-main { min-width: 0; flex: 1; }
+      .artifact-table .tr-main strong {
+        display: block;
+        font-size: 13.5px;
+        font-weight: 650;
+        line-height: 1.35;
+      }
+      .artifact-table .tr-main em {
+        display: block;
+        margin-top: 4px;
+        font-style: normal;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .artifact-table .tr-actions { flex-shrink: 0; }
       .artifacts { display: grid; gap: 12px; margin-top: 12px; }
       .artifact {
         background: var(--surface);
@@ -2981,11 +3085,84 @@
         function escapeAttr(s) {
           return escapeHtml(s).replaceAll("'", "&#39;");
         }
-        function formatBody(text) {
-          return escapeHtml(text).replace(
+        function formatInline(text) {
+          let s = escapeHtml(text);
+          s = s.replace(
+            /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
+            '<a href="$2" target="_blank" rel="noreferrer">$1</a>',
+          );
+          s = s.replace(
+            /(^|[\s(])(https?:\/\/[^\s<]+)/g,
+            '$1<a href="$2" target="_blank" rel="noreferrer">$2</a>',
+          );
+          s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+          s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+          s = s.replace(
             /(@[\w.-]+|#[\w.-]+)/g,
             '<span class="mention">$1</span>',
           );
+          return s;
+        }
+        function formatBody(text) {
+          const raw = String(text || "").replace(/\r\n/g, "\n").trim();
+          if (!raw) return "";
+          const lines = raw.split("\n");
+          const parts = [];
+          let i = 0;
+          const flushPara = (buf) => {
+            const t = buf.join(" ").trim();
+            if (t) parts.push(`<p>${formatInline(t)}</p>`);
+          };
+          while (i < lines.length) {
+            const line = lines[i];
+            const trimmed = line.trim();
+            if (!trimmed) {
+              i += 1;
+              continue;
+            }
+            if (/^##\s+/.test(trimmed)) {
+              parts.push(`<h2>${formatInline(trimmed.replace(/^##\s+/, ""))}</h2>`);
+              i += 1;
+              continue;
+            }
+            if (/^###\s+/.test(trimmed)) {
+              parts.push(`<h3>${formatInline(trimmed.replace(/^###\s+/, ""))}</h3>`);
+              i += 1;
+              continue;
+            }
+            if (/^[-*•]\s+/.test(trimmed)) {
+              const items = [];
+              while (i < lines.length && /^[-*•]\s+/.test(lines[i].trim())) {
+                items.push(`<li>${formatInline(lines[i].trim().replace(/^[-*•]\s+/, ""))}</li>`);
+                i += 1;
+              }
+              parts.push(`<ul>${items.join("")}</ul>`);
+              continue;
+            }
+            if (/^\d+\.\s+/.test(trimmed)) {
+              const items = [];
+              while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+                items.push(`<li>${formatInline(lines[i].trim().replace(/^\d+\.\s+/, ""))}</li>`);
+                i += 1;
+              }
+              parts.push(`<ol>${items.join("")}</ol>`);
+              continue;
+            }
+            const buf = [trimmed];
+            i += 1;
+            while (
+              i < lines.length &&
+              lines[i].trim() &&
+              !/^#{1,3}\s+/.test(lines[i].trim()) &&
+              !/^[-*•]\s+/.test(lines[i].trim()) &&
+              !/^\d+\.\s+/.test(lines[i].trim())
+            ) {
+              buf.push(lines[i].trim());
+              i += 1;
+            }
+            flushPara(buf);
+          }
+          return parts.join("");
         }
         function money(n) {
           return "$" + Number(n || 0).toLocaleString([], { maximumFractionDigits: 0 });
@@ -4023,7 +4200,7 @@
             ${av}
             <div class="bubble">
               <div class="meta"><strong>${escapeHtml(name)}</strong><time>${escapeHtml(timeLabel(m.at))}</time></div>
-              <div class="body">${formatBody(m.body || "")}</div>
+              <div class="body md">${formatBody(m.body || "")}</div>
               ${m.artifacts?.length ? `<div class="artifacts">${m.artifacts.map(artifactHtml).join("")}</div>` : ""}
             </div>
           </div>`;
@@ -4035,12 +4212,30 @@
           const badge = String(kind).replace(/[_-]+/g, " ");
           let inner = "";
           if (a.rows?.length) {
-            inner += `<div class="artifact-metrics">${a.rows
-              .map((r) => {
-                const tone = toneClass(r.tone);
-                return `<div class="metric-card ${tone}"><span>${escapeHtml(r.label)}</span><strong>${escapeHtml(String(r.value))}</strong></div>`;
-              })
-              .join("")}</div>`;
+            if (a.kind === "table" || a.rows.some((r) => r.href || r.hint)) {
+              inner += `<div class="artifact-table">${a.rows
+                .map((r) => {
+                  const open = r.href
+                    ? `<div class="tr-actions"><a class="ghost" href="${escapeAttr(r.href)}" target="_blank" rel="noreferrer">Open</a></div>`
+                    : "";
+                  return `<div class="tr">
+                    <span class="id">${escapeHtml(r.label)}</span>
+                    <div class="tr-main">
+                      <strong>${escapeHtml(String(r.value))}</strong>
+                      ${r.hint ? `<em>${escapeHtml(r.hint)}</em>` : ""}
+                    </div>
+                    ${open}
+                  </div>`;
+                })
+                .join("")}</div>`;
+            } else {
+              inner += `<div class="artifact-metrics">${a.rows
+                .map((r) => {
+                  const tone = toneClass(r.tone);
+                  return `<div class="metric-card ${tone}"><span>${escapeHtml(r.label)}</span><strong>${escapeHtml(String(r.value))}</strong></div>`;
+                })
+                .join("")}</div>`;
+            }
           }
           if (a.body) inner += `<pre class="artifact-sheet">${escapeHtml(a.body)}</pre>`;
           if (a.items?.length) {
@@ -4128,9 +4323,14 @@
                     : `${live} live · ${c.connectionCount || 0} discovered · Fly.io Sprites`
                   : "Loading connectors…"
               }
-              <div style="margin-top:10px;display:flex;align-items:center;gap:10px">
-                <a href="https://fly.io" target="_blank" rel="noreferrer"><img src="/logos/flyio-landscape-inverted.svg" alt="Fly.io" style="height:16px;width:auto" /></a>
-                <a href="https://sprites.dev" target="_blank" rel="noreferrer"><img src="/logos/sprites-logo.svg" alt="Sprites" style="height:16px;width:auto" /></a>
+              <div class="built-on-fly" style="margin-top:10px;padding:0">
+                <a href="https://fly.io" target="_blank" rel="noreferrer" title="Fly.io">
+                  <img class="fly fly-on-dark" src="/logos/flyio-landscape-inverted.svg" alt="Fly.io" style="height:16px" />
+                  <img class="fly fly-on-light" src="/logos/flyio-landscape.svg" alt="Fly.io" style="height:16px" />
+                </a>
+                <a href="https://sprites.dev" target="_blank" rel="noreferrer" title="Sprites">
+                  <img class="sprites" src="/logos/sprites-logo.svg" alt="Sprites" style="height:16px" />
+                </a>
               </div>
               </div>
               <div class="field-row">

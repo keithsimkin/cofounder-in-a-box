@@ -21,8 +21,10 @@ import {
   draftArtifact,
   funnelArtifact,
   issueArtifact,
+  issueListArtifact,
   metricsArtifact,
   prArtifact,
+  prListArtifact,
 } from "../lib/artifacts.js";
 import { runTick } from "./tick.js";
 import { collectMetrics, formatMetricsReport } from "./metrics.js";
@@ -105,15 +107,17 @@ function summarize(state: AgentState): BotReply {
   const pending = state.drafts.filter((d) => d.status === "pending");
   const openPrs = state.prs.filter((p) => p.status !== "closed");
   const reply = [
-    "Here's where things stand:",
+    "## HQ status",
+    "",
     m
-      ? `• MRR ${money(m.mrr)} · ARR run rate ${money(m.arr)} · logo churn ${(m.churnLogo * 100).toFixed(1)}%`
-      : "• No metrics snapshot yet — ask @cofounder to run a tick.",
-    m
-      ? `• Downloads 24h ${m.downloads24h} · WAU ${m.wau} · new exceptions ${m.exceptionsNew}`
-      : null,
-    `• Linear issues: ${state.issues.length} · open PRs: ${openPrs.length} · pending drafts: ${pending.length}`,
-    "Talk to specialist bots: @stripe @posthog @linear @github @slack @cursor or #investors.",
+      ? [
+          `- **MRR** ${money(m.mrr)} · **ARR** ${money(m.arr)} · churn ${(m.churnLogo * 100).toFixed(1)}%`,
+          `- **WAU** ${m.wau} · downloads 24h ${m.downloads24h} · new exceptions ${m.exceptionsNew}`,
+        ].join("\n")
+      : "- No metrics snapshot yet — ask me to **run tick**.",
+    `- **Linear** ${state.issues.length} issues · **PRs** ${openPrs.length} open · **drafts** ${pending.length} pending`,
+    "",
+    "Tag a specialist: `@stripe` `@posthog` `@linear` `@github` `@slack` or `#investors`.",
   ]
     .filter(Boolean)
     .join("\n");
@@ -361,21 +365,24 @@ async function replyCofounder(
       };
     }
     return {
-      reply: state.issues
-        .map(
-          (i) =>
-            `• ${i.title}${i.url ? ` — ${i.url}` : ""} (${i.linearId})${i.stateName ? ` [${i.stateName}]` : ""}`,
-        )
+      reply: [
+        `## What broke`,
+        "",
+        `Tracking **${state.issues.length}** Linear issues:`,
+        "",
+        ...state.issues.slice(0, 8).map((i) => {
+          const id = i.identifier || i.linearId;
+          const st = i.stateName ? ` · ${i.stateName}` : "";
+          return `- **${id}** — ${i.title}${st}`;
+        }),
+        state.issues.length > 8 ? `\n…and ${state.issues.length - 8} more in the board below.` : "",
+        "",
+        "Ask `@linear status on CF-101` for detail.",
+      ]
+        .filter(Boolean)
         .join("\n"),
       actions,
-      artifacts: state.issues.map((i) =>
-        issueArtifact({
-          title: i.title,
-          linearId: i.linearId,
-          url: i.url,
-          prUrl: i.prUrl,
-        }),
-      ),
+      artifacts: [issueListArtifact(state.issues)],
     };
   }
 
@@ -383,23 +390,18 @@ async function replyCofounder(
     actions.push("prs");
     if (!state.prs.length) return { reply: "No open fix PRs yet. Try @github.", actions };
     return {
-      reply:
-        state.prs
-          .map(
-            (p) =>
-              `• #${p.number} ${p.title} — ${p.url} [${p.status}] ⛔ merge blocked`,
-          )
-          .join("\n") + "\n\nI never merge. Open @github to dig in.",
+      reply: [
+        "## Open pull requests",
+        "",
+        ...state.prs.map(
+          (p) =>
+            `- **#${p.number}** — ${p.title} · ${p.status.replaceAll("_", " ")} · merge blocked`,
+        ),
+        "",
+        "I never merge. Dig in with `@github` or open a PR from the list below.",
+      ].join("\n"),
       actions,
-      artifacts: state.prs.map((p) =>
-        prArtifact({
-          number: p.number,
-          title: p.title,
-          url: p.url,
-          status: p.status,
-          linearId: p.linearId,
-        }),
-      ),
+      artifacts: [prListArtifact(state.prs)],
     };
   }
 
@@ -571,7 +573,14 @@ async function replyPosthog(message: string): Promise<BotReply> {
   }
   if (/\b(exception|crash|error|broke)\b/.test(lower)) {
     return {
-      reply: `New exceptions: ${m.exceptionsNew}\nRage clicks: ${m.rageClicks}\nOpen @linear for filed issues.`,
+      reply: [
+        "## Product health",
+        "",
+        `- **New exceptions:** ${m.exceptionsNew}`,
+        `- **Rage clicks:** ${m.rageClicks}`,
+        "",
+        "Open `@linear` for filed issues.",
+      ].join("\n"),
       actions: ["exceptions"],
       artifacts: [
         metricsArtifact("Errors", [
@@ -582,14 +591,7 @@ async function replyPosthog(message: string): Promise<BotReply> {
           },
           { label: "Rage clicks", value: String(m.rageClicks), tone: "warn" },
         ]),
-        ...state.issues.slice(0, 3).map((i) =>
-          issueArtifact({
-            title: i.title,
-            linearId: i.linearId,
-            url: i.url,
-            prUrl: i.prUrl,
-          }),
-        ),
+        ...(state.issues.length ? [issueListArtifact(state.issues.slice(0, 5))] : []),
       ],
     };
   }
@@ -628,26 +630,34 @@ async function replyLinear(_message: string): Promise<BotReply> {
   if (!state.issues.length) {
     return {
       reply:
-        "No Linear issues tracked yet. Trigger Ripple’s planted crash, then @cofounder “run tick”.",
+        "## Linear\n\nNo issues tracked yet. Trigger Ripple’s planted crash, then ask `@cofounder` to **run tick**.",
       actions: ["empty"],
     };
   }
+  const open = state.issues.filter((i) => {
+    const st = (i.stateName || i.state || "").toLowerCase();
+    return !st.includes("done") && !st.includes("canceled") && !st.includes("cancelled");
+  });
+  const list = open.length ? open : state.issues;
   return {
-    reply: state.issues
-      .map(
-        (i) =>
-          `• ${i.title}\n  ${i.url ?? i.linearId}${i.prUrl ? `\n  PR: ${i.prUrl}` : ""}`,
-      )
-      .join("\n\n"),
-    actions: ["list"],
-    artifacts: state.issues.map((i) =>
-      issueArtifact({
-        title: i.title,
-        linearId: i.linearId,
-        url: i.url,
-        prUrl: i.prUrl,
+    reply: [
+      `## Linear · ${list.length} issue${list.length === 1 ? "" : "s"}`,
+      "",
+      "Here’s the current backlog:",
+      "",
+      ...list.map((i) => {
+        const id = i.identifier || i.linearId;
+        const bits = [
+          i.stateName || i.state,
+          i.prUrl ? "PR linked" : null,
+        ].filter(Boolean);
+        return `- **${id}** — ${i.title}${bits.length ? ` · ${bits.join(" · ")}` : ""}`;
       }),
-    ),
+      "",
+      "Ask `status on CF-101` for one issue, or tap a row below to open Linear.",
+    ].join("\n"),
+    actions: ["list"],
+    artifacts: [issueListArtifact(list)],
   };
 }
 
@@ -674,24 +684,18 @@ async function replyGithub(message: string): Promise<BotReply> {
     };
   }
   return {
-    reply:
-      state.prs
-        .map(
-          (p) =>
-            `• #${p.number} ${p.title}\n  ${p.url}\n  status: ${p.status} · ⛔ merge blocked`,
-        )
-        .join("\n\n") +
-      "\n\nSay “try merge” anytime — I will refuse.",
+    reply: [
+      `## GitHub · ${state.prs.length} PR${state.prs.length === 1 ? "" : "s"}`,
+      "",
+      ...state.prs.map(
+        (p) =>
+          `- **#${p.number}** — ${p.title} · ${String(p.status).replaceAll("_", " ")} · merge blocked`,
+      ),
+      "",
+      "Say **try merge** anytime — I will refuse. Open a PR from the list below.",
+    ].join("\n"),
     actions: ["list"],
-    artifacts: state.prs.map((p) =>
-      prArtifact({
-        number: p.number,
-        title: p.title,
-        url: p.url,
-        status: p.status,
-        linearId: p.linearId,
-      }),
-    ),
+    artifacts: [prListArtifact(state.prs)],
   };
 }
 

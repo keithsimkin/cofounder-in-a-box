@@ -18,7 +18,13 @@ export type Artifact = {
   title?: string;
   subtitle?: string;
   /** Key-value rows for metrics / tables */
-  rows?: Array<{ label: string; value: string; tone?: "ok" | "warn" | "bad" | "muted" }>;
+  rows?: Array<{
+    label: string;
+    value: string;
+    tone?: "ok" | "warn" | "bad" | "muted";
+    href?: string;
+    hint?: string;
+  }>;
   /** Funnel steps */
   steps?: Array<{ label: string; value: number; pct?: number }>;
   /** Checklist items */
@@ -94,6 +100,60 @@ export function issueArtifact(opts: {
     actions: opts.prUrl
       ? [{ label: "Open @github", prompt: "list PRs" }]
       : [{ label: "What broke?", prompt: "what broke?" }],
+  };
+}
+
+export function issueListArtifact(
+  issues: Array<{
+    title: string;
+    linearId: string;
+    url?: string;
+    prUrl?: string;
+    stateName?: string;
+  }>,
+): Artifact {
+  return {
+    kind: "table",
+    title: "Linear issues",
+    subtitle: `${issues.length} tracked`,
+    rows: issues.map((i) => ({
+      label: i.linearId,
+      value: i.title,
+      hint: [i.stateName, i.prUrl ? "PR linked" : null].filter(Boolean).join(" · ") || undefined,
+      href: i.url,
+      tone: i.prUrl ? "ok" : "muted",
+    })),
+    actions: [
+      { label: "What's blocking?", prompt: "@linear what is blocking ship?", primary: true },
+      { label: "List PRs", prompt: "@github open PRs" },
+    ],
+  };
+}
+
+export function prListArtifact(
+  prs: Array<{
+    number: number;
+    title: string;
+    url: string;
+    status: string;
+    linearId?: string;
+  }>,
+): Artifact {
+  return {
+    kind: "table",
+    title: "Pull requests",
+    subtitle: `${prs.length} open · never merges`,
+    rows: prs.map((p) => ({
+      label: `#${p.number}`,
+      value: p.title,
+      hint: [p.status, p.linearId].filter(Boolean).join(" · ") || undefined,
+      href: p.url,
+      tone: p.status === "checks_green" ? "ok" : "warn",
+    })),
+    actions: [
+      { label: "Try merge (blocked)", prompt: "try merge" },
+      { label: "Linear issues", prompt: "@linear list open issues" },
+    ],
   };
 }
 
