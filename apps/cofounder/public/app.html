@@ -1652,77 +1652,269 @@
         position: fixed;
         inset: 0;
         z-index: 200;
-        background: var(--canvas);
+        background:
+          radial-gradient(ellipse 80% 60% at 10% 0%, rgba(124, 58, 237, 0.18), transparent 55%),
+          radial-gradient(ellipse 70% 50% at 100% 100%, rgba(59, 130, 246, 0.14), transparent 50%),
+          var(--canvas);
         align-items: center;
         justify-content: center;
-        padding: 24px;
+        padding: 20px;
         overflow: auto;
       }
       .onboard-overlay.open { display: flex; }
       .app.onboard-hidden { visibility: hidden; pointer-events: none; }
-      .onboard-card {
-        width: min(480px, 100%);
+      .onboard-shell {
+        width: min(980px, 100%);
+        min-height: min(620px, calc(100dvh - 40px));
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
         background: var(--panel);
         border: 1px solid var(--line);
-        border-radius: 20px;
-        padding: 28px 26px 24px;
+        border-radius: 28px;
+        overflow: hidden;
       }
-      .onboard-card .steps {
+      @media (max-width: 860px) {
+        .onboard-shell { grid-template-columns: 1fr; min-height: 0; }
+        .onboard-aside { display: none; }
+      }
+      .onboard-main {
+        display: flex;
+        flex-direction: column;
+        padding: 28px 28px 22px;
+        min-width: 0;
+      }
+      .onboard-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+      .onboard-progress {
         display: flex;
         gap: 6px;
-        margin-bottom: 18px;
-      }
-      .onboard-card .steps i {
         flex: 1;
-        height: 3px;
+        max-width: 220px;
+      }
+      .onboard-progress i {
+        flex: 1;
+        height: 5px;
         border-radius: 999px;
         background: var(--line-strong);
       }
-      .onboard-card .steps i.on { background: var(--brand-2); }
-      .onboard-card h1 {
-        margin: 0 0 8px;
-        font-size: 22px;
-        font-weight: 700;
-        letter-spacing: -0.03em;
+      .onboard-progress i.on { background: var(--brand-2); }
+      .onboard-progress i.partial {
+        background: linear-gradient(90deg, var(--brand), var(--brand-2));
+        opacity: 0.55;
       }
-      .onboard-card .lead {
-        font-size: 13.5px;
+      .onboard-skip-all {
+        font-size: 12.5px;
+        font-weight: 600;
         color: var(--muted);
-        line-height: 1.5;
-        margin-bottom: 18px;
+        padding: 6px 10px;
+        border-radius: var(--radius-pill);
       }
-      .onboard-card .field-row { margin-bottom: 16px; }
+      .onboard-skip-all:hover { color: var(--fg); background: var(--surface-2); }
+      .onboard-body { flex: 1; min-height: 0; }
+      .onboard-kicker {
+        font-size: 12px;
+        font-weight: 650;
+        color: var(--brand);
+        letter-spacing: 0.02em;
+        margin-bottom: 8px;
+      }
+      [data-theme="dark"] .onboard-kicker { color: var(--brand-2); }
+      .onboard-main h1 {
+        margin: 0 0 8px;
+        font-size: clamp(24px, 3vw, 30px);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.15;
+      }
+      .onboard-main .lead {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.55;
+        margin-bottom: 22px;
+        max-width: 46ch;
+      }
+      .onboard-main .field-row { margin-bottom: 14px; }
+      .onboard-demo-banner {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: var(--brand-soft);
+        border: 1px solid rgba(124, 58, 237, 0.18);
+        margin-bottom: 14px;
+        font-size: 12.5px;
+        line-height: 1.45;
+        color: var(--fg);
+      }
+      .onboard-demo-banner strong { font-weight: 700; }
+      .onboard-demo-banner code {
+        font-size: 11.5px;
+        padding: 1px 6px;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.06);
+      }
+      [data-theme="dark"] .onboard-demo-banner code { background: rgba(255, 255, 255, 0.08); }
       .onboard-actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 10px;
         align-items: center;
-        margin-top: 8px;
+        margin-top: 22px;
+        padding-top: 4px;
       }
+      .onboard-actions .btn-back {
+        height: 44px;
+        padding: 0 18px;
+        border-radius: 16px;
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        font-weight: 650;
+        font-size: 14px;
+      }
+      .onboard-actions .btn-back:hover { border-color: var(--brand-2); }
+      .onboard-actions .btn-brand,
+      .onboard-actions .btn-accent {
+        height: 44px;
+        padding: 0 22px;
+        border-radius: 16px;
+        font-size: 14px;
+      }
+      .onboard-actions .ghost.linkish {
+        margin-left: auto;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        height: auto;
+        padding: 8px 4px;
+        font-weight: 600;
+      }
+      .onboard-actions .ghost.linkish:hover { color: var(--fg); }
+
+      .onboard-choice-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      @media (max-width: 560px) {
+        .onboard-choice-grid { grid-template-columns: 1fr; }
+      }
+      .onboard-choice {
+        position: relative;
+        text-align: left;
+        padding: 18px 16px 16px;
+        border-radius: 20px;
+        border: 1px solid var(--line);
+        background: var(--surface-2);
+        min-height: 128px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition: background 0.15s, border-color 0.15s, color 0.15s;
+      }
+      [data-theme="light"] .onboard-choice {
+        background: #f3f4f6;
+        border-color: transparent;
+      }
+      .onboard-choice .oc-ico {
+        width: 28px;
+        height: 28px;
+        border-radius: 9px;
+        display: grid;
+        place-items: center;
+        color: var(--brand);
+        background: var(--brand-soft);
+        flex-shrink: 0;
+      }
+      .onboard-choice .oc-ico svg { width: 16px; height: 16px; }
+      .onboard-choice strong {
+        display: block;
+        font-size: 14.5px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+      }
+      .onboard-choice em {
+        font-style: normal;
+        font-size: 12.5px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+      .onboard-choice .check {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        background: var(--ok);
+        color: #fff;
+        display: none;
+        place-items: center;
+      }
+      .onboard-choice .check svg { width: 12px; height: 12px; }
+      .onboard-choice.on {
+        background: #111113;
+        border-color: #111113;
+        color: #fff;
+      }
+      [data-theme="dark"] .onboard-choice.on {
+        background: #f4f4f5;
+        border-color: #f4f4f5;
+        color: #111;
+      }
+      .onboard-choice.on .oc-ico {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+      }
+      [data-theme="dark"] .onboard-choice.on .oc-ico {
+        background: rgba(17, 17, 19, 0.08);
+        color: #111;
+      }
+      .onboard-choice.on em { color: rgba(255, 255, 255, 0.72); }
+      [data-theme="dark"] .onboard-choice.on em { color: rgba(17, 17, 19, 0.6); }
+      .onboard-choice.on .check { display: grid; }
+
       .onboard-conn-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        margin-bottom: 12px;
+        gap: 10px;
+        margin-bottom: 4px;
       }
       .onboard-conn {
+        position: relative;
         display: flex;
         align-items: center;
-        gap: 10px;
-        padding: 10px 12px;
-        border-radius: 12px;
+        gap: 12px;
+        padding: 14px 14px;
+        border-radius: 16px;
         border: 1px solid var(--line);
         background: var(--surface-2);
         text-align: left;
-        transition: border-color 0.15s, background 0.15s;
+        transition: border-color 0.15s, background 0.15s, color 0.15s;
+      }
+      [data-theme="light"] .onboard-conn {
+        background: #f3f4f6;
+        border-color: transparent;
       }
       .onboard-conn.on {
-        border-color: var(--brand-2);
-        background: var(--brand-soft);
+        background: #111113;
+        border-color: #111113;
+        color: #fff;
+      }
+      [data-theme="dark"] .onboard-conn.on {
+        background: #f4f4f5;
+        border-color: #f4f4f5;
+        color: #111;
       }
       .onboard-conn .oc-logo {
-        width: 28px; height: 28px;
-        border-radius: 8px;
+        width: 34px; height: 34px;
+        border-radius: 10px;
         background: var(--surface);
         border: 1px solid var(--line);
         display: grid;
@@ -1730,21 +1922,152 @@
         overflow: hidden;
         flex-shrink: 0;
       }
-      .onboard-conn .oc-logo img { width: 16px; height: 16px; object-fit: contain; }
+      .onboard-conn.on .oc-logo {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: transparent;
+      }
+      [data-theme="dark"] .onboard-conn.on .oc-logo {
+        background: #fff;
+        border-color: rgba(15, 23, 42, 0.08);
+      }
+      .onboard-conn .oc-logo img { width: 18px; height: 18px; object-fit: contain; }
       .onboard-conn strong {
         display: block;
-        font-size: 12.5px;
-        font-weight: 650;
+        font-size: 13px;
+        font-weight: 700;
       }
       .onboard-conn span {
-        font-size: 10.5px;
+        font-size: 11px;
         color: var(--muted);
       }
+      .onboard-conn.on span { color: rgba(255, 255, 255, 0.65); }
+      [data-theme="dark"] .onboard-conn.on span { color: rgba(17, 17, 19, 0.55); }
+      .onboard-conn .check {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        background: var(--ok);
+        color: #fff;
+        display: none;
+        place-items: center;
+      }
+      .onboard-conn .check svg { width: 11px; height: 11px; }
+      .onboard-conn.on .check { display: grid; }
       .onboard-note {
-        font-size: 11.5px;
+        font-size: 12px;
         color: var(--muted);
-        margin-bottom: 8px;
-        line-height: 1.4;
+        margin: 0 0 12px;
+        line-height: 1.45;
+      }
+      .onboard-prompt-grid {
+        display: grid;
+        gap: 10px;
+      }
+      .onboard-prompt {
+        text-align: left;
+        padding: 14px 16px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: var(--surface-2);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      [data-theme="light"] .onboard-prompt {
+        background: #f3f4f6;
+        border-color: transparent;
+      }
+      .onboard-prompt.on {
+        background: #111113;
+        border-color: #111113;
+        color: #fff;
+      }
+      [data-theme="dark"] .onboard-prompt.on {
+        background: #f4f4f5;
+        border-color: #f4f4f5;
+        color: #111;
+      }
+      .onboard-prompt strong {
+        display: block;
+        font-size: 13.5px;
+        font-weight: 700;
+      }
+      .onboard-prompt span {
+        font-size: 12px;
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .onboard-prompt.on span { color: rgba(255, 255, 255, 0.65); }
+      [data-theme="dark"] .onboard-prompt.on span { color: rgba(17, 17, 19, 0.55); }
+
+      .onboard-aside {
+        position: relative;
+        background:
+          radial-gradient(circle at 30% 20%, rgba(139, 92, 246, 0.35), transparent 45%),
+          radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.28), transparent 40%),
+          linear-gradient(160deg, #1e1b4b 0%, #0f172a 55%, #111113 100%);
+        color: #fff;
+        padding: 28px 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        overflow: hidden;
+      }
+      .onboard-aside::before {
+        content: "";
+        position: absolute;
+        inset: 18% 12% auto;
+        height: 46%;
+        border-radius: 24px;
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02));
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        transform: rotate(-6deg);
+      }
+      .onboard-aside::after {
+        content: "";
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        border-radius: 28px;
+        right: 18%;
+        top: 22%;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        transform: rotate(12deg);
+      }
+      .onboard-aside-copy {
+        position: relative;
+        z-index: 1;
+      }
+      .onboard-aside-copy .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
+        font-size: 11.5px;
+        font-weight: 650;
+        margin-bottom: 12px;
+      }
+      .onboard-aside-copy h2 {
+        margin: 0 0 8px;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.2;
+      }
+      .onboard-aside-copy p {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.72);
+        max-width: 28ch;
       }
       .btn-accent {
         display: inline-flex;
@@ -2084,7 +2407,7 @@
   </head>
   <body>
     <div class="onboard-overlay" id="onboard-overlay" aria-modal="true" role="dialog" aria-labelledby="onboard-title">
-      <div class="onboard-card" id="onboard-card"></div>
+      <div class="onboard-shell" id="onboard-card"></div>
     </div>
 
     <div class="app" id="app">
@@ -2201,9 +2524,11 @@
         const SESSIONS_KEY = "cofounder-chat-sessions";
         const ACTIVE_KEY = "cofounder-chat-active";
         const TICK_KEY = "cofounder-tick-secret";
-        const ONBOARD_KEY = "cofounder-onboarding-v1";
+        const ONBOARD_KEY = "cofounder-onboarding-v2";
         const LLAMA_KEY = "cofounder-llama-key";
         const PINNED_KEY = "cofounder-pinned-tools";
+        const DEMO_LLAMA_KEY = "demo-cofounder-key";
+        const ONBOARD_STEPS = 4;
 
         const DEMO_QUESTIONS = [
           "status",
@@ -2213,16 +2538,59 @@
           "run tick",
         ];
 
-        const ONBOARD_CONNECTORS = [
-          { id: "linear", name: "Linear", logo: "/logos/linear.png" },
-          { id: "github", name: "GitHub", logo: "/logos/github.png" },
-          { id: "posthog", name: "PostHog", logo: "/logos/posthog.png" },
-          { id: "stripe", name: "Stripe", logo: "/logos/stripe.png" },
-          { id: "linkedin", name: "LinkedIn / Apify", logo: "/logos/linkedin.svg" },
-          { id: "calendar", name: "Calendar", logo: "/logos/calendar.svg" },
-          { id: "slack", name: "Slack", logo: "/logos/slack.svg" },
-          { id: "tiktok", name: "TikTok", logo: "/logos/tiktok.svg" },
+        const ONBOARD_USE_CASES = [
+          {
+            id: "ship",
+            title: "Ship product faster",
+            desc: "Linear issues, GitHub PRs, and blockers in one HQ thread.",
+            icon: "ship",
+            connectors: ["linear", "github"],
+            prompt: "@linear list open issues",
+          },
+          {
+            id: "grow",
+            title: "Grow revenue & pipeline",
+            desc: "MRR, churn, and LinkedIn leads without leaving chat.",
+            icon: "grow",
+            connectors: ["stripe", "linkedin"],
+            prompt: "@stripe show MRR",
+          },
+          {
+            id: "ops",
+            title: "Run the company day",
+            desc: "Calendar prep, Slack briefings, and the daily tick.",
+            icon: "ops",
+            connectors: ["calendar", "slack"],
+            prompt: "status",
+          },
+          {
+            id: "explore",
+            title: "Just exploring",
+            desc: "Skip setup — use the demo key and seeded company state.",
+            icon: "explore",
+            connectors: ["linear", "stripe", "calendar"],
+            prompt: "status",
+          },
         ];
+
+        const ONBOARD_CONNECTORS = [
+          { id: "linear", name: "Linear", blurb: "Issues", logo: "/logos/linear.png" },
+          { id: "github", name: "GitHub", blurb: "PRs · never merges", logo: "/logos/github.png" },
+          { id: "posthog", name: "PostHog", blurb: "Product", logo: "/logos/posthog.png" },
+          { id: "stripe", name: "Stripe", blurb: "MRR · ARR", logo: "/logos/stripe.png" },
+          { id: "linkedin", name: "LinkedIn", blurb: "Leads · Apify", logo: "/logos/linkedin.svg" },
+          { id: "calendar", name: "Calendar", blurb: "Meetings", logo: "/logos/calendar.svg" },
+          { id: "slack", name: "Slack", blurb: "Briefings", logo: "/logos/slack.svg" },
+          { id: "tiktok", name: "TikTok", blurb: "Growth", logo: "/logos/tiktok.svg" },
+        ];
+
+        const ONBOARD_ICONS = {
+          ship: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17h16M6 17l2-8h8l2 8M9 9V7a3 3 0 0 1 6 0v2"/></svg>`,
+          grow: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l3-3 2 2 5-5"/><path d="M15 9h3v3"/></svg>`,
+          ops: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>`,
+          explore: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>`,
+          check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>`,
+        };
 
         try {
           const raw = localStorage.getItem(AUTH_KEY);
@@ -2640,12 +3008,20 @@
             if (raw && typeof raw === "object") {
               return {
                 done: !!raw.done,
-                llamaKey: raw.llamaKey || "",
+                llamaKey: raw.llamaKey || DEMO_LLAMA_KEY,
+                useCase: raw.useCase || "",
+                prompt: raw.prompt || DEMO_QUESTIONS[0],
                 connectors: raw.connectors && typeof raw.connectors === "object" ? raw.connectors : {},
               };
             }
           } catch (_) {}
-          return { done: false, llamaKey: "", connectors: {} };
+          return {
+            done: false,
+            llamaKey: DEMO_LLAMA_KEY,
+            useCase: "",
+            prompt: DEMO_QUESTIONS[0],
+            connectors: {},
+          };
         }
         function saveOnboarding(data) {
           localStorage.setItem(ONBOARD_KEY, JSON.stringify(data));
@@ -4372,77 +4748,221 @@
           app?.classList.remove("onboard-hidden");
         }
 
-        function finishOnboarding() {
+        function persistDemoKey(key) {
+          const val = (key || DEMO_LLAMA_KEY).trim() || DEMO_LLAMA_KEY;
+          onboardDraft.llamaKey = val;
+          try {
+            localStorage.setItem(LLAMA_KEY, val);
+          } catch (_) {}
+        }
+
+        function applyUseCaseDefaults(id) {
+          const uc = ONBOARD_USE_CASES.find((u) => u.id === id);
+          if (!uc) return;
+          onboardDraft.useCase = uc.id;
+          onboardDraft.prompt = uc.prompt;
+          onboardDraft.connectors = onboardDraft.connectors || {};
+          for (const cid of uc.connectors) onboardDraft.connectors[cid] = true;
+        }
+
+        function finishOnboarding(opts = {}) {
+          if (!onboardDraft.llamaKey) persistDemoKey(DEMO_LLAMA_KEY);
+          else persistDemoKey(onboardDraft.llamaKey);
+          if (!onboardDraft.prompt) onboardDraft.prompt = DEMO_QUESTIONS[0];
           onboardDraft.done = true;
           saveOnboarding(onboardDraft);
-          if (onboardDraft.llamaKey) {
-            try {
-              localStorage.setItem(LLAMA_KEY, onboardDraft.llamaKey);
-            } catch (_) {}
-          }
           hideOnboarding();
-          setView("chat", { prefill: DEMO_QUESTIONS[0], fromOnboard: true });
+          const prefill = opts.prefill || onboardDraft.prompt || DEMO_QUESTIONS[0];
+          setView("chat", { prefill, fromOnboard: true });
+        }
+
+        function onboardAside(step) {
+          const copy = [
+            {
+              pill: "Demo HQ",
+              title: "Your company command chat",
+              body: "Pick a focus — we’ll preload the right connectors and a first question.",
+            },
+            {
+              pill: "Demo mode",
+              title: "No real keys required",
+              body: "Use the demo API key or skip. Everything stays in your browser for this walkthrough.",
+            },
+            {
+              pill: "Connectors",
+              title: "Pin what you’ll demo",
+              body: "Toggles are local only. Live Sprites grants still happen in Fly when you’re ready.",
+            },
+            {
+              pill: "Ready",
+              title: "Ask like a cofounder",
+              body: "Enter HQ with a prefilled prompt and watch metrics, PRs, and leads land in chat.",
+            },
+          ][step - 1] || { pill: "Cofounder", title: "HQ", body: "" };
+          return `<aside class="onboard-aside" aria-hidden="true">
+            <div class="onboard-aside-copy">
+              <div class="pill">${escapeHtml(copy.pill)}</div>
+              <h2>${escapeHtml(copy.title)}</h2>
+              <p>${escapeHtml(copy.body)}</p>
+            </div>
+          </aside>`;
+        }
+
+        function onboardChrome(step, mainHtml) {
+          const progress = Array.from({ length: ONBOARD_STEPS }, (_, i) => {
+            const n = i + 1;
+            const cls = n < step ? "on" : n === step ? "partial" : "";
+            return `<i class="${cls}"></i>`;
+          }).join("");
+          return `
+            <div class="onboard-main">
+              <div class="onboard-top">
+                <div class="onboard-progress" aria-label="Step ${step} of ${ONBOARD_STEPS}">${progress}</div>
+                <button type="button" class="onboard-skip-all" id="onboard-skip-all">Skip to HQ</button>
+              </div>
+              <div class="onboard-body">${mainHtml}</div>
+            </div>
+            ${onboardAside(step)}`;
+        }
+
+        function bindOnboardNav(card, { backTo, next, skip, enter } = {}) {
+          card.querySelector("#onboard-skip-all")?.addEventListener("click", () => {
+            if (!onboardDraft.llamaKey) persistDemoKey(DEMO_LLAMA_KEY);
+            if (!onboardDraft.useCase) applyUseCaseDefaults("explore");
+            saveOnboarding(onboardDraft);
+            finishOnboarding();
+          });
+          card.querySelector("#onboard-back")?.addEventListener("click", () => {
+            if (backTo) {
+              onboardStep = backTo;
+              renderOnboarding();
+            }
+          });
+          card.querySelector("#onboard-next")?.addEventListener("click", () => next?.());
+          card.querySelector("#onboard-skip")?.addEventListener("click", () => skip?.());
+          card.querySelector("#onboard-enter")?.addEventListener("click", () => enter?.());
         }
 
         function renderOnboarding() {
           const card = document.getElementById("onboard-card");
           if (!card) return;
           const step = onboardStep;
-          const dots = [1, 2, 3].map((n) => `<i class="${n <= step ? "on" : ""}"></i>`).join("");
 
           if (step === 1) {
-            card.innerHTML = `
-              <div class="steps">${dots}</div>
-              <h1 id="onboard-title">Connect your model</h1>
-              <p class="lead">Paste your Ollama / Llama API key or local password (demo accepts any non-empty string). Stored only in browser (<code>cofounder-llama-key</code>).</p>
-              <div class="field-row">
-                <label for="onboard-llama">API key / password</label>
-                <input id="onboard-llama" type="password" placeholder="ollama_…" value="${escapeAttr(onboardDraft.llamaKey || "")}" autocomplete="off" />
+            const selected = onboardDraft.useCase || "";
+            card.innerHTML = onboardChrome(
+              1,
+              `
+              <p class="onboard-kicker">Step 1 · Focus</p>
+              <h1 id="onboard-title">What is your use case?</h1>
+              <p class="lead">Choose how you’ll use Cofounder today. You can change connectors next — or skip the whole setup.</p>
+              <div class="onboard-choice-grid">
+                ${ONBOARD_USE_CASES.map((u) => {
+                  const on = selected === u.id;
+                  return `<button type="button" class="onboard-choice ${on ? "on" : ""}" data-uc="${escapeAttr(u.id)}">
+                    <span class="check" aria-hidden="true">${ONBOARD_ICONS.check}</span>
+                    <span class="oc-ico">${ONBOARD_ICONS[u.icon] || ONBOARD_ICONS.explore}</span>
+                    <div>
+                      <strong>${escapeHtml(u.title)}</strong>
+                      <em>${escapeHtml(u.desc)}</em>
+                    </div>
+                  </button>`;
+                }).join("")}
               </div>
               <div class="onboard-actions">
                 <button type="button" class="btn-brand" id="onboard-next">Continue</button>
-              </div>`;
-            card.querySelector("#onboard-next").onclick = () => {
-              const val = (card.querySelector("#onboard-llama")?.value || "").trim();
-              if (!val) {
-                card.querySelector("#onboard-llama")?.focus();
-                return;
-              }
-              onboardDraft.llamaKey = val;
-              saveOnboarding(onboardDraft);
-              try {
-                localStorage.setItem(LLAMA_KEY, val);
-              } catch (_) {}
-              onboardStep = 2;
-              renderOnboarding();
-            };
-            card.querySelector("#onboard-llama")?.addEventListener("keydown", (e) => {
-              if (e.key === "Enter") card.querySelector("#onboard-next")?.click();
+                <button type="button" class="ghost linkish" id="onboard-skip">Skip this step</button>
+              </div>`,
+            );
+            card.querySelectorAll("[data-uc]").forEach((btn) => {
+              btn.onclick = () => {
+                applyUseCaseDefaults(btn.getAttribute("data-uc"));
+                saveOnboarding(onboardDraft);
+                renderOnboarding();
+              };
+            });
+            bindOnboardNav(card, {
+              next: () => {
+                if (!onboardDraft.useCase) applyUseCaseDefaults("explore");
+                saveOnboarding(onboardDraft);
+                onboardStep = 2;
+                renderOnboarding();
+              },
+              skip: () => {
+                applyUseCaseDefaults("explore");
+                saveOnboarding(onboardDraft);
+                onboardStep = 2;
+                renderOnboarding();
+              },
             });
             return;
           }
 
           if (step === 2) {
+            const keyVal = onboardDraft.llamaKey || DEMO_LLAMA_KEY;
+            card.innerHTML = onboardChrome(
+              2,
+              `
+              <p class="onboard-kicker">Step 2 · Model</p>
+              <h1 id="onboard-title">Connect your model</h1>
+              <p class="lead">This demo doesn’t call a real Llama endpoint. A demo key is already filled in so you can keep moving.</p>
+              <div class="onboard-demo-banner">
+                <div><strong>Demo API key ready.</strong> Use <code>${escapeHtml(DEMO_LLAMA_KEY)}</code> or paste your own. Stored only in this browser.</div>
+              </div>
+              <div class="field-row">
+                <label for="onboard-llama">API key / password</label>
+                <input id="onboard-llama" type="text" placeholder="${escapeAttr(DEMO_LLAMA_KEY)}" value="${escapeAttr(keyVal)}" autocomplete="off" spellcheck="false" />
+                <p class="hint">Skip anytime — we’ll keep the demo key.</p>
+              </div>
+              <div class="onboard-actions">
+                <button type="button" class="btn-back" id="onboard-back">Back</button>
+                <button type="button" class="btn-brand" id="onboard-next">Continue</button>
+                <button type="button" class="ghost linkish" id="onboard-skip">Skip · use demo key</button>
+              </div>`,
+            );
+            const goNext = (forceDemo) => {
+              const raw = (card.querySelector("#onboard-llama")?.value || "").trim();
+              persistDemoKey(forceDemo ? DEMO_LLAMA_KEY : raw || DEMO_LLAMA_KEY);
+              saveOnboarding(onboardDraft);
+              onboardStep = 3;
+              renderOnboarding();
+            };
+            bindOnboardNav(card, {
+              backTo: 1,
+              next: () => goNext(false),
+              skip: () => goNext(true),
+            });
+            card.querySelector("#onboard-llama")?.addEventListener("keydown", (e) => {
+              if (e.key === "Enter") goNext(false);
+            });
+            return;
+          }
+
+          if (step === 3) {
             const selected = onboardDraft.connectors || {};
-            const count = Object.keys(selected).filter((k) => selected[k]).length;
-            card.innerHTML = `
-              <div class="steps">${dots}</div>
-              <h1 id="onboard-title">Connect tools</h1>
-              <p class="lead">Pick the connectors you’ll demo with. Toggle to mark connected.</p>
-              <p class="onboard-note">Demo: toggles save locally. Live Sprites connectors still grant in Fly.</p>
+            card.innerHTML = onboardChrome(
+              3,
+              `
+              <p class="onboard-kicker">Step 3 · Tools</p>
+              <h1 id="onboard-title">Which tools should we pin?</h1>
+              <p class="lead">Tap to mark connected for this demo. Nothing is required — skip if you just want to explore chat.</p>
+              <p class="onboard-note">Local demo toggles only. Live Sprites connectors still grant from Fly when you go production.</p>
               <div class="onboard-conn-grid">
                 ${ONBOARD_CONNECTORS.map((c) => {
                   const on = !!selected[c.id];
                   return `<button type="button" class="onboard-conn ${on ? "on" : ""}" data-oc="${escapeAttr(c.id)}">
+                    <span class="check" aria-hidden="true">${ONBOARD_ICONS.check}</span>
                     <div class="oc-logo"><img src="${escapeAttr(c.logo)}" alt="" /></div>
-                    <div><strong>${escapeHtml(c.name)}</strong><span>${on ? "Connected" : "Not connected"}</span></div>
+                    <div><strong>${escapeHtml(c.name)}</strong><span>${on ? "Connected" : escapeHtml(c.blurb)}</span></div>
                   </button>`;
                 }).join("")}
               </div>
               <div class="onboard-actions">
-                <button type="button" class="btn-brand" id="onboard-next" ${count < 2 ? "disabled" : ""} style="${count < 2 ? "opacity:0.5" : ""}">Continue</button>
-                <button type="button" class="ghost" id="onboard-skip">Skip for now</button>
-              </div>`;
+                <button type="button" class="btn-back" id="onboard-back">Back</button>
+                <button type="button" class="btn-brand" id="onboard-next">Continue</button>
+                <button type="button" class="ghost linkish" id="onboard-skip">Skip tools</button>
+              </div>`,
+            );
             card.querySelectorAll("[data-oc]").forEach((btn) => {
               btn.onclick = () => {
                 const id = btn.getAttribute("data-oc");
@@ -4452,34 +4972,76 @@
                 renderOnboarding();
               };
             });
-            card.querySelector("#onboard-next").onclick = () => {
-              const n = Object.keys(onboardDraft.connectors || {}).filter((k) => onboardDraft.connectors[k]).length;
-              if (n < 2) return;
-              onboardStep = 3;
-              renderOnboarding();
-            };
-            card.querySelector("#onboard-skip").onclick = () => {
-              onboardStep = 3;
-              renderOnboarding();
-            };
+            bindOnboardNav(card, {
+              backTo: 2,
+              next: () => {
+                onboardStep = 4;
+                renderOnboarding();
+              },
+              skip: () => {
+                onboardStep = 4;
+                renderOnboarding();
+              },
+            });
             return;
           }
 
-          card.innerHTML = `
-            <div class="steps">${dots}</div>
+          const prompts = [
+            { label: "Company status", prompt: "status" },
+            { label: "Open Linear issues", prompt: "@linear list open issues" },
+            { label: "Stripe MRR", prompt: "@stripe show MRR" },
+            { label: "LinkedIn leads", prompt: "show leads" },
+          ];
+          const activePrompt = onboardDraft.prompt || DEMO_QUESTIONS[0];
+          card.innerHTML = onboardChrome(
+            4,
+            `
+            <p class="onboard-kicker">Step 4 · First ask</p>
             <h1 id="onboard-title">You’re set. Try a demo question.</h1>
-            <p class="lead">Hit Enter on the prefilled prompt, or click a Demo questions pill to watch Cofounder work.</p>
+            <p class="lead">Pick a starter — we’ll drop it in the composer when you enter HQ.</p>
+            <div class="onboard-prompt-grid">
+              ${prompts
+                .map((p) => {
+                  const on = activePrompt === p.prompt;
+                  return `<button type="button" class="onboard-prompt ${on ? "on" : ""}" data-prompt="${escapeAttr(p.prompt)}">
+                    <div><strong>${escapeHtml(p.label)}</strong><span>${escapeHtml(p.prompt)}</span></div>
+                  </button>`;
+                })
+                .join("")}
+            </div>
             <div class="onboard-actions">
+              <button type="button" class="btn-back" id="onboard-back">Back</button>
               <button type="button" class="btn-accent" id="onboard-enter">Enter HQ</button>
-            </div>`;
-          card.querySelector("#onboard-enter").onclick = () => finishOnboarding();
+              <button type="button" class="ghost linkish" id="onboard-skip">Skip · use default</button>
+            </div>`,
+          );
+          card.querySelectorAll("[data-prompt]").forEach((btn) => {
+            btn.onclick = () => {
+              onboardDraft.prompt = btn.getAttribute("data-prompt") || DEMO_QUESTIONS[0];
+              saveOnboarding(onboardDraft);
+              renderOnboarding();
+            };
+          });
+          bindOnboardNav(card, {
+            backTo: 3,
+            skip: () => finishOnboarding({ prefill: DEMO_QUESTIONS[0] }),
+            enter: () => finishOnboarding(),
+          });
         }
 
         function startOnboarding(opts = {}) {
           onboardDraft = loadOnboarding();
           if (opts.replay) {
-            onboardDraft.done = false;
+            onboardDraft = {
+              done: false,
+              llamaKey: DEMO_LLAMA_KEY,
+              useCase: "",
+              prompt: DEMO_QUESTIONS[0],
+              connectors: {},
+            };
             saveOnboarding(onboardDraft);
+          } else if (!onboardDraft.llamaKey) {
+            onboardDraft.llamaKey = DEMO_LLAMA_KEY;
           }
           onboardStep = 1;
           const overlay = document.getElementById("onboard-overlay");
