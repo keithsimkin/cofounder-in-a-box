@@ -198,8 +198,7 @@ function decideDraft(
                 ? d.type === "linkedin_post"
                 : d.type === "newsletter",
         )
-      : undefined) ||
-    pending[0];
+      : undefined);
 
   if (!match) return `Couldn't find a pending draft matching “${needle}”.`;
 
